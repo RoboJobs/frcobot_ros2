@@ -1693,8 +1693,9 @@ std::string robot_command_thread::MoveC(std::string para){
             RCLCPP_INFO(rclcpp::get_logger(LOGGER_NAME),msgout[msg_id(out_container_range)]);
             return "-1";
         }
-        JointPos tmp_jnt_pos = _cmd_jnt_pos_list.at(index-1);
-        JointPos tmp_jnt_pos2 = _cmd_jnt_pos_list.at(index2-1);
+        // assign, don't redeclare: the shadowed copies left the outer joints (sent to MoveC) unset
+        tmp_jnt_pos = _cmd_jnt_pos_list.at(index-1);
+        tmp_jnt_pos2 = _cmd_jnt_pos_list.at(index2-1);
 
         if(_ptr_robot->GetForwardKin(&tmp_jnt_pos,&cartpos) != 0 ||
             _ptr_robot->GetForwardKin(&tmp_jnt_pos2,&cartpos2) != 0){
