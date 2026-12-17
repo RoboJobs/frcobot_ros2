@@ -103,7 +103,13 @@ class Runner(Node):
 def motion_block(r, j):
     """Small moves around the current joint position (simulator / fake only)."""
     if j is None:
-        return [("motion-setup", "", "no joint state on /nonrt_state_data")]
+        print("motion block refused: no joint state on /nonrt_state_data", file=sys.stderr)
+        return []
+    # An all-zero reading is what a misdecoded 8081 frame gave (simulator, before e3ec159):
+    # never build targets from it.
+    if all(abs(x) < 1e-6 for x in j):
+        print("motion block refused: joint reading is all zeros", file=sys.stderr)
+        return []
     f = lambda v: ",".join(f"{x:.3f}" for x in v)  # noqa: E731
     j1 = list(j)
     j2 = list(j); j2[0] += 1.0
