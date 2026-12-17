@@ -10,7 +10,7 @@ each result was produced.
 | 0 Test infrastructure | done: configurable IP, fake controller, logging proxy, signature probe, runner, analysis, plugin bench |
 | 1 Transport / protocol | done for 8080/8081/20003/20004; 20006 (CNDE) pending a live controller |
 | 2 Static API matrix | done offline (`data/offline/matrix.md`); controller side partial (see F4) |
-| 3 Simulator dynamic tests | stage A done (reads, local, IO, program, transient config, motion block) and plugin bench passed (F13, F14); persistent config/peripheral writes pending a container snapshot |
+| 3 Simulator dynamic tests | stage A done (reads, local, IO, program, transient config, motion block) and plugin bench passed (F13, F14); stage B (persistent writes) done (F15) |
 | 4 Real robot (staged) | restarted by operator, healthy (read-only check 22:57); not started |
 | 5 Fixes | see table below |
 | 6 MoveIt2 readiness | plugin fixed and verified offline; sim/real activation pending |
@@ -192,6 +192,23 @@ each result was produced.
 - Controller traffic: `ServoMoveStart` ×1 (0), 4143 `ServoJ` at 100.0/s (gap p50 10.0 ms,
   p95 11.0 ms, max 16.9 ms), cmdT 0.01, all replies 0; `ServoMoveEnd` ×1 (0).
 - SIGINT: "System successfully stopped", deactivate/shutdown successful, exit 0.
+
+### F15 – Simulator, stage B: persistent config / peripheral writes (2026-12-17 23:40)
+- Run after the operator snapshotted the container (`fairino_sim_baseline`); 77 commands, server
+  never died, simulator healthy afterwards. **The simulator's settings now differ from the snapshot**
+  (tool/wobj 1, ext-tool 1, load, install angle, collision, friction, aux servo, welding, UDP params).
+- **`SetWeldMachineCtrlMode`: real format mismatch.** libfairino 2.3.4 sends `(mode, ioType)`, the
+  v3.9.1 controller requires exactly 1 item (fault -502), as the Python SDK sends. Which form v3.9.4
+  takes is unknown (method list of the real controller not yet obtained). Not fixable in the ROS
+  layer without bypassing the SDK; documented.
+- Not on v3.9.1 (fault -506): `Set{DI,DO,ToolDI}Config[Level]`, `SetStandard{DI,DO}Level`,
+  `SetExAxisCmdDoneTime`.
+- `ExtAxisSetHoming` blocks in the SDK until homing ends (~30 s here, then error 14: no axis);
+  ROS clients need a long service timeout.
+- `FT_InsertComp`: listed in the docs but commented out by the vendor (not in SDK 2.3.4) → -1.
+- `SetTcp4RefPoint`/`SetToolPoint` 37, `ExtAxisServoOn`/`TractorEnable` 140, `ExtDevLoadUDPDriver` 14,
+  `SetAirControlExtDoNum` 116, `SetCtrlOpenLUAName` 144: controller errors for missing hardware /
+  state / files, requests well-formed.
 
 ### F10 – Packaging
 - The binaries could not load `libfairino.so.2` after a rebuild unless the
