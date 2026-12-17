@@ -1,66 +1,141 @@
 # Compatibility report – fairino_hardware_v3_9_4 vs installed controller
 
-Progress log and findings. See `PLAN.md` for the method. Newest status first
-in each section.
+Progress log and findings. See `PLAN.md` for the method and `tools/` for how
+each result was produced.
 
-## Status
+## Status (2026-12-17 20:00)
 
 | Phase | State |
 |---|---|
-| 0 Test infrastructure | in progress |
-| 1 Transport / protocol | in progress |
-| 2 Static API matrix | – |
-| 3 Simulator dynamic tests | – |
-| 4 Real robot (staged) | – |
-| 5 Fixes | 4 committed (see below) |
-| 6 MoveIt2 readiness | – |
+| 0 Test infrastructure | done: configurable IP, fake controller, logging proxy, signature probe, runner, analysis, plugin bench |
+| 1 Transport / protocol | done for 8080/8081/20003/20004; 20006 (CNDE) pending a live controller |
+| 2 Static API matrix | done offline (`data/offline/matrix.md`); controller side partial (see F4) |
+| 3 Simulator dynamic tests | **blocked**: simulator controller process down since ~19:13 (F9). Needs a container restart |
+| 4 Real robot (staged) | stage A (read-only) **paused**: two communication outages (F5) |
+| 5 Fixes | 14 commits (table below) |
+| 6 MoveIt2 readiness | plugin fixed and verified offline; sim/real activation pending |
 
-## Fixes committed
+## Fixes committed (branch `feature/fix-incompatible`)
 
-| Commit | Fix |
-|---|---|
-| b220f2c | English log table had one extra entry; messages from id 21 onward were shifted |
-| 85ad9f4 | `~FRRobot()` called by hand on a `unique_ptr` → double free on shutdown |
-| 853bdb3 | 8081 frame assembly overflowed when frame larger than `CTRL_STATE` |
-| 429f779 | Launcher ran `source`/`trap SIGINT` through dash |
+| Commit | Area | Fix |
+|---|---|---|
+| b220f2c | cmd server | English log table had an extra entry; messages from id 21 on were shifted |
+| 85ad9f4 | cmd server | `~FRRobot()` called by hand on a `unique_ptr` → double free |
+| 853bdb3 | cmd server | 8081 frame assembly overflowed when the frame is bigger than `CTRL_STATE` |
+| 429f779 | launcher | `source`/`trap SIGINT` ran in dash |
+| fc2dd23 | all | controller IP configurable (`FAIRINO_ROBOT_IP`, URDF `controller_ip`); `FAIRINO_HW_VERSION` override |
+| 9e04933 | build | SDK installed with soname links; source tree no longer rewritten; binaries loadable without the launcher |
+| 38b4ce4 | cmd server | `GET` and `GetWeldingBreakOffState` had no return statement (the latter aborted the server) |
+| 83514e4 | cmd server | SDK use-after-free on shutdown (`CloseRPC()` before destroy); SDK exceptions caught |
+| 416dc67 | plugin | teardown leak/use-after-free, ignored read errors, NaN check skipped joint 6, ServoJ cmdT vs update rate, ServoMoveStart/End, exception safety |
+| c1e16b1 | plugin | version-specific plugin name (12 packages register the same name) |
+| a5ce3a9 | cmd server | `ServoJ` command period truncated to `int` (0.008 → 0) |
+| 8dc7e8c | cmd server | file names sent without terminator / possible stack overflow |
 
 ## Findings
 
 ### F1 – Controller identity (8080 `GetSoftwareVersion`)
 - Real: `FR5-V1-001(V5.0),v3.9.4,V3.9.22-QX`
 - Sim:  `FR5-V1-002(V6.0),v3.9.1,V3.9.5-LX`
-- The launcher's regex picks the WebApp version (`v3.9.4`). The controller build
-  (`V3.9.22-QX`) is what defines the 8081 struct, and it isn't checked.
+- The launcher picks the package from the WebApp version only (`v3.9.4`).
 
 ### F2 – 8081 non-RT state (`CTRL_STATE`)
-- Real robot frame_len 9875 vs 9861 expected (+14 B). Verified field by field:
-  offsets up to ~8073 decode correctly (`robposJointTF` = `jt_cur_pos`,
-  `robposCartTF` = `flange_cur_pos`). The extra bytes come later. Everything the node
-  publishes except `UDPCmdState` lies before that point.
-- Sim frame_len 10892: a different layout. No package in the repo matches either
-  controller (packages have 9875, 10856 or 10334).
-- Upstream dropped the 8081 reader in v4_0_2 and takes state from the SDK
-  instead (`GetRobotRealTimeState`).
+- Real: frame_len 9875 vs 9861 expected (+14 B). Offsets up to ~8073 are
+  verified (`robposJointTF` = `jt_cur_pos`, `robposCartTF` = `flange_cur_pos`). The extra
+  bytes come later. Of the published fields, only `UDPCmdState` lies after that point.
+- Sim: frame_len 10892, a different layout. No package in the repo matches either.
+- Upstream v4_0_2 dropped the 8081 reader and uses the SDK state.
 
-### F3 – 20004 RT state (`ROBOT_STATE_PKG`, used by the SDK and the ros2_control plugin)
-- Both controllers: 1236-byte packets = `sizeof(ROBOT_STATE_PKG)` in SDK 2.3.4 ✔
-- Field-level check: pending.
+### F3 – 20004 RT state (`ROBOT_STATE_PKG`), used by the SDK and the plugin
+- Both controllers send 1236 B = `sizeof(ROBOT_STATE_PKG)` in SDK 2.3.4 ✔
+- Checksum = 16-bit byte sum. The SDK accepts synthetic packets built that way (fake controller).
+- `GetRobotRealTimeState` writes exactly 1236 B (canary test) ✔
 
 ### F4 – 20003 XML-RPC
-- Sim exposes 476 methods via `system.listMethods`.
-- Real: pending (refused during the outage, see F5).
+- The controller is xmlrpc-c. Parameter count/type errors come back as faults
+  -501/-502 **before** the method runs; the SDK maps them to error -4
+  (`ERR_XMLRPC_CMD_FAILED`), no crash.
+- **A reply of an unexpected shape (a scalar where the SDK expects an array) makes
+  libfairino throw `XmlRpc::XmlRpcException`**. Uncaught, it aborts the process.
+  Now caught in the command server and the plugin.
+- Zero-parameter methods ignore extra arguments and **run**.
+- Sim: 476 methods. Parameter formats recovered for 149 (sweep stopped, F9).
+- SDK → controller mapping for every ROS command: `data/offline/matrix.md`.
+  The SDK sends 18 methods that the **simulator does not have**: the 16
+  DI/DO configuration getters/setters (`Get/SetDIConfig`, `DOConfig`,
+  `ToolDIConfig`, their `…Level` variants, `Standard DI/DO Level`) and
+  `SetExAxisCmdDoneTime`. Whether the real controller (v3.9.4) has them is
+  pending (needs one `system.listMethods`).
+- Where the sim format is known, everything the SDK sends matches it (21 ok, 0 mismatches),
+  including `ServoJ` (`A A d d d d d i`).
+- XmlRpc++ opens a new TCP connection per call: the plugin's ServoJ stream is
+  100 connections/s at 100 Hz. The SDK offers UDP (`comType=1`, port 20007), untested.
 
-### F5 – Controller outage during read-only probing (2026-12-17 ~19:00)
-- All controller TCP services (8080, 8081, 8083, 20003, 20004) stopped
-  accepting connections for ~5 min; ping and the web UI (:80) stayed up.
-- Preceded only by: TCP connect probes, one 8080 `GetSoftwareVersion`, passive
-  reads of 8081 and 20004. Cause unknown. Being monitored.
+### F5 – Real controller: communication outages (2026-12-17 ~19:00 and 19:57)
+- Twice, all controller TCP services (8080, 8081, 8083, 20003, 20004) stopped
+  accepting connections for ~5 min; ping and the web UI (:80) stayed up. The robot did not move.
+- Both times this followed a bare TCP connect/close (no request) to the
+  controller ports, including 20003. Second time: 4 bare connects, then the next
+  20003 connection was refused at once.
+- Hypothesis (to be tested on the simulator, not the robot): a connection to
+  20003 that sends no request takes the controller's communication process down.
+  The SDK always sends complete requests. Port scanners or health checks would not.
+- Since then, nothing touches the robot's ports except complete requests.
 
 ### F6 – CNDE (UDP 20006)
 - `CNDE_recv_thread` sends stop/config/start frames and expects 104-byte
-  packets. `recvfrom` is passed `sizeof(udp_client1)` (a pointer) as the address
-  length. Pending live check.
+  packets. `recvfrom` is given `sizeof(udp_client1)` (a pointer) as the address length.
+  Live check pending.
 
-### F7 – Hard-coded controller IP
-- `192.168.58.2` is compiled into the launcher, the cmd server, the CNDE node and
-  the hardware interface, so the stack can't be pointed at the simulator.
+### F7 – Hard-coded controller IP → fixed (fc2dd23)
+
+### F8 – ROS command layer (offline fake controller, all 180 commands)
+- Server crashes found and fixed: `GetWeldingBreakOffState` (no return),
+  SDK exceptions (F4). Other handlers: no crash in 204 calls.
+- `GET` fell off the end on errors (fixed). `ServoJ` truncated cmdT (fixed).
+  `LoadTrajectoryJ` sent garbage after the file name (fixed).
+- `Circle` is not implemented (returns -1).
+- `MoveJ/MoveL/MoveC/SplinePTP/NewSplinePoint` read `speed,tool,user` only
+  if present; with fewer arguments they are used uninitialised (compiler
+  warnings). Not fixed yet.
+- `StopMotion` and `StopExtAxisJog` go over the 8080 TCP instruction protocol
+  (`/f/bIII…STOP…III/b/f`), not XML-RPC.
+
+### F9 – Simulator controller process down (since ~19:13)
+- During the full signature sweep (~440 calls at 10/s), after `GetExDevProtocol`, the
+  simulator stopped answering on 8080/8081/20003/20004 (web UI and :9999 up).
+  It has not recovered. Restarting the root-owned podman container needs sudo.
+- The sweep had run several zero-parameter methods (they ignore arguments), e.g.
+  `FT_CalCenterStart`, `ConveyorTrackEnd`, `ExtDevLoadUDPDriver`.
+  `sig_probe.py` now refuses a full sweep without `--all-methods`.
+
+### F10 – Packaging
+- The binaries could not load `libfairino.so.2` after a rebuild unless the
+  launcher had run (it created the link at runtime). Fixed (9e04933).
+- All 12 version packages register `fairino_hardware/FairinoHardwareInterface`.
+  pluginlib picks one by path order (v4_0_2 first). Fixed with a unique name (c1e16b1).
+
+### F11 – ros2_control plugin (fixed in 416dc67, verified on the fake controller)
+- controller_manager + joint_trajectory_controller at 100 Hz: activation,
+  ServoMoveStart, ServoJ with cmdT 0.01 s, trajectory SUCCEEDED, ServoMoveEnd,
+  clean shutdown.
+- The vendor MoveIt config (`fairino5_v6_moveit2_config`) runs at 100 Hz. The old
+  plugin sent cmdT 0.008.
+- The real arm is FR5 **V5.0**. The repo only has a `fairino5_v6` description.
+
+## How to reproduce
+
+```bash
+# offline: fake controller + all ROS commands
+python3 -I tools/fake_ctrl.py --listen 127.0.0.3 --log calls.jsonl --frame8081 data/real_8081_frame.bin &
+python3 tools/run_cmds.py --target fake --ip 127.0.0.3 --out results.jsonl
+python3 -I tools/analyze.py --results results.jsonl --calls calls.jsonl \
+    --formats data/sim_formats.json --method-list 192.168.50.2=data/sim_methods.txt --md matrix.md
+
+# simulator through the logging proxy
+python3 -I tools/fr_proxy.py --target 192.168.50.2 --log calls.jsonl &
+python3 tools/run_cmds.py --target sim --ip 127.0.0.2 --out results.jsonl
+
+# ros2_control plugin bench
+plugin_test/run_plugin_test.sh <controller-ip> <logdir>
+```
