@@ -483,8 +483,9 @@ public:
     ~robot_recv_thread();
 private:
     int setKeepAlive(int fd, int idle_time, int interval_time, int probe_times);
-    int _socketfd1;
-    std::atomic_bool _reconnect_flag;
+    int _socketfd1 = -1;
+    std::atomic_bool _reconnect_flag{false};
+    bool _use_8081 = false;             // FAIRINO_STATE_8081=1: read the version-specific 8081 stream
     int _robot_recv_exit = 0;           //类即将析构，通知重连线程退出.
     std::thread _reconnect_thread;
     void _try_to_reconnect();
@@ -492,6 +493,7 @@ private:
     std::string _controller_ip;
     void _fill_from_rt_state(robot_feedback_msg& msg);
     void _state_recv_callback();
+    void _sdk_state_callback();
     rclcpp::Publisher<robot_feedback_msg>::SharedPtr _state_publisher;//进程内通信，用于发送状态数据字符串
     rclcpp::TimerBase::SharedPtr _locktimer;
     int port1 = 8081;//非实时状态数据获取端口

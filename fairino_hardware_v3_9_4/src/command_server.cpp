@@ -4,6 +4,7 @@
 #include <vector>
 #include <limits>
 #include <mutex>
+#include <cstdlib>
 #include <algorithm>
 #include "fairino_hardware/version_control.h"
 #include "sys/mman.h"
@@ -3982,6 +3983,20 @@ robot_recv_thread::robot_recv_thread(const std::string node_name):rclcpp::Node(n
     _controller_ip = fairino_controller_ip();//控制器默认ip地址
     RCLCPP_INFO(rclcpp::get_logger(LOGGER_NAME),msgout[msg_id(create_state_feedback)]);
 
+    // Default: no 8081 connection. nonrt_state_data is published from the SDK realtime state
+    // (port 20004, already held open by the SDK), like the Python SDK / upstream v4_0_2.
+    // An 8081 client was the main difference from the Python SDK (which runs for hours on the
+    // real controller) during the real-controller outages; see compat/REPORT.md F5.
+    const char* use8081 = std::getenv("FAIRINO_STATE_8081");
+    _use_8081 = use8081 != nullptr && std::string(use8081) == "1";
+    if(!_use_8081){
+        RCLCPP_INFO(rclcpp::get_logger(LOGGER_NAME),
+            "nonrt_state_data from the SDK realtime state (8081 not used; FAIRINO_STATE_8081=1 enables it)");
+        _state_publisher = this->create_publisher<robot_feedback_msg>("nonrt_state_data",1);
+        _locktimer = this->create_wall_timer(100ms,std::bind(&robot_recv_thread::_sdk_state_callback,this));
+        return;
+    }
+
     //只保留8081端口的连接，8083连接传输的数据已经不用
     _socketfd1 = socket(AF_INET,SOCK_STREAM,0);//状态获取端口只有TCP
 
@@ -4199,6 +4214,15 @@ void robot_recv_thread::_fill_from_rt_state(robot_feedback_msg& msg){
     }
 }
 
+void robot_recv_thread::_sdk_state_callback(){
+    if(!g_rt_state_valid){
+        return;
+    }
+    auto msg = robot_feedback_msg();
+    _fill_from_rt_state(msg);
+    _state_publisher->publish(msg);
+}
+
 void robot_recv_thread::_state_recv_callback(){
     /*
      * 8081帧格式 / frame layout on the wire:
@@ -4235,6 +4259,9 @@ void robot_recv_thread::_state_recv_callback(){
         //使用while循环寻找帧头，这个对于数据错乱重新寻数据的时候有用
         do{
             length_read = recv(_socketfd1,head_buff,1,0);
+            if(length_read == -1 && (errno == EWOULDBLOCK || errno == EAGAIN)){
+                return;   // no data yet: try again on the next timer tick instead of spinning
+            }
             // 这里是非阻塞读，开启探针后，当recv失败时，通过errno查看结果
             if ((length_read == 0) || ((length_read == -1) && (errno != EINTR )&&\
             (errno != EWOULDBLOCK) && (errno != EAGAIN))){
