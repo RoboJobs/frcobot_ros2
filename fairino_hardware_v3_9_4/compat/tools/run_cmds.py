@@ -54,11 +54,11 @@ class Server:
     def alive(self):
         return self.p is not None and self.p.poll() is None
 
-    def stop(self):
+    def stop(self, grace=10):
         if self.alive():
             os.killpg(self.p.pid, signal.SIGINT)
             try:
-                self.p.wait(10)
+                self.p.wait(grace)
             except subprocess.TimeoutExpired:
                 os.killpg(self.p.pid, signal.SIGKILL)
                 self.p.wait()
@@ -138,6 +138,8 @@ def main():
     ap.add_argument("--only", help="comma-separated commands")
     ap.add_argument("--no-motion", action="store_true")
     ap.add_argument("--with-motion", action="store_true", help="run the motion block even with --only")
+    ap.add_argument("--idle", type=float, default=0.0,
+                    help="seconds to hold the session open before the first command")
     a = ap.parse_args()
 
     target = a.target
@@ -154,6 +156,32 @@ def main():
 
     out = open(a.out, "a")
     srv = Server(a.ip, a.server_log or a.out + ".server.log")
+    trouble = []
+    TROUBLE = ("reconnect to Robot fail", "Connection refused", "get realtime pkg failed",
+               "reconnect robot failed")
+
+    def check_log():
+        """Stop at the first sign the controller is going away (real robot: no reconnect churn)."""
+        if trouble or srv.p is None:
+            return bool(trouble)
+        try:
+            text = open(srv.logpath, errors="replace").read()
+        except OSError:
+            return False
+        for t in TROUBLE:
+            if t in text:
+                trouble.append(t)
+                print(f"controller trouble in server log ({t!r}): stopping the server now", flush=True)
+                srv.stop(grace=2)   # the SDK's reconnect loop delays a clean exit; don't let it retry
+                return True
+        return False
+    import threading
+
+    def watchdog():
+        while not check_log():
+            time.sleep(0.3)
+    threading.Thread(target=watchdog, daemon=True).start()
+
     rclpy.init()
     r = Runner(marker)
 
@@ -190,7 +218,18 @@ def main():
         print(f"{cat:10} {cmd}({args[:40]}) -> {rec.get('result')!r:.60} [{rec['server']}]", flush=True)
 
     try:
+        if a.idle > 0:
+            ensure_server()
+            t_end = time.time() + a.idle
+            print(f"idle {a.idle:.0f} s with the session open", flush=True)
+            while time.time() < t_end and not check_log() and srv.alive():
+                time.sleep(0.5)
+            out.write(json.dumps(dict(ev="idle", seconds=a.idle, trouble=trouble,
+                                      server="alive" if srv.alive() else "stopped")) + "\n")
+            print(f"idle done: trouble={trouble} server={'alive' if srv.alive() else 'stopped'}", flush=True)
         for cmd, args, cat, _ in rows:
+            if check_log():
+                break
             if target == "real" and started[0] and not srv.alive():
                 print("server gone: stopping (no restart on the real robot)", flush=True)
                 break
