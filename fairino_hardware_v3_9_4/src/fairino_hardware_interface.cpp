@@ -1,3 +1,4 @@
+#include <cstdlib>
 #include "fairino_hardware/fairino_hardware_interface.hpp"
 
 namespace fairino_hardware{
@@ -7,6 +8,16 @@ hardware_interface::CallbackReturn FairinoHardwareInterface::on_init(const hardw
         return hardware_interface::CallbackReturn::ERROR;
     }
     info_ = sysinfo;//info_是父类中定义的变量
+
+    // Controller IP: <param name="controller_ip"> in the URDF, else $FAIRINO_ROBOT_IP, else the default
+    if (const char* env = std::getenv("FAIRINO_ROBOT_IP"); env && *env) {
+        _controller_ip = env;
+    }
+    auto ip_param = info_.hardware_parameters.find("controller_ip");
+    if (ip_param != info_.hardware_parameters.end() && !ip_param->second.empty()) {
+        _controller_ip = ip_param->second;
+    }
+    RCLCPP_INFO(rclcpp::get_logger("FairinoHardwareInterface"), "Controller IP: %s", _controller_ip.c_str());
     
     for (const hardware_interface::ComponentInfo& joint : info_.joints) {
 
