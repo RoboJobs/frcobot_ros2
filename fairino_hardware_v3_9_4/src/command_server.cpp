@@ -252,7 +252,9 @@ robot_command_thread::robot_command_thread(const std::string node_name):rclcpp::
 robot_command_thread::~robot_command_thread()
 {
     //_ptr_robot->CloseRPC();
-    _ptr_robot->~FRRobot();
+    // _ptr_robot是unique_ptr，手动调用析构函数会导致重复析构(double free)
+    // _ptr_robot is a unique_ptr: calling ~FRRobot() by hand destroyed it twice (double free)
+    _ptr_robot.reset();
 }
 
 
