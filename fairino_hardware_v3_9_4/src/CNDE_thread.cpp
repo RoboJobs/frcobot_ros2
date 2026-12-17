@@ -33,7 +33,7 @@ CNDE_recv_thread::CNDE_recv_thread(const std::string node_name):rclcpp::Node(nod
 
         /*首先往端口发送停止帧，设置功能只有在CNDE功能停止后才能生效*/
         uint8_t stop_buf[]{0x5A,0x5A,0x00,0x03,0x00,0x00,0xA5,0xA5};
-        sendto(_socketfd1,stop_buf,8,0,(struct sockaddr*)udp_client1,sizeof(struct sockaddr));
+        sendto(_socketfd1,stop_buf,8,0,(struct sockaddr*)udp_client1,sizeof(struct sockaddr_in));
 
         /*往端口发送设置帧*/
         std::string output_config = "actual_joint_pos,actual_TCP_pos";
@@ -47,16 +47,19 @@ CNDE_recv_thread::CNDE_recv_thread(const std::string node_name):rclcpp::Node(nod
         //     printf("buf index %d:%x\r\n",i,buf[i]);
         // }
         //发送配置帧
-        sendto(_socketfd1,buf,sizeof(o_config),0,(struct sockaddr*)udp_client1,sizeof(struct sockaddr));
+        sendto(_socketfd1,buf,sizeof(o_config),0,(struct sockaddr*)udp_client1,sizeof(struct sockaddr_in));
         sleep(1);
-        socklen_t addr_len = sizeof(udp_client1);
-        auto recv_size = recvfrom(_socketfd1,buf,256,0,(struct sockaddr*)udp_client1,&addr_len);
+        // receive into a separate address: recvfrom must not overwrite the destination,
+        // and the length is that of sockaddr_in, not of the pointer
+        struct sockaddr_in src{};
+        socklen_t addr_len = sizeof(src);
+        auto recv_size = recvfrom(_socketfd1,buf,256,0,(struct sockaddr*)&src,&addr_len);
         //std::cout << "config反馈数据大小:" << recv_size << std::endl;
         sleep(1);
 
         /*发送CNDE开始帧*/
         uint8_t start_buf[]{0x5A,0x5A,0x00,0x02,0x00,0x00,0xA5,0xA5};
-        sendto(_socketfd1,start_buf,8,0,(struct sockaddr*)udp_client1,sizeof(struct sockaddr));
+        sendto(_socketfd1,start_buf,8,0,(struct sockaddr*)udp_client1,sizeof(struct sockaddr_in));
 
         /*创建共享内存空间，用于发布topic消息的同时，把数据结构也塞入共享内存中*/
         _shm_fd = shm_open("fairino_nonrt_state_data",O_CREAT|O_RDWR,0777);
@@ -78,7 +81,17 @@ CNDE_recv_thread::CNDE_recv_thread(const std::string node_name):rclcpp::Node(nod
 }
 
 CNDE_recv_thread::~CNDE_recv_thread(){
-    munmap(_shm_state_data,SHM_SHARED_DATA_SIZE);
+    if(_socketfd1 != -1 && udp_client1 != nullptr){
+        // stop the controller's CNDE stream before closing the socket
+        uint8_t stop_buf[]{0x5A,0x5A,0x00,0x03,0x00,0x00,0xA5,0xA5};
+        sendto(_socketfd1,stop_buf,8,0,(struct sockaddr*)udp_client1,sizeof(struct sockaddr_in));
+        close(_socketfd1);
+    }
+    delete udp_client1;
+    udp_client1 = nullptr;
+    if(_shm_state_data != nullptr && _shm_state_data != MAP_FAILED){
+        munmap(_shm_state_data,SHM_SHARED_DATA_SIZE);
+    }
     close(_shm_fd);
 }
 
@@ -88,8 +101,9 @@ void CNDE_recv_thread::_state_recv_callback(){
     static CNDEState rt_state;
     static auto cur_clock = rclcpp::Clock();//使用系统时钟作为时间戳
 
-    socklen_t addr_len = sizeof(udp_client1);
-    auto recv_size = recvfrom(_socketfd1,buf,104,0,(struct sockaddr*)udp_client1,&addr_len);
+    struct sockaddr_in src{};
+    socklen_t addr_len = sizeof(src);
+    auto recv_size = recvfrom(_socketfd1,buf,104,0,(struct sockaddr*)&src,&addr_len);
     //std::cout << "size:" << recv_size << std::endl;
 
     if(recv_size == 104){

@@ -46,8 +46,8 @@ class CNDE_recv_thread:public rclcpp::Node{
         explicit CNDE_recv_thread(const std::string node_name);
         ~CNDE_recv_thread();
     private:
-        int _socketfd1;
-        struct sockaddr_in* udp_client1;
+        int _socketfd1 = -1;
+        struct sockaddr_in* udp_client1 = nullptr;
 
         std::string _controller_ip;
         void _state_recv_callback();
@@ -55,6 +55,6 @@ class CNDE_recv_thread:public rclcpp::Node{
         int port1 = 20006;//实时状态数据获取端口
         sem_t* _sem;
         int _shm_fd;
-        uint8_t* _shm_state_data;
+        uint8_t* _shm_state_data = nullptr;
     };
 #endif
