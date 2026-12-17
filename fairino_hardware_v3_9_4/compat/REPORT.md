@@ -8,10 +8,10 @@ each result was produced.
 | Phase | State |
 |---|---|
 | 0 Test infrastructure | done: configurable IP, fake controller, logging proxy, signature probe, runner, analysis, plugin bench |
-| 1 Transport / protocol | done for 8080/8081/20003/20004; 20006 (CNDE) pending a live controller |
+| 1 Transport / protocol | done for 8080/8081/20003/20004; 20006 (CNDE) verified on the simulator |
 | 2 Static API matrix | done offline (`data/offline/matrix.md`); controller side partial (see F4) |
 | 3 Simulator dynamic tests | stage A done (reads, local, IO, program, transient config, motion block) and plugin bench passed (F13, F14); stage B (persistent writes) done (F15) |
-| 4 Real robot (staged) | restarted by operator, healthy (read-only check 22:57); not started |
+| 4 Real robot (staged) | on hold: third outage 23:25 after a short SDK session (F5), power-cycled by the operator; next step only on explicit go-ahead, as one long-lived session |
 | 5 Fixes | see table below |
 | 6 MoveIt2 readiness | plugin + fairino5 config verified on the simulator (F16); MoveIt itself not installed yet; real robot pending |
 
