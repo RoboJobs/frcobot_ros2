@@ -10,8 +10,8 @@ each result was produced.
 | 0 Test infrastructure | done: configurable IP, fake controller, logging proxy, signature probe, runner, analysis, plugin bench |
 | 1 Transport / protocol | done for 8080/8081/20003/20004; 20006 (CNDE) pending a live controller |
 | 2 Static API matrix | done offline (`data/offline/matrix.md`); controller side partial (see F4) |
-| 3 Simulator dynamic tests | **blocked**: simulator controller process down since ~19:13 (F9). Needs a container restart |
-| 4 Real robot (staged) | **blocked**: controller communication down since 19:57 (F5), needs a restart |
+| 3 Simulator dynamic tests | **blocked**: simulator controller does not start even after a container restart (F9) |
+| 4 Real robot (staged) | restarted by operator, healthy (read-only check 22:57); not started |
 | 5 Fixes | 14 commits (table below) |
 | 6 MoveIt2 readiness | plugin fixed and verified offline; sim/real activation pending |
 
@@ -84,6 +84,9 @@ each result was produced.
 - **Second outage did not recover on its own**: still refused (20003 and 8080)
   at 20:14, 17 min after it started. The first one recovered after ~5 min.
   The controller probably needs a restart (WebApp or power cycle).
+- Restarted by the operator. Read-only check at 22:57 with `tools/state_probe`
+  (SDK `RPC` + `GetRobotRealTimeState` + `GetRobotErrorCode`): main/sub code 0/0,
+  e-stop 0, enabled, stopped, manual mode, motion queue 0.
 
 ### F6 – CNDE (UDP 20006)
 - `CNDE_recv_thread` sends stop/config/start frames and expects 104-byte
@@ -111,6 +114,20 @@ each result was produced.
 - The sweep had run several zero-parameter methods (they ignore arguments), e.g.
   `FT_CalCenterStart`, `ConveyorTrackEnd`, `ExtDevLoadUDPDriver`.
   `sig_probe.py` now refuses a full sweep without `--all-methods`.
+- Exactly 44 methods ran (every one whose count probe returned a value instead
+  of fault -502; all are recorded as `"n": null, "note": ["EXECUTED", ...]` in
+  `data/sim_formats.json`). Most are reads. The ones that change controller state:
+  `ExtDevLoadUDPDriver`, `ExtDevUnloadUDPDriver`, `ExtDevUDPClientComReset`,
+  `ExtDevUDPClientComClose`, `FT_CalCenterStart`, `FT_ComplianceStop`,
+  `ConveyorPointARecord`/`BRecord`/`IORecord`/`RefPointRecord`, `ConveyorTrackEnd`,
+  `ConveyorComDetectTrigger`, `ArcWeldTraceReplayStart`/`End`,
+  `DataPackageDownloadPrepare`, `AllDataSourceDownloadPrepare`.
+- **After the operator restarted the container (~22:50) the controller still does
+  not come up**: 20003 and 20004 refuse connections, ping and web UI answer, and the
+  web UI shows an error state (it has no controller to talk to; the simulator has no e-stop).
+  A setting persisted by one of the methods above (UDP extension-axis driver or
+  conveyor configuration) that makes the controller fail at startup is the
+  leading suspect. Needs the container logs or a reset of the simulator's config.
 
 ### F10 – Packaging
 - The binaries could not load `libfairino.so.2` after a rebuild unless the
@@ -129,6 +146,11 @@ each result was produced.
 ## How to reproduce
 
 ```bash
+# read-only health check (no motion): fault codes, e-stop, mode, joints
+L=../libfairino; g++ -std=c++17 tools/state_probe.cpp -I$L/include \
+  -L../../../../build/fairino_hardware_v3_9_4/libfairino -lfairino -lpthread -o /tmp/state_probe
+LD_LIBRARY_PATH=../../../../build/fairino_hardware_v3_9_4/libfairino /tmp/state_probe 192.168.58.2
+
 # offline: fake controller + all ROS commands
 python3 -I tools/fake_ctrl.py --listen 127.0.0.3 --log calls.jsonl --frame8081 data/real_8081_frame.bin &
 python3 tools/run_cmds.py --target fake --ip 127.0.0.3 --out results.jsonl
