@@ -11,7 +11,7 @@ each result was produced.
 | 1 Transport / protocol | done for 8080/8081/20003/20004; 20006 (CNDE) verified on the simulator |
 | 2 Static API matrix | done offline (`data/offline/matrix.md`); controller side partial (see F4) |
 | 3 Simulator dynamic tests | stage A done (reads, local, IO, program, transient config, motion block) and plugin bench passed (F13, F14); stage B (persistent writes) done (F15) |
-| 4 Real robot (staged) | on hold: third outage 23:25 after a short SDK session (F5), power-cycled by the operator; next step only on explicit go-ahead, as one long-lived session |
+| 4 Real robot (staged) | **stopped**: fourth outage 23:52 during a single read-only session, 0.1 s after `GetLuaList` (F5); controller log needed |
 | 5 Fixes | see table below |
 | 6 MoveIt2 readiness | plugin + fairino5 config verified on the simulator (F16); MoveIt itself not installed yet; real robot pending |
 
@@ -114,6 +114,17 @@ each result was produced.
   open/close on 8080, 10 on 20004, health via XML-RPC after each: **no failure**. The software-only
   v3.9.1 simulator does not reproduce it; the trigger on the real v3.9.4 controller remains
   unconfirmed. Practical rule: one long-lived session per program; no probes or check-ins.
+- **Fourth outage (2026-12-17 23:52:38), during one long-lived read-only ros2_cmd_server session**
+  (first contact after the operator's power cycle; no WebApp or other client open; `data/real/`).
+  Twelve reads answered normally (robot v3.9.4, controller V3.9.22-QX, error 0/0, TCP offset,
+  DH compensation). `GetLuaList` was answered at 23:52:37.9 (36 programs, some with non-ASCII
+  names; libfairino then miscounts them, 36 vs 32, and returns -1). At 23:52:38.0 the controller
+  closed the 8081 connection and refused 20004 from then on; `GetDIConfig` and later got no reply.
+  Same symptoms (LEDs cycling, WebApp "not connected").
+- Outages so far: ~19:00 (bare connects + reads), 19:57 (bare connects), 23:25 (short SDK session),
+  23:52 (long session, right after `GetLuaList`). No single trigger explains all four; the
+  simulator reproduces none. **Testing on the real robot is stopped.** The controller's own log
+  (WebApp log export after an outage) is needed to see what crashes.
 
 ### F6 – CNDE (UDP 20006)
 - `CNDE_recv_thread` sends stop/config/start frames and expects 104-byte
