@@ -129,6 +129,18 @@ each result was produced.
   conveyor configuration) that makes the controller fail at startup is the
   leading suspect. Needs the container logs or a reset of the simulator's config.
 
+### F12 – C++ SDK 2.3.4 vs Python SDK 2.2.1 (known to work on the real robot)
+- `tools/pysdk_formats.py` reads the Python SDK's `Robot.py` with `ast` and infers the
+  XML-RPC types of each `self.robot.<Method>(...)` call (425 methods). It compares them with
+  the requests the C++ SDK sent to the fake controller (`data/pysdk_vs_cpp.md`).
+- 115 of 134 methods sent by the C++ SDK match, including `ServoJ`, `ServoMoveStart/End`, `MoveJ`,
+  `SplinePTP`, `GetInverseKin`, the tool/wobj setters.
+- The 17 methods the simulator lacks (F4: `Get/Set{DI,DO,ToolDI}Config[Level]`,
+  `Get/SetStandard{DI,DO}Level`, `SetExAxisCmdDoneTime`) are **also absent from the Python
+  SDK**: they are newer, C++-SDK-only methods. The ROS commands of the same names depend on them.
+- `SetWeldMachineCtrlMode`: C++ sends `(mode, ioType)`, Python sends `(mode)`. To be checked
+  on the simulator.
+
 ### F10 – Packaging
 - The binaries could not load `libfairino.so.2` after a rebuild unless the
   launcher had run (it created the link at runtime). Fixed (9e04933).

@@ -1,0 +1,1281 @@
+{
+ "ARCEnd": [
+  "i i i"
+ ],
+ "ARCStart": [
+  "i i i"
+ ],
+ "AccSmoothEnd": [
+  "i"
+ ],
+ "AccSmoothStart": [
+  "i"
+ ],
+ "ActGripper": [
+  "i i"
+ ],
+ "AllDataSourceDownloadPrepare": [
+  ""
+ ],
+ "AngularSpeedEnd": [
+  ""
+ ],
+ "AngularSpeedStart": [
+  "i"
+ ],
+ "ArcWeldTraceAIChannelCurrent": [
+  "i"
+ ],
+ "ArcWeldTraceAIChannelVoltage": [
+  "i"
+ ],
+ "ArcWeldTraceControl": [
+  "i d i A[4:d] i A[4:d] i i d d d i i"
+ ],
+ "ArcWeldTraceCurrentPara": [
+  "d d d d"
+ ],
+ "ArcWeldTraceExtAIChannelConfig": [
+  "i"
+ ],
+ "ArcWeldTraceReplayEnd": [
+  ""
+ ],
+ "ArcWeldTraceReplayStart": [
+  ""
+ ],
+ "ArcWeldTraceVoltagePara": [
+  "d d d d"
+ ],
+ "AuxServoClearError": [
+  "i"
+ ],
+ "AuxServoEnable": [
+  "i i"
+ ],
+ "AuxServoGetAcc": [
+  ""
+ ],
+ "AuxServoGetEmergencyStopAcc": [
+  ""
+ ],
+ "AuxServoGetParam": [
+  "i"
+ ],
+ "AuxServoGetStatus": [
+  "i"
+ ],
+ "AuxServoHoming": [
+  "i i d d d"
+ ],
+ "AuxServoSetAcc": [
+  "d d"
+ ],
+ "AuxServoSetControlMode": [
+  "i i"
+ ],
+ "AuxServoSetEmergencyStopAcc": [
+  "d d"
+ ],
+ "AuxServoSetParam": [
+  "i i i i i d"
+ ],
+ "AuxServoSetStatusID": [
+  "i"
+ ],
+ "AuxServoSetTargetPos": [
+  "i d d d"
+ ],
+ "AuxServoSetTargetSpeed": [
+  "i d d"
+ ],
+ "AuxServoSetTargetTorque": [
+  "i d"
+ ],
+ "AxleSensorActivate": [
+  "i"
+ ],
+ "AxleSensorConfig": [
+  "i i i i"
+ ],
+ "AxleSensorConfigGet": [
+  ""
+ ],
+ "AxleSensorRegWrite": [
+  "i i i i i i i"
+ ],
+ "Circle": [
+  "A"
+ ],
+ "ComputeExTCF": [
+  ""
+ ],
+ "ComputeFileMD5": [
+  "s"
+ ],
+ "ComputeFocusCalib": [
+  "i"
+ ],
+ "ComputePostPick": [
+  "A[d] d d"
+ ],
+ "ComputePrePick": [
+  "A[d] d d"
+ ],
+ "ComputeTcp4": [
+  ""
+ ],
+ "ComputeTool": [
+  ""
+ ],
+ "ComputeToolCoordWithPoints": [
+  "i ? ? ? ? ? ?"
+ ],
+ "ComputeWObjCoord": [
+  "i i"
+ ],
+ "ComputeWObjCoordWithPoints": [
+  "i ? ? ? i"
+ ],
+ "ConveyorCatchPointComp": [
+  "A[d]"
+ ],
+ "ConveyorComDetect": [
+  "i"
+ ],
+ "ConveyorGetTrackData": [
+  "i"
+ ],
+ "ConveyorIODetect": [
+  "i"
+ ],
+ "ConveyorPointARecord": [
+  ""
+ ],
+ "ConveyorPointBRecord": [
+  ""
+ ],
+ "ConveyorPointIORecord": [
+  ""
+ ],
+ "ConveyorRefPointRecord": [
+  ""
+ ],
+ "ConveyorSetParam": [
+  "A[d] i i i"
+ ],
+ "ConveyorStartEnd": [
+  "i"
+ ],
+ "ConveyorTrackEnd": [
+  ""
+ ],
+ "ConveyorTrackMoveL": [
+  "s i i d d d d i i"
+ ],
+ "ConveyorTrackStart": [
+  "i"
+ ],
+ "CtrlOpenLuaUpLoadCheck": [
+  "?"
+ ],
+ "CustomCollisionDetectionEnd": [
+  ""
+ ],
+ "CustomCollisionDetectionStart": [
+  "i A[d] A[d] i"
+ ],
+ "CustomWeaveGetPara": [
+  "i"
+ ],
+ "CustomWeaveSetPara": [
+  "A"
+ ],
+ "DataPackageDownloadPrepare": [
+  ""
+ ],
+ "DragTeachSwitch": [
+  "i"
+ ],
+ "EndForceDragControl": [
+  "i i i i i A[d] A[d] A[d] A[d] d d"
+ ],
+ "ExtAxisActiveECoordSys": [
+  "i i ? ? ? ? ? ? i"
+ ],
+ "ExtAxisComputeECoordSys": [
+  ""
+ ],
+ "ExtAxisGetCoord": [
+  ""
+ ],
+ "ExtAxisMoveJ": [
+  "i ? ? ? ? d d"
+ ],
+ "ExtAxisParamConfig": [
+  "i i i d d d d d i d i i i"
+ ],
+ "ExtAxisServoOn": [
+  "i i"
+ ],
+ "ExtAxisSetHoming": [
+  "i i d d"
+ ],
+ "ExtAxisSetRefPoint": [
+  "i"
+ ],
+ "ExtAxisStartJog": [
+  "i i i d d d"
+ ],
+ "ExtDevGetUDPComParam": [
+  ""
+ ],
+ "ExtDevLoadUDPDriver": [
+  ""
+ ],
+ "ExtDevSetUDPComParam": [
+  "s i i i i i i i i i"
+ ],
+ "ExtDevUDPClientComClose": [
+  ""
+ ],
+ "ExtDevUDPClientComReset": [
+  ""
+ ],
+ "ExtDevUnloadUDPDriver": [
+  ""
+ ],
+ "FT_Activate": [
+  "i"
+ ],
+ "FT_CalCenterEnd": [
+  ""
+ ],
+ "FT_CalCenterStart": [
+  ""
+ ],
+ "FT_ComplianceStart": [
+  "d d"
+ ],
+ "FT_ComplianceStop": [
+  ""
+ ],
+ "FT_Control": [
+  "i i A[i] A[d] A[d] i i d d d i i A[8:?] i"
+ ],
+ "FT_FindSurface": [
+  "i i i d d ? d"
+ ],
+ "FT_GetConfig": [
+  ""
+ ],
+ "FT_Guard": [
+  "i i A[i] A[d] A[d] A[d]"
+ ],
+ "FT_LinInsertion": [
+  "i d d d d i"
+ ],
+ "FT_PdCogIdenCompute": [
+  ""
+ ],
+ "FT_PdCogIdenRecord": [
+  "i i"
+ ],
+ "FT_PdIdenCompute": [
+  ""
+ ],
+ "FT_PdIdenRecord": [
+  "i"
+ ],
+ "FT_RotInsertion": [
+  "i d d d i d i"
+ ],
+ "FT_SetConfig": [
+  "i i i i"
+ ],
+ "FT_SetRCS": [
+  "i A[d]"
+ ],
+ "FT_SetZero": [
+  "i"
+ ],
+ "FT_SpiralSearch": [
+  "i d d d d"
+ ],
+ "FieldBusSlaveReadAI": [
+  "i i"
+ ],
+ "FieldBusSlaveReadDI": [
+  "i i"
+ ],
+ "FieldBusSlaveWaitAI": [
+  "i i d i"
+ ],
+ "FieldBusSlaveWaitDI": [
+  "i i i"
+ ],
+ "FieldBusSlaveWriteAO": [
+  "i i A[i]"
+ ],
+ "FieldBusSlaveWriteDO": [
+  "i i A[i]"
+ ],
+ "FileDelete": [
+  "? ?"
+ ],
+ "FileDownload": [
+  "? ?"
+ ],
+ "FileUpload": [
+  "? ?"
+ ],
+ "FocusEnd": [
+  ""
+ ],
+ "FocusStart": [
+  "d d d d i"
+ ],
+ "ForceAndJointImpedanceStartStop": [
+  "i i A[d] A[d] A[d] d d"
+ ],
+ "ForceSensorComputeLoad": [
+  ""
+ ],
+ "ForceSensorSetSaveDataFlag": [
+  "?"
+ ],
+ "FrictionCompensationOnOff": [
+  "i"
+ ],
+ "GetActualJointPosRadian": [
+  "i"
+ ],
+ "GetAuxAI": [
+  "i ?"
+ ],
+ "GetAuxDI": [
+  "i ?"
+ ],
+ "GetAxleCommunicationParam": [
+  ""
+ ],
+ "GetAxleLuaEnableDevice": [
+  ""
+ ],
+ "GetAxleLuaEnableDeviceType": [
+  ""
+ ],
+ "GetAxleLuaEnableStatus": [
+  ""
+ ],
+ "GetAxleLuaGripperFunc": [
+  "i"
+ ],
+ "GetControllerIP": [
+  ""
+ ],
+ "GetCtrlOpenLUAName": [
+  ""
+ ],
+ "GetCurrentLine": [
+  ""
+ ],
+ "GetDHCompensation": [
+  ""
+ ],
+ "GetDefaultTransVel": [
+  ""
+ ],
+ "GetExAxisCoordWithID": [
+  "i"
+ ],
+ "GetExAxisDriverConfig": [
+  "i"
+ ],
+ "GetExDevProtocol": [
+  ""
+ ],
+ "GetExToolCoordWithID": [
+  "i"
+ ],
+ "GetFieldBusConfig": [
+  ""
+ ],
+ "GetForceAndTorqueDragState": [
+  ""
+ ],
+ "GetForceSensorPayload": [
+  ""
+ ],
+ "GetForceSensorPayloadCog": [
+  ""
+ ],
+ "GetForwardKin": [
+  "A[d]"
+ ],
+ "GetGripperConfig": [
+  ""
+ ],
+ "GetGripperMotionDone": [
+  ""
+ ],
+ "GetInverseKin": [
+  "i A[d] i"
+ ],
+ "GetInverseKinHasSolution": [
+  "i A[d] A[d]"
+ ],
+ "GetInverseKinRef": [
+  "i A[d] A[d]"
+ ],
+ "GetJointSoftLimitDeg": [
+  "i"
+ ],
+ "GetKernelUpgradeResult": [
+  ""
+ ],
+ "GetLaserSeamPos": [
+  "A"
+ ],
+ "GetLoadedProgram": [
+  ""
+ ],
+ "GetLuaList": [
+  ""
+ ],
+ "GetRobotCurJointsConfig": [
+  ""
+ ],
+ "GetRobotInstallAngle": [
+  ""
+ ],
+ "GetRobotRealtimeStateSamplePeriod": [
+  ""
+ ],
+ "GetRobotSN": [
+  ""
+ ],
+ "GetRobotTeachingPoint": [
+  "s"
+ ],
+ "GetSSHKeygen": [
+  ""
+ ],
+ "GetSegWeldDisDir": [
+  "? ? ? ? ? ?"
+ ],
+ "GetSegmentWeldPoint": [
+  "A[d] A[d] d"
+ ],
+ "GetSlaveFirmVersion": [
+  ""
+ ],
+ "GetSlaveHardVersion": [
+  ""
+ ],
+ "GetSlavePortErrCounter": [
+  ""
+ ],
+ "GetSoftwareVersion": [
+  ""
+ ],
+ "GetSuckerState": [
+  "i"
+ ],
+ "GetSysVarValue": [
+  "i"
+ ],
+ "GetSystemClock": [
+  ""
+ ],
+ "GetTCPOffset": [
+  "i"
+ ],
+ "GetTPDStartPose": [
+  "s"
+ ],
+ "GetTargetPayload": [
+  "i"
+ ],
+ "GetTargetPayloadCog": [
+  "i"
+ ],
+ "GetTargetPayloadWithID": [
+  "i"
+ ],
+ "GetToolCoordWithID": [
+  "i"
+ ],
+ "GetTrajectoryPointNum": [
+  ""
+ ],
+ "GetTrajectoryStartPose": [
+  "s"
+ ],
+ "GetVelFeedForwardRatio": [
+  ""
+ ],
+ "GetWObjCoordWithID": [
+  "i"
+ ],
+ "GetWObjOffset": [
+  "i"
+ ],
+ "GetWideBoxTempFanMonitorParam": [
+  ""
+ ],
+ "GetWireSearchOffset": [
+  "i i ? ? ? ? ? ? ? ? ? ? ? ?"
+ ],
+ "ImmStopJOG": [
+  ""
+ ],
+ "ImpedanceControlStartStop": [
+  "A"
+ ],
+ "IsInDragTeach": [
+  ""
+ ],
+ "JointAllParamUpgrade": [
+  ""
+ ],
+ "JointHysteresisError": [
+  ""
+ ],
+ "JointOverSpeedProtectEnd": [
+  ""
+ ],
+ "JointOverSpeedProtectStart": [
+  "i i"
+ ],
+ "JointRepeatability": [
+  ""
+ ],
+ "JointSensitivityCalibration": [
+  ""
+ ],
+ "JointSensitivityCollect": [
+  ""
+ ],
+ "JointSensitivityEnable": [
+  "A[1:i]"
+ ],
+ "KernelUpgrade": [
+  ""
+ ],
+ "LaserRecordPoint": [
+  "i i i"
+ ],
+ "LaserSensorRecord": [
+  "i i i i d d d"
+ ],
+ "LaserSensorRecord1": [
+  "i i"
+ ],
+ "LaserSensorRecordandReplay": [
+  "i i i i d d d"
+ ],
+ "LaserSensorReplay": [
+  "i i d"
+ ],
+ "LaserTrackingLaserOff": [
+  ""
+ ],
+ "LaserTrackingLaserOn": [
+  "i"
+ ],
+ "LaserTrackingLaserOnOff": [
+  "i i"
+ ],
+ "LaserTrackingSearchStart": [
+  "i ? ? ? i i i i"
+ ],
+ "LaserTrackingSearchStart_point": [
+  "i i i i i ? ? ?"
+ ],
+ "LaserTrackingSearchStart_xyz": [
+  "i i i i i"
+ ],
+ "LaserTrackingSearchStop": [
+  ""
+ ],
+ "LaserTrackingSensorConfig": [
+  "s i"
+ ],
+ "LaserTrackingSensorSamplePeriod": [
+  "i"
+ ],
+ "LaserTrackingTrackOff": [
+  ""
+ ],
+ "LaserTrackingTrackOn": [
+  "i"
+ ],
+ "LaserTrackingTrackOnOff": [
+  "i i"
+ ],
+ "LinArcFIRPlanningEnd": [
+  ""
+ ],
+ "LinArcFIRPlanningStart": [
+  "d d d d"
+ ],
+ "LoadCtrlOpenLUA": [
+  "i"
+ ],
+ "LoadDefaultProgConfig": [
+  "i s"
+ ],
+ "LoadIdentifyDynFilterInit": [
+  ""
+ ],
+ "LoadIdentifyDynVarInit": [
+  ""
+ ],
+ "LoadIdentifyGetResult": [
+  "A[d]"
+ ],
+ "LoadIdentifyMain": [
+  "A[d] A[d] d"
+ ],
+ "LoadPosSensorDriver": [
+  "i"
+ ],
+ "LoadTPD": [
+  "s"
+ ],
+ "LoadTrajectoryJ": [
+  "s d i"
+ ],
+ "LoadTrajectoryLA": [
+  "s i d i d d d d i"
+ ],
+ "LuaUpLoadUpdate": [
+  "?"
+ ],
+ "Mode": [
+  "i"
+ ],
+ "MotionQueueClear": [
+  ""
+ ],
+ "MoveAOStart": [
+  "i i i i"
+ ],
+ "MoveAOStop": [
+  ""
+ ],
+ "MoveC": [
+  "A",
+  "A[6:?] A[d] A[4:d] A[d] i A[d] A[6:?] A[d] A[4:d] A[d] i A[d] d d"
+ ],
+ "MoveCart": [
+  "A[d] i i d d d d i"
+ ],
+ "MoveGripper": [
+  "i i i i i i i d i i"
+ ],
+ "MoveIntersectLine": [
+  "A"
+ ],
+ "MoveJ": [
+  "A[d] A[6:?] i i d d d A[d] d i A[d]",
+  "A[d] A[d] i i d d d A[d] d i A[d]"
+ ],
+ "MoveL": [
+  "A",
+  "A[6:?] A[6:?] i i d d d d i A[d] i i A",
+  "A[d] A[d] i i d d d d i A[d] i i A"
+ ],
+ "MoveLTR": [
+  "i"
+ ],
+ "MoveTPD": [
+  "s i d"
+ ],
+ "MoveToIntersectLineStart": [
+  "A"
+ ],
+ "MoveToLaserRecordEnd": [
+  "i d"
+ ],
+ "MoveToLaserRecordStart": [
+  "i d"
+ ],
+ "MoveToLaserSeamPos": [
+  "A"
+ ],
+ "MoveToolAOStart": [
+  "i i i i"
+ ],
+ "MoveToolAOStop": [
+  ""
+ ],
+ "MoveTrajectoryJ": [
+  ""
+ ],
+ "MoveTrajectoryLA": [
+  ""
+ ],
+ "MultilayerOffsetTrsfToBase": [
+  "? ? ? ? ? ? ? ? ? d d d"
+ ],
+ "NewSpiral": [
+  "A"
+ ],
+ "NewSplineEnd": [
+  ""
+ ],
+ "NewSplinePoint": [
+  "A[6:?] A[d] i i d d d d i"
+ ],
+ "NewSplineStart": [
+  "i i"
+ ],
+ "PointTableDownload": [
+  "?"
+ ],
+ "PointTableSwitch": [
+  "?"
+ ],
+ "PointTableUpdateLua": [
+  "?"
+ ],
+ "PointTableUpload": [
+  "?"
+ ],
+ "PointsOffsetDisable": [
+  ""
+ ],
+ "PointsOffsetEnable": [
+  "i A[d]"
+ ],
+ "PositionorComputeECoordSys": [
+  ""
+ ],
+ "PositionorSetRefPoint": [
+  "i"
+ ],
+ "ProgramLoad": [
+  "s"
+ ],
+ "ProgramPause": [
+  ""
+ ],
+ "ProgramResume": [
+  ""
+ ],
+ "ProgramRun": [
+  ""
+ ],
+ "ProgramStop": [
+  ""
+ ],
+ "PtpFIRPlanningEnd": [
+  ""
+ ],
+ "PtpFIRPlanningStart": [
+  "d d"
+ ],
+ "RbLogDownloadPrepare": [
+  ""
+ ],
+ "ResetAllError": [
+  ""
+ ],
+ "RobotEnable": [
+  "i"
+ ],
+ "RobotMCULogCollect": [
+  ""
+ ],
+ "SegmentWeldEnd": [
+  "i i i"
+ ],
+ "SerCoderCompenParams": [
+  "A"
+ ],
+ "ServoCart": [
+  "i A[d] A[d] d d d d d"
+ ],
+ "ServoJ": [
+  "A[d] A[d] d d d d d i"
+ ],
+ "ServoJT": [
+  "A[d] d i A[d] A[d]"
+ ],
+ "ServoJTEnd": [
+  ""
+ ],
+ "ServoJTStart": [
+  ""
+ ],
+ "ServoMoveEnd": [
+  ""
+ ],
+ "ServoMoveStart": [
+  ""
+ ],
+ "SetAO": [
+  "i d i"
+ ],
+ "SetAdmittanceParams": [
+  "A"
+ ],
+ "SetAirControlExtDoNum": [
+  "i"
+ ],
+ "SetAnticollision": [
+  "i A[d] i"
+ ],
+ "SetArcDoneExtDiNum": [
+  "i"
+ ],
+ "SetArcStartExtDoNum": [
+  "i"
+ ],
+ "SetAspirated": [
+  "i i"
+ ],
+ "SetAuxAIFilterTime": [
+  "i i"
+ ],
+ "SetAuxAO": [
+  "i d ?"
+ ],
+ "SetAuxDIFilterTime": [
+  "i"
+ ],
+ "SetAuxDO": [
+  "i ? ? ?"
+ ],
+ "SetAxisDHParaConfig": [
+  "i d d d d d d d d"
+ ],
+ "SetAxleCommunicationParam": [
+  "i i i i i i i"
+ ],
+ "SetAxleFileType": [
+  "i"
+ ],
+ "SetAxleLuaEnable": [
+  "i"
+ ],
+ "SetAxleLuaEnableDeviceType": [
+  "i i i"
+ ],
+ "SetAxleLuaGripperFunc": [
+  "i A[i]"
+ ],
+ "SetCollisionDetectionMethod": [
+  "i i"
+ ],
+ "SetCollisionStrategy": [
+  "i i i i A[i]"
+ ],
+ "SetCtrlOpenLUAName": [
+  "i s"
+ ],
+ "SetCtrlOpenLuaErrCode": [
+  "i"
+ ],
+ "SetDO": [
+  "i i i i"
+ ],
+ "SetEncoderUpgrade": [
+  "s"
+ ],
+ "SetExAxisRobotPlan": [
+  "i"
+ ],
+ "SetExDevProtocol": [
+  "i"
+ ],
+ "SetExTCPPoint": [
+  "i"
+ ],
+ "SetExToolCoord": [
+  "i A[d] A[d]"
+ ],
+ "SetExToolList": [
+  "i A[d] A[d]"
+ ],
+ "SetExtDIWeldBreakOffRecover": [
+  "i i"
+ ],
+ "SetFocusCalibPoint": [
+  "i ? ? ? ? ? ?"
+ ],
+ "SetFocusPosition": [
+  "? ? ?"
+ ],
+ "SetForceSensorDragAutoFlag": [
+  "i"
+ ],
+ "SetForceSensorPayload": [
+  "d"
+ ],
+ "SetForceSensorPayloadCog": [
+  "d d d"
+ ],
+ "SetForwardWireFeed": [
+  "i i"
+ ],
+ "SetFrictionValue_ceiling": [
+  "A[d]"
+ ],
+ "SetFrictionValue_freedom": [
+  "A[d]"
+ ],
+ "SetFrictionValue_level": [
+  "A[d]"
+ ],
+ "SetFrictionValue_wall": [
+  "A[d]"
+ ],
+ "SetGripperConfig": [
+  "i i i i"
+ ],
+ "SetLimitNegative": [
+  "A[d]"
+ ],
+ "SetLimitPositive": [
+  "A[d]"
+ ],
+ "SetLoadCoord": [
+  "d d d i"
+ ],
+ "SetLoadWeight": [
+  "i d"
+ ],
+ "SetOaccScale": [
+  "d"
+ ],
+ "SetOutputResetAxleAO": [
+  "i"
+ ],
+ "SetOutputResetAxleDO": [
+  "i"
+ ],
+ "SetOutputResetCtlBoxAO": [
+  "i"
+ ],
+ "SetOutputResetCtlBoxDO": [
+  "i"
+ ],
+ "SetOutputResetExtAO": [
+  "i"
+ ],
+ "SetOutputResetExtDO": [
+  "i"
+ ],
+ "SetOutputResetSmartToolDO": [
+  "i"
+ ],
+ "SetPointToDatabase": [
+  "s A[d]"
+ ],
+ "SetPowerLimit": [
+  "i d"
+ ],
+ "SetRecoverAxleLuaErr": [
+  "?"
+ ],
+ "SetRefPointInExAxisEnd": [
+  "? ? ? ? ? ?"
+ ],
+ "SetReverseWireFeed": [
+  "i i"
+ ],
+ "SetRobotInstallAngle": [
+  "d d"
+ ],
+ "SetRobotInstallPos": [
+  "i"
+ ],
+ "SetRobotPosToAxis": [
+  "i"
+ ],
+ "SetRobotRealtimeStateSamplePeriod": [
+  "i"
+ ],
+ "SetSSHScpCmd": [
+  "i s s s s"
+ ],
+ "SetSpeed": [
+  "i"
+ ],
+ "SetStaticCollisionOnOff": [
+  "i"
+ ],
+ "SetSuckerCtrl": [
+  "i i A[i]"
+ ],
+ "SetSysServoBootMode": [
+  ""
+ ],
+ "SetSysVarValue": [
+  "i d"
+ ],
+ "SetTPDDelete": [
+  "s"
+ ],
+ "SetTPDParam": [
+  "i s i i i"
+ ],
+ "SetTPDStart": [
+  "i s i i i"
+ ],
+ "SetTcp4RefPoint": [
+  "i"
+ ],
+ "SetToolAO": [
+  "i d i"
+ ],
+ "SetToolCoord": [
+  "i A[d] i i i i"
+ ],
+ "SetToolDO": [
+  "i i i i"
+ ],
+ "SetToolList": [
+  "i A[d] i i i"
+ ],
+ "SetToolPoint": [
+  "i"
+ ],
+ "SetTorqueDetectionSwitch": [
+  "i"
+ ],
+ "SetTrajectoryJForceFx": [
+  "d"
+ ],
+ "SetTrajectoryJForceFy": [
+  "d"
+ ],
+ "SetTrajectoryJForceTorque": [
+  "A[d]"
+ ],
+ "SetTrajectoryJSpeed": [
+  "d"
+ ],
+ "SetTrajectoryJTorqueTx": [
+  "d"
+ ],
+ "SetVelFeedForwardRatio": [
+  "A[6:?]"
+ ],
+ "SetWObjCoord": [
+  "i A[d] i"
+ ],
+ "SetWObjCoordPoint": [
+  "i"
+ ],
+ "SetWObjList": [
+  "i A[d] i"
+ ],
+ "SetWebTPDStop": [
+  ""
+ ],
+ "SetWeldMachineCtrlMode": [
+  "i"
+ ],
+ "SetWeldMachineCtrlModeExtDoNum": [
+  "i"
+ ],
+ "SetWeldReadyExtDiNum": [
+  "i"
+ ],
+ "SetWideBoxTempFanMonitorParam": [
+  "i i"
+ ],
+ "SetWireForwardFeedExtDoNum": [
+  "i"
+ ],
+ "SetWireReverseFeedExtDoNum": [
+  "i"
+ ],
+ "SetWireSearchExtDIONum": [
+  "i i"
+ ],
+ "ShutDownRobotOS": [
+  ""
+ ],
+ "SingularAvoidEnd": [
+  ""
+ ],
+ "SingularAvoidStart": [
+  "i d d d"
+ ],
+ "SlaveFileWrite": [
+  "i i s"
+ ],
+ "SlavePortErrCounterClear": [
+  "i"
+ ],
+ "SoftwareUpgrade": [
+  ""
+ ],
+ "SplineEnd": [
+  ""
+ ],
+ "SplinePTP": [
+  "A[d] A[6:?] i i d d d"
+ ],
+ "SplineStart": [
+  ""
+ ],
+ "StartJOG": [
+  "i i i d d d"
+ ],
+ "StopJOG": [
+  "i"
+ ],
+ "StopMotion": [
+  ""
+ ],
+ "ToolTrsfEnd": [
+  ""
+ ],
+ "ToolTrsfStart": [
+  "i"
+ ],
+ "TractorEnable": [
+  "i"
+ ],
+ "TractorHoming": [
+  ""
+ ],
+ "TractorMoveC": [
+  "d d d"
+ ],
+ "TractorMoveL": [
+  "d d"
+ ],
+ "UnLoadPosSensorDriver": [
+  ""
+ ],
+ "UnloadCtrlOpenLUA": [
+  "i"
+ ],
+ "WaitAI": [
+  "i i d i i"
+ ],
+ "WaitAuxAI": [
+  "i i i i ?"
+ ],
+ "WaitAuxDI": [
+  "i ? i ?"
+ ],
+ "WaitDI": [
+  "i i i i"
+ ],
+ "WaitMs": [
+  "i"
+ ],
+ "WaitMultiDI": [
+  "i i i i i"
+ ],
+ "WaitSuckerState": [
+  "i i i"
+ ],
+ "WaitToolAI": [
+  "i i d i i"
+ ],
+ "WaitToolDI": [
+  "i i i i"
+ ],
+ "WeaveChangeEnd": [
+  ""
+ ],
+ "WeaveChangeStart": [
+  "i i d d"
+ ],
+ "WeaveEnd": [
+  "i"
+ ],
+ "WeaveEndSim": [
+  "i"
+ ],
+ "WeaveInspectEnd": [
+  "i"
+ ],
+ "WeaveInspectStart": [
+  "i"
+ ],
+ "WeaveOnlineSetPara": [
+  "i i d i d i i i i"
+ ],
+ "WeaveSetPara": [
+  "i i d i d d d i i i i i d d"
+ ],
+ "WeaveStart": [
+  "i"
+ ],
+ "WeaveStartSim": [
+  "i"
+ ],
+ "WeldingAbortWeldAfterBreakOff": [
+  ""
+ ],
+ "WeldingGetCheckArcInterruptionParam": [
+  ""
+ ],
+ "WeldingGetCurrentRelation": [
+  ""
+ ],
+ "WeldingGetProcessParam": [
+  "i"
+ ],
+ "WeldingGetReWeldAfterBreakOffParam": [
+  ""
+ ],
+ "WeldingGetVoltageRelation": [
+  ""
+ ],
+ "WeldingSetCheckArcInterruptionParam": [
+  "i i"
+ ],
+ "WeldingSetCurrent": [
+  "i d i i"
+ ],
+ "WeldingSetCurrentGradualChangeEnd": [
+  ""
+ ],
+ "WeldingSetCurrentGradualChangeStart": [
+  "i d d i i"
+ ],
+ "WeldingSetCurrentRelation": [
+  "d d d d i"
+ ],
+ "WeldingSetProcessParam": [
+  "i d d d d d d d d"
+ ],
+ "WeldingSetReWeldAfterBreakOffParam": [
+  "i d d i"
+ ],
+ "WeldingSetVoltage": [
+  "i d i i"
+ ],
+ "WeldingSetVoltageGradualChangeEnd": [
+  ""
+ ],
+ "WeldingSetVoltageGradualChangeStart": [
+  "i d d i i"
+ ],
+ "WeldingSetVoltageRelation": [
+  "d d d d i"
+ ],
+ "WeldingStartReWeldAfterBreakOff": [
+  ""
+ ],
+ "WireSearchEnd": [
+  "i d i i d i i"
+ ],
+ "WireSearchStart": [
+  "i d i i d i i"
+ ],
+ "WireSearchWait": [
+  "s"
+ ]
+}
