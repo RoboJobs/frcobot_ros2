@@ -157,9 +157,15 @@ def main():
     rclpy.init()
     r = Runner(marker)
 
+    started = [False]
+
     def ensure_server():
         if srv.alive():
             return True
+        if target == "real" and started[0]:
+            # never open a second session to the real controller (short sessions crashed it, F5)
+            return False
+        started[0] = True
         srv.start()
         ok = r.cli.wait_for_service(timeout_sec=20)
         time.sleep(1.0)
@@ -185,7 +191,12 @@ def main():
 
     try:
         for cmd, args, cat, _ in rows:
+            if target == "real" and started[0] and not srv.alive():
+                print("server gone: stopping (no restart on the real robot)", flush=True)
+                break
             run(cmd, args, cat)
+            if target == "real":
+                time.sleep(0.3)
         if allow_write and not a.no_motion and (a.with_motion or not a.only):
             ensure_server()
             for cmd, args in motion_block(r, r.joints()):
