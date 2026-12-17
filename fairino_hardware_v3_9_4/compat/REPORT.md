@@ -92,6 +92,18 @@ each result was produced.
 - Restarted by the operator. Read-only check at 22:57 with `tools/state_probe`
   (SDK `RPC` + `GetRobotRealTimeState` + `GetRobotErrorCode`): main/sub code 0/0,
   e-stop 0, enabled, stopped, manual mode, motion queue 0.
+- **Third outage (2026-12-17 ~23:25)**, operator reports a failure state on the robot.
+  Traffic to the robot in the minutes before: one `tools/state_probe` run (~23:24): SDK `RPC()`
+  opens TCP 20004 (state stream, read ~1 s) and TCP 8080 (nothing sent: an SDK session writes
+  to 8080 only for StopMotion/StopExtAxisJog, see offline log), one XML-RPC `GetRobotErrorCode`
+  (answered 0/0), then `CloseRPC()` closes both. ~23:26 `system.listMethods` → connection refused
+  (never delivered). 23:27 ping + HTTP GET of the web page. No motion, settings or program commands.
+  The identical probe at 22:57 was not followed by an observed outage.
+- Updated hypothesis: short-lived client sessions (connect and close of 8080/20004 within a few
+  seconds, with nothing sent on 8080) bring down the controller's communication process.
+  Long-lived sessions (ros2_cmd_server, the plugin, the Python SDK) keep their connections open.
+  To be reproduced on the simulator only. **No further connections to the real robot until the
+  operator says so.**
 
 ### F6 – CNDE (UDP 20006)
 - `CNDE_recv_thread` sends stop/config/start frames and expects 104-byte
