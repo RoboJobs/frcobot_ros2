@@ -2,6 +2,7 @@
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <vector>
+#include <limits>
 #include <algorithm>
 #include "fairino_hardware/version_control.h"
 #include "sys/mman.h"
@@ -455,7 +456,7 @@ std::string robot_command_thread::defJntPosition(std::string pos){
                 _cmd_jnt_pos_list.at(idx-1).jPos[i] = atof(iter_data->str().c_str());
             }
         }else if(idx == _cmd_jnt_pos_list.size()+1){//添加元素
-            JointPos pos;
+            JointPos pos{};
             int i=0;
             for(;iter_data != end;iter_data++,i++){
                 pos.jPos[i] = atof(iter_data->str().c_str());
@@ -508,7 +509,7 @@ std::string robot_command_thread::defCartPosition(std::string pos){
             _cmd_cart_pos_list.at(idx-1).rpy.rz = atof(iter_data->str().c_str());
 
         }else if(idx == _cmd_cart_pos_list.size()+1){//添加元素
-            DescPose add_pos;
+            DescPose add_pos{};
                 add_pos.tran.x = atof(iter_data->str().c_str());iter_data++;
                 add_pos.tran.y = atof(iter_data->str().c_str());iter_data++;
                 add_pos.tran.z = atof(iter_data->str().c_str());iter_data++;
@@ -629,7 +630,7 @@ std::string robot_command_thread::SetToolCoord(std::string para){
     std::list<std::string> datalist;
     _splitString2List(para,datalist);
     int id = std::stoi(datalist.front().c_str());datalist.pop_front();
-    DescPose trans;
+    DescPose trans{};
     _fillDescPose(datalist,trans);
 
     int typei = std::stoi(datalist.front().c_str());datalist.pop_front();
@@ -647,7 +648,7 @@ std::string robot_command_thread::SetToolPoint(std::string para){
 }
 
 std::string robot_command_thread::ComputeTool(std::string para){
-    DescPose pose;
+    DescPose pose{};
     int res = _ptr_robot->ComputeTool(&pose);
     return std::string(std::to_string(res) + "," + std::to_string(pose.tran.x) + "," +\
             std::to_string(pose.tran.y) + "," + std::to_string(pose.tran.z) + "," + \
@@ -660,7 +661,7 @@ std::string robot_command_thread::SetTcp4RefPoint(std::string para){
 }
 
 std::string robot_command_thread::ComputeTcp4(std::string para){
-    DescPose pose;
+    DescPose pose{};
     int res = _ptr_robot->ComputeTcp4(&pose);
     return std::string(std::to_string(res) + "," + std::to_string(pose.tran.x) + "," \
         + std::to_string(pose.tran.y) + "," + std::to_string(pose.tran.z) + "," + \
@@ -685,7 +686,7 @@ std::string robot_command_thread::SetToolList(std::string para){
     _splitString2List(para,list);
     
     int id = std::stoi(list.front().c_str());list.pop_front();
-    DescPose trans;
+    DescPose trans{};
     _fillDescPose(list,trans);
     int typei = std::stod(list.front().c_str());list.pop_front();
     int installi = std::stod(list.front().c_str());
@@ -745,7 +746,7 @@ std::string robot_command_thread::SetExToolList(std::string para){
  */
 std::string robot_command_thread::SetWObjCoord(std::string para){
     //int id, DescPose *coord
-    DescPose coord;
+    DescPose coord{};
     std::list<std::string> list;
     _splitString2List(para,list);
 
@@ -764,7 +765,7 @@ std::string robot_command_thread::SetWObjCoord(std::string para){
  */
 std::string robot_command_thread::SetWObjList(std::string para){
     //int id, DescPose *coord
-        DescPose coord;
+        DescPose coord{};
     std::list<std::string> list;
     _splitString2List(para,list);
 
@@ -800,7 +801,7 @@ std::string robot_command_thread::SetLoadWeight(std::string para){
  */
 std::string robot_command_thread::SetLoadCoord(std::string para){
     //DescTran *coord
-    DescTran coord;
+    DescTran coord{};
     std::list<std::string> list;
     _splitString2List(para,list);
     _fillDescTran(list,coord);
@@ -851,7 +852,7 @@ std::string robot_command_thread::SetAnticollision(std::string para){
     _splitString2List(para,list);
     
     int modei = std::stoi(list.front());list.pop_front();
-    float level[6];
+    float level[6]{};
     for(int i=0;i<6;i++){
         level[i] = std::stof(list.front());
         list.pop_front();
@@ -888,7 +889,7 @@ std::string robot_command_thread::SetLimitPositive(std::string para){
     //float limit[6]
     std::list<std::string> list;
     _splitString2List(para,list);
-    float limit[6];
+    float limit[6]{};
     for(int i=0;i<6;i++){
         limit[i] = std::stof(list.front());
         list.pop_front();
@@ -906,7 +907,7 @@ std::string robot_command_thread::SetLimitNegtive(std::string para){
     //float limit[6]
     std::list<std::string> list;
     _splitString2List(para,list);
-    float limit[6];
+    float limit[6]{};
     for(int i=0;i<6;i++){
         limit[i] = std::stof(list.front());
         list.pop_front();
@@ -946,7 +947,7 @@ std::string robot_command_thread::SetFrictionValue_level(std::string para){
     //float coeff[6]
     std::list<std::string> list;
     _splitString2List(para,list);
-    float coeff[6];
+    float coeff[6]{};
     for(int i=0;i<6;i++){
         coeff[i] = std::stof(list.front());
         list.pop_front();
@@ -965,7 +966,7 @@ std::string robot_command_thread::SetFrictionValue_wall(std::string para){
     //float coeff[6]
     std::list<std::string> list;
     _splitString2List(para,list);
-    float coeff[6];
+    float coeff[6]{};
     for(int i=0;i<6;i++){
         coeff[i] = std::stof(list.front());
         list.pop_front();
@@ -983,7 +984,7 @@ std::string robot_command_thread::SetFrictionValue_ceiling(std::string para){
     //float coeff[6]
     std::list<std::string> list;
     _splitString2List(para,list);
-    float coeff[6];
+    float coeff[6]{};
     for(int i=0;i<6;i++){
         coeff[i] = std::stof(list.front());
         list.pop_front();
@@ -1001,7 +1002,7 @@ std::string robot_command_thread::SetFrictionValue_freedom(std::string para){
     //float coeff[6]
     std::list<std::string> list;
     _splitString2List(para,list);
-    float coeff[6];
+    float coeff[6]{};
     for(int i=0;i<6;i++){
         coeff[i] = std::stof(list.front());
         list.pop_front();
@@ -1260,7 +1261,7 @@ std::string robot_command_thread::StopExtAxisJog(std::string para){
  * @retval flag,x,y,z,rx,ry,rz 
  */
 std::string robot_command_thread::ExtAxisGetCoord(std::string para){
-    DescPose cartpos;
+    DescPose cartpos{};
     int res = _ptr_robot->ExtAxisGetCoord(cartpos);
     return std::to_string(res) + "," + \
         std::to_string(cartpos.tran.x) + "," + \
@@ -1277,7 +1278,7 @@ std::string robot_command_thread::ExtAxisGetCoord(std::string para){
  * @retval flag,x,y,z,rx,ry,rz 
  */
 std::string robot_command_thread::ExtAxisMove(std::string para){
-    ExaxisPos tarpos;
+    ExaxisPos tarpos{};
     std::list<std::string> list;
     _splitString2List(para,list);
     tarpos.ePos[0] = std::stof(list.front());list.pop_front();
@@ -1296,9 +1297,9 @@ std::string robot_command_thread::ExtAxisMove(std::string para){
 std::string robot_command_thread::ExtAxisSyncMoveJ(std::string para){
     std::list<std::string> list;
     _splitString2List(para,list);
-    JointPos jntpos;
+    JointPos jntpos{};
     DescPose cartpos,offsetpos;
-    ExaxisPos epos;
+    ExaxisPos epos{};
     for(int i=0;i<6;i++){
         jntpos.jPos[i] = std::stof(list.front());
         list.pop_front();
@@ -1336,9 +1337,9 @@ std::string robot_command_thread::ExtAxisSyncMoveJ(std::string para){
 std::string robot_command_thread::ExtAxisSyncMoveL(std::string para){
     std::list<std::string> list;
     _splitString2List(para,list);
-    JointPos jntpos;
+    JointPos jntpos{};
     DescPose cartpos,offsetpos;
-    ExaxisPos epos;
+    ExaxisPos epos{};
     for(int i=0;i<6;i++){
         jntpos.jPos[i] = std::stof(list.front());
         list.pop_front();
@@ -1379,7 +1380,7 @@ std::string robot_command_thread::ExtAxisSetRefPoint(std::string para){
 }
 
 std::string robot_command_thread::ExtAxisComputeECoordSys(std::string para){
-    DescPose pose;
+    DescPose pose{};
     int res = _ptr_robot->ExtAxisComputeECoordSys(pose);
     return std::string(std::to_string(res) + "," + std::to_string(pose.tran.x) + "," + std::to_string(pose.tran.y) + \
                 "," + std::to_string(pose.tran.z) + "," + std::to_string(pose.rpy.rx) + "," + std::to_string(pose.rpy.ry) + \
@@ -1391,7 +1392,7 @@ std::string robot_command_thread::ExtAxisActiveECoordSys(std::string para){
     _splitString2List(para,datalist);
     int axiscoordnum = stoi(datalist.front());datalist.pop_front();
     int toolnum = stoi(datalist.front());datalist.pop_front();
-    DescPose pose;
+    DescPose pose{};
     _fillDescPose(datalist,pose);
     int flag = stoi(datalist.front());
     return std::to_string(_ptr_robot->ExtAxisActiveECoordSys(axiscoordnum,toolnum,pose,flag));
@@ -1470,7 +1471,7 @@ std::string robot_command_thread::ImmStopJOG(std::string para){
  */
 std::string robot_command_thread::MoveJ(std::string para){
     //JointPos *joint_pos, DescPose *desc_pos, int tool, int user, float vel, float acc, float ovl, ExaxisPos *epos, float blendT, uint8_t offset_flag, DescPose *offset_pos
-    int speed,tool,user;
+    int speed{}, tool{}, user{};
 
     float acc = this->get_parameter("MoveJLC_acc").as_double();
     float ovl = this->get_parameter("MoveJLC_ovl").as_double();
@@ -1494,8 +1495,8 @@ std::string robot_command_thread::MoveJ(std::string para){
     std::smatch num_match;
     std::string head_str = iter_data->str();
 
-    JointPos tmp_jnt_pos;
-    DescPose cartpos;
+    JointPos tmp_jnt_pos{};
+    DescPose cartpos{};
 
     if(std::regex_match(head_str,num_match,std::regex("(JNT)([0-9]*)"))){//第一个元素是否满足JNT1这种模式
         int index = atol(num_match[2].str().c_str());
@@ -1563,7 +1564,7 @@ std::string robot_command_thread::MoveJ(std::string para){
  */
 std::string robot_command_thread::MoveL(std::string para){
     //JointPos *joint_pos, DescPose *desc_pos, int tool, int user, float vel, float acc, float ovl, float blendR, ExaxisPos *epos, uint8_t search, uint8_t offset_flag, DescPose *offset_pos
-    int speed,tool,user;
+    int speed{}, tool{}, user{};
 
     float acc = this->get_parameter("MoveJLC_acc").as_double();
     float ovl = this->get_parameter("MoveJLC_ovl").as_double();
@@ -1587,8 +1588,8 @@ std::string robot_command_thread::MoveL(std::string para){
     std::smatch num_match;
     std::string head_str = iter_data->str();
 
-    JointPos tmp_jnt_pos;
-    DescPose cartpos;
+    JointPos tmp_jnt_pos{};
+    DescPose cartpos{};
 
      if(std::regex_match(head_str,num_match,std::regex("(JNT)([0-9]*)"))){//第一个元素是否满足JNT1这种模式
         int index = atol(num_match[2].str().c_str());
@@ -1654,7 +1655,7 @@ std::string robot_command_thread::MoveL(std::string para){
 std::string robot_command_thread::MoveC(std::string para){
     /*JointPos *joint_pos_p, DescPose *desc_pos_p, int ptool, int puser, float pvel, float pacc, ExaxisPos *epos_p, uint8_t poffset_flag, DescPose *offset_pos_p,
     JointPos *joint_pos_t, DescPose *desc_pos_t, int ttool, int tuser, float tvel, float tacc, ExaxisPos *epos_t, uint8_t toffset_flag, DescPose *offset_pos_t,float ovl, float blendR*/
-    int speed,tool,user;
+    int speed{}, tool{}, user{};
 
     float acc = this->get_parameter("MoveJLC_acc").as_double();
     float ovl = this->get_parameter("MoveJLC_ovl").as_double();
@@ -1784,10 +1785,10 @@ std::string robot_command_thread::ServoJ(std::string para){
     std::list<std::string> datalist;
     _splitString2List(para,datalist);
 
-    JointPos jpos;
+    JointPos jpos{};
     _fillJointPose(datalist,jpos);
 
-    ExaxisPos eaxispos;
+    ExaxisPos eaxispos{};
     eaxispos.ePos[0] = std::stod(datalist.front().c_str());datalist.pop_front();
     eaxispos.ePos[1] = std::stod(datalist.front().c_str());datalist.pop_front();
     eaxispos.ePos[2] = std::stod(datalist.front().c_str());datalist.pop_front();
@@ -1821,7 +1822,7 @@ std::string robot_command_thread::SplinePTP(std::string para){
     /*JointPos *joint_pos, DescPose *desc_pos, int tool, 
     int user, float vel, float acc, float ovl*/
     //默认进来的都是JNT数据
-    int speed,tool,user;
+    int speed{}, tool{}, user{};
 
     float acc = this->get_parameter("Spline_acc").as_double();
     float ovl = this->get_parameter("Spline_ovl").as_double();
@@ -1840,7 +1841,7 @@ std::string robot_command_thread::SplinePTP(std::string para){
         }
 
         JointPos tmp_jnt_pos = _cmd_jnt_pos_list.at(index-1);
-        DescPose cartpos;
+        DescPose cartpos{};
 
         if(_ptr_robot->GetForwardKin(&tmp_jnt_pos,&cartpos) != 0){
             RCLCPP_INFO(rclcpp::get_logger(LOGGER_NAME),msgout[msg_id(fwd_kin_error)]);
@@ -1903,8 +1904,8 @@ std::string robot_command_thread::NewSplinePoint(std::string para){
       float acc, float ovl float blendR uint8_t lastFlag*/
     //输入参数:pos,speed,lastflag
 
-    int speed,tool,user;
-    uint8_t lastflag;
+    int speed{}, tool{}, user{};
+    uint8_t lastflag{};
 
     float acc = this->get_parameter("Spline_acc").as_double();
     float ovl = this->get_parameter("Spline_ovl").as_double();
@@ -1925,7 +1926,7 @@ std::string robot_command_thread::NewSplinePoint(std::string para){
             return "-1";
         }
         DescPose cartpos = _cmd_cart_pos_list.at(index-1);
-        JointPos jntpos;
+        JointPos jntpos{};
 
         if(_ptr_robot->GetInverseKin(0,&cartpos,-1,&jntpos) != 0){
             RCLCPP_INFO(rclcpp::get_logger(LOGGER_NAME),msgout[msg_id(inv_kin_error)]);
@@ -1990,7 +1991,7 @@ std::string robot_command_thread::PointsOffsetEnable(std::string para){
     _splitString2List(para,list);
 
     int flag = std::stoi(list.front());list.pop_front();
-    DescPose cartpos;
+    DescPose cartpos{};
     _fillDescPose(list,cartpos);
     
     return std::to_string(_ptr_robot->PointsOffsetEnable(flag,&cartpos));
@@ -2013,8 +2014,8 @@ std::string robot_command_thread::PointsOffsetDisable(std::string para){
  * @retval 0-成功，其他-错误码 
  */
 std::string robot_command_thread::AuxServoSetParam(std::string para){ 
-    int servoid,servocomany,model,version,resolution;
-    double ratio;
+    int servoid{}, servocomany{}, model{}, version{}, resolution{};
+    double ratio{};
 
     std::list<std::string> list;
     _splitString2List(para,list);
@@ -2039,8 +2040,8 @@ std::string robot_command_thread::AuxServoEnable(std::string para){
     std::list<std::string> list;
     _splitString2List(para,list);
     
-    int servoid;
-    uint8_t status;
+    int servoid{};
+    uint8_t status{};
     servoid = std::stoi(list.front());list.pop_front();
     status = std::stoi(list.front());
 
@@ -2058,7 +2059,7 @@ std::string robot_command_thread::AuxServoSetControlMode(std::string para){
     std::list<std::string> list;
     _splitString2List(para,list);
 
-    int servoid,mode;
+    int servoid{}, mode{};
     servoid = std::stoi(list.front());list.pop_front();
     mode = std::stoi(list.front());
     
@@ -2075,8 +2076,8 @@ std::string robot_command_thread::AuxServoSetTargetPos(std::string para){
     std::list<std::string> list;
     _splitString2List(para,list);
 
-    int servoid;
-    double pos,speed;
+    int servoid{};
+    double pos{}, speed{};
     servoid = std::stoi(list.front());list.pop_front();
     pos = std::stod(list.front());list.pop_front();
     speed = std::stod(list.front());
@@ -2095,8 +2096,8 @@ std::string robot_command_thread::AuxServoSetTargetSpeed(std::string para){
     std::list<std::string> list;
     _splitString2List(para,list);
 
-    int servoid;
-    double speed;
+    int servoid{};
+    double speed{};
 
     servoid = std::stoi(list.front());list.pop_front();
     speed = std::stod(list.front());
@@ -2113,8 +2114,8 @@ std::string robot_command_thread::AuxServoSetTargetTorque(std::string para){
     std::list<std::string> list;
     _splitString2List(para,list);
 
-    int servoid;
-    double torque;
+    int servoid{};
+    double torque{};
     servoid = std::stoi(list.front());list.pop_front();
     torque = std::stod(list.front());
 
@@ -2131,8 +2132,8 @@ std::string robot_command_thread::AuxServoHoming(std::string para){
     std::list<std::string> list;
     _splitString2List(para,list);
 
-    int servoid,mode;
-    double searchvel,latchvel;
+    int servoid{}, mode{};
+    double searchvel{}, latchvel{};
     servoid = std::stoi(list.front());list.pop_front();
     mode = std::stoi(list.front());list.pop_front();
     searchvel = std::stod(list.front());list.pop_front();
@@ -2172,7 +2173,7 @@ std::string robot_command_thread::AuxServoSetStatusID(std::string para){
  */
 std::string robot_command_thread::ScriptLoad(std::string para){
     //program_name[64]
-    char name[64];
+    char name[64]{};
     if(!copy_name(para,name)){
         return "-1";
     }
@@ -2269,7 +2270,7 @@ std::string robot_command_thread::GetControllerVersion(std::string para){
  */
 std::string robot_command_thread::GetTCPOffset(std::string para){
     uint8_t index = std::stoi(para);
-    DescPose cartpos;
+    DescPose cartpos{};
     int res = _ptr_robot->GetTCPOffset(index,&cartpos);
     return std::to_string(res) + "," + \
             std::to_string(cartpos.tran.x) + "," + \
@@ -2286,7 +2287,7 @@ std::string robot_command_thread::GetTCPOffset(std::string para){
  * @retval a1,a2,a3,a4,a5,a6
  */
 std::string robot_command_thread::GetDHCompensation(std::string para){
-    double dhcomp[6];
+    double dhcomp[6]{};
     int res = _ptr_robot->GetDHCompensation(dhcomp);
     return std::to_string(res) + "," + \
             std::to_string(dhcomp[0]) + "," + \
@@ -2318,7 +2319,7 @@ std::string robot_command_thread::GetWeldingBreakOffState(std::string para){
  * @retval maincode,subcode
  */
 std::string robot_command_thread::GetErrorCode(std::string para){
-    int maincode,subcode;
+    int maincode{}, subcode{};
     _ptr_robot->GetRobotErrorCode(&maincode,&subcode);
     return std::string(std::to_string(maincode) + "," + std::to_string(subcode));
 }
@@ -2333,10 +2334,10 @@ std::string robot_command_thread::GetInverseKin(std::string para){
     _splitString2List(para,list);
 
     int type = std::stoi(list.front());list.pop_front();
-    DescPose cartpose;
+    DescPose cartpose{};
     _fillDescPose(list,cartpose);
     int config = std::stoi(list.front());list.pop_front();
-    JointPos jntpose;
+    JointPos jntpose{};
     int res = _ptr_robot->GetInverseKin(type,&cartpose,config,&jntpose);
     return std::string(std::to_string(res) + "," + std::to_string(jntpose.jPos[0]) + "," +\
             std::to_string(jntpose.jPos[1]) + "," + std::to_string(jntpose.jPos[2]) + "," +\
@@ -2443,7 +2444,7 @@ std::string robot_command_thread::LoadTrajectoryJ(std::string para){
     //char name[30], float ovl
     std::list<std::string> list;
     _splitString2List(para,list);
-    char name[30];
+    char name[30]{};
     // was copied without a terminator (stack bytes sent after the name) and could overflow
     if(!copy_name(list.front(),name)){
         return "-1";
@@ -2471,12 +2472,13 @@ std::string robot_command_thread::MoveTrajectoryJ(std::string para){
  */
 std::string robot_command_thread::GetTrajectoryStartPose(std::string para){
     //char name[30]
-    char name[30];
+    char name[30]{};
     if(!copy_name(para,name)){
         return "-1";
     }
-    DescPose pos;
-    if(_ptr_robot->GetTrajectoryStartPose(name,&pos) == 0){
+    DescPose pos{};
+    int res = _ptr_robot->GetTrajectoryStartPose(name,&pos);
+    if(res == 0){
         return std::to_string(pos.tran.x) + "," +\
                 std::to_string(pos.tran.y) + "," +\
                 std::to_string(pos.tran.z) + "," +\
@@ -2484,7 +2486,8 @@ std::string robot_command_thread::GetTrajectoryStartPose(std::string para){
                 std::to_string(pos.rpy.ry) + "," +\   
                 std::to_string(pos.rpy.rz);
     }else{
-        return std::string("0,0,0,0,0,0");
+        // was "0,0,0,0,0,0", indistinguishable from a real pose; return the error code
+        return std::to_string(res);
     }
 }
 
@@ -2495,7 +2498,7 @@ std::string robot_command_thread::GetTrajectoryStartPose(std::string para){
  */
 std::string robot_command_thread::GetTrajectoryPointNum(std::string para){
     //empty para
-    int num;
+    int num{};
     if(_ptr_robot->GetTrajectoryPointNum(&num) == 0){
         return std::to_string(num);
     }else{
@@ -2590,9 +2593,9 @@ std::string robot_command_thread::ComputeToolCoordWithPoints(std::string para){
     _splitString2List(para,list);
 
     int method = std::stoi(list.front().c_str());list.pop_front();
-    JointPos pos;
+    JointPos pos{};
     _fillJointPose(list,pos);
-    DescPose cartpos;
+    DescPose cartpos{};
     int res = _ptr_robot->ComputeToolCoordWithPoints(method,&pos,cartpos);
     return std::string(std::to_string(res) + "," + std::to_string(cartpos.tran.x) + "," + \
             std::to_string(cartpos.tran.y) + "," + std::to_string(cartpos.tran.z) + "," + \
@@ -2671,7 +2674,7 @@ std::string robot_command_thread::WeldingSetCheckArcInterruptionParam(std::strin
  * @retval errorcode,checkenable,arcInterruptTimeLength
  */
 std::string robot_command_thread::WeldingGetCheckArcInterruptionParam(std::string para){
-    int checkenable,arcInterruptTimeLength;
+    int checkenable{}, arcInterruptTimeLength{};
     int res = _ptr_robot->WeldingGetCheckArcInterruptionParam(&checkenable,&arcInterruptTimeLength);
     return std::string(std::to_string(res) + "," + std::to_string(checkenable) + "," \
             + std::to_string(arcInterruptTimeLength));
@@ -2703,8 +2706,8 @@ std::string robot_command_thread::WeldingSetReWeldAfterBreakOffParam(std::string
  * @retval errorcode,enable,length,velocity,movetype
  */
 std::string robot_command_thread::WeldingGetReWeldAfterBreakOffParam(std::string para){
-    int enable,moveType;
-    double length,velocity;
+    int enable{}, moveType{};
+    double length{}, velocity{};
     int res = _ptr_robot->WeldingGetReWeldAfterBreakOffParam(&enable,&length,&velocity,&moveType);
     return std::string(std::to_string(res) + "," + std::to_string(enable) + "," + \
             std::to_string(length) + "," + std::to_string(velocity) + "," + \
@@ -2761,11 +2764,11 @@ std::string robot_command_thread::WeldingAbortWeldAfterBreakOff(std::string para
 std::string robot_command_thread::PhotoelectricSensorTCPCalibration(std::string para){
     std::list<std::string> list;
     _splitString2List(para,list);
-    DescTran coord;
+    DescTran coord{};
 
     std::string luapath = list.front().c_str();list.pop_front();
     _fillDescTran(list,coord);
-    DescPose pose;
+    DescPose pose{};
     int res = _ptr_robot->PhotoelectricSensorTCPCalibration(luapath,coord,pose);
     return std::string(std::to_string(res) + "," + std::to_string(pose.tran.x) + "," + \
     std::to_string(pose.tran.y) + "," + std::to_string(pose.tran.z) + "," + \
@@ -2789,7 +2792,7 @@ std::string robot_command_thread::SetDIConfig(std::string para){
     std::list<std::string> list;
     _splitString2List(para,list);
         
-    int config[8];
+    int config[8]{};
     for(int i = 0; i < 8; i++)
     {
         config[i] = std::stoi(list.front().c_str());list.pop_front();
@@ -2813,7 +2816,7 @@ std::string robot_command_thread::SetDIConfig(std::string para){
 */
 std::string robot_command_thread::GetDIConfig(std::string para){
         
-    int config[8];
+    int config[8]{};
 
     int res = _ptr_robot->GetDIConfig(config);
     return std::string(std::to_string(res) + "," + std::to_string(config[0]) + "," + \
@@ -2842,7 +2845,7 @@ std::string robot_command_thread::SetDOConfig(std::string para){
     std::list<std::string> list;
     _splitString2List(para,list);
 
-    int config[8];
+    int config[8]{};
     for(int i = 0; i < 8; i++)
     {
         config[i] = std::stoi(list.front().c_str());list.pop_front();
@@ -2869,7 +2872,7 @@ std::string robot_command_thread::SetDOConfig(std::string para){
 */
 std::string robot_command_thread::GetDOConfig(std::string para){
         
-    int config[8];
+    int config[8]{};
 
     int res = _ptr_robot->GetDOConfig(config);
     return std::string(std::to_string(res) + "," + std::to_string(config[0]) + "," + \
@@ -2893,7 +2896,7 @@ std::string robot_command_thread::SetToolDIConfig(std::string para){
     std::list<std::string> list;
     _splitString2List(para,list);
         
-    int config[2];
+    int config[2]{};
     for(int i = 0; i < 2; i++)
     {
         config[i] = std::stoi(list.front().c_str());list.pop_front();
@@ -2916,7 +2919,7 @@ std::string robot_command_thread::SetToolDIConfig(std::string para){
 */
 std::string robot_command_thread::GetToolDIConfig(std::string para){
         
-    int config[2];
+    int config[2]{};
 
     int res = _ptr_robot->GetToolDIConfig(config);
     return std::string(std::to_string(res) + "," + std::to_string(config[0]) + "," + \
@@ -2933,7 +2936,7 @@ std::string robot_command_thread::SetDIConfigLevel(std::string para){
     std::list<std::string> list;
     _splitString2List(para,list);
         
-    int config[8];
+    int config[8]{};
     for(int i = 0; i < 8; i++)
     {
         config[i] = std::stoi(list.front().c_str());list.pop_front();
@@ -2949,7 +2952,7 @@ std::string robot_command_thread::SetDIConfigLevel(std::string para){
  * @return 错误码
  */
 std::string robot_command_thread::GetDIConfigLevel(std::string para){
-    int config[8];
+    int config[8]{};
 
     int res = _ptr_robot->GetDIConfigLevel(config);
     return std::string(std::to_string(res) + "," + std::to_string(config[0]) + "," + \
@@ -2968,7 +2971,7 @@ std::string robot_command_thread::SetDOConfigLevel(std::string para){
     std::list<std::string> list;
     _splitString2List(para,list);
         
-    int config[8];
+    int config[8]{};
     for(int i = 0; i < 8; i++)
     {
         config[i] = std::stoi(list.front().c_str());list.pop_front();
@@ -2987,7 +2990,7 @@ std::string robot_command_thread::GetDOConfigLevel(std::string para){
     std::list<std::string> list;
     _splitString2List(para,list);
         
-    int config[8];
+    int config[8]{};
 
     int res = _ptr_robot->GetDOConfigLevel(config);
     return std::string(std::to_string(res) + "," + std::to_string(config[0]) + "," + \
@@ -3006,7 +3009,7 @@ std::string robot_command_thread::SetToolDIConfigLevel(std::string para){
     std::list<std::string> list;
     _splitString2List(para,list);
         
-    int config[2];
+    int config[2]{};
     for(int i = 0; i < 2; i++)
     {
         config[i] = std::stoi(list.front().c_str());list.pop_front();
@@ -3022,7 +3025,7 @@ std::string robot_command_thread::SetToolDIConfigLevel(std::string para){
  * @return 错误码
  */
 std::string robot_command_thread::GetToolDIConfigLevel(std::string para){        
-    int config[2];
+    int config[2]{};
 
     int res = _ptr_robot->GetToolDIConfigLevel(config);
     return std::string(std::to_string(res) + "," + std::to_string(config[0]) + "," + \
@@ -3038,7 +3041,7 @@ std::string robot_command_thread::SetStandardDILevel(std::string para){
     std::list<std::string> list;
     _splitString2List(para,list);
         
-    int config[8];
+    int config[8]{};
     for(int i = 0; i < 8; i++)
     {
         config[i] = std::stoi(list.front().c_str());list.pop_front();
@@ -3054,7 +3057,7 @@ std::string robot_command_thread::SetStandardDILevel(std::string para){
  * @return 错误码
  */
 std::string robot_command_thread::GetStandardDILevel(std::string para){        
-    int config[8];
+    int config[8]{};
 
     int res = _ptr_robot->GetStandardDILevel(config);
     return std::string(std::to_string(res) + "," + std::to_string(config[0]) + "," + \
@@ -3073,7 +3076,7 @@ std::string robot_command_thread::SetStandardDOLevel(std::string para){
     std::list<std::string> list;
     _splitString2List(para,list);
         
-    int config[8];
+    int config[8]{};
     for(int i = 0; i < 8; i++)
     {
         config[i] = std::stoi(list.front().c_str());list.pop_front();
@@ -3090,7 +3093,7 @@ std::string robot_command_thread::SetStandardDOLevel(std::string para){
  * @return 错误码
  */
 std::string robot_command_thread::GetStandardDOLevel(std::string para){
-    int config[8];
+    int config[8]{};
 
     int res = _ptr_robot->GetStandardDOLevel(config);
     return std::string(std::to_string(res) + "," + std::to_string(config[0]) + "," + \
@@ -3149,15 +3152,15 @@ std::string robot_command_thread::OpenLuaDownload(std::string para){
 std::string robot_command_thread::ExtDevGetUDPComParam(std::string para){
         
     std::string ip;
-    int port;
-    int period;
-    int lossPkgTime;
-    int lossPkgNum;
-    int disconnectTime;
-    int reconnectEnable;
-    int reconnectPeriod;
-    int reconnectNum;
-    int selfStart;
+    int port{};
+    int period{};
+    int lossPkgTime{};
+    int lossPkgNum{};
+    int disconnectTime{};
+    int reconnectEnable{};
+    int reconnectPeriod{};
+    int reconnectNum{};
+    int selfStart{};
 
     int res = _ptr_robot->ExtDevGetUDPComParam(ip, port, period, lossPkgTime, lossPkgNum, disconnectTime, reconnectEnable, reconnectPeriod, reconnectNum, selfStart);
     std::cout << "UDPComParam result:" << std::endl;
@@ -3725,11 +3728,11 @@ std::string robot_command_thread::AuxServoSetEmergencyStopAcc(std::string para){
  * @retval 0-成功，其他-错误码 
  */
 std::string robot_command_thread::WeldingGetCurrentRelation(std::string para){
-    double currentMin;
-    double currentMax;
-    double outputVoltageMin;
-    double outputVoltageMax;
-    int AOIndex;
+    double currentMin{};
+    double currentMax{};
+    double outputVoltageMin{};
+    double outputVoltageMax{};
+    int AOIndex{};
 
     int res = _ptr_robot->WeldingGetCurrentRelation(&currentMin,&currentMax,&outputVoltageMin,&outputVoltageMax,&AOIndex);
     return std::string(std::to_string(res) + "," + std::to_string(currentMin) + "," +\
@@ -3747,11 +3750,11 @@ std::string robot_command_thread::WeldingGetCurrentRelation(std::string para){
  * @retval 0-成功，其他-错误码 
  */
 std::string robot_command_thread::WeldingGetVoltageRelation(std::string para){
-    double weldVoltageMin;
-    double weldVoltageMax;
-    double outputVoltageMin;
-    double outputVoltageMax;
-    int AOIndex;
+    double weldVoltageMin{};
+    double weldVoltageMax{};
+    double outputVoltageMin{};
+    double outputVoltageMax{};
+    int AOIndex{};
 
     int res = _ptr_robot->WeldingGetVoltageRelation(&weldVoltageMin,&weldVoltageMax,&outputVoltageMin,&outputVoltageMax,&AOIndex);
     return std::string(std::to_string(res) + "," + std::to_string(weldVoltageMin) + "," +\
@@ -3765,9 +3768,16 @@ std::string robot_command_thread::WeldingGetVoltageRelation(std::string para){
  * @retval 0-成功，其他-错误码 
  */
 std::string robot_command_thread::GetExDevProtocol(std::string para){
-    int protocol;
+    // libfairino 2.3.4 returns 0 without writing `protocol` (controller replies [0, value]);
+    // report an error instead of an unset value.
+    const int unset = std::numeric_limits<int>::min();
+    int protocol = unset;
 
     int res = _ptr_robot->GetExDevProtocol(&protocol);
+    if(res == 0 && protocol == unset){
+        RCLCPP_WARN(rclcpp::get_logger(LOGGER_NAME), "GetExDevProtocol: SDK returned no value");
+        return "-1";
+    }
     return std::string(std::to_string(res) + "," + std::to_string(protocol));
 }
 
@@ -3787,11 +3797,11 @@ std::string robot_command_thread::AuxServoGetParam(std::string para){
 
     int servoId = std::stoi(list.front());list.pop_front();
 
-    int servoCompany;
-    int servoModel;
-    int servoSoftVersion;
-    int servoResolution;
-    double axisMechTransRatio;
+    int servoCompany{};
+    int servoModel{};
+    int servoSoftVersion{};
+    int servoResolution{};
+    double axisMechTransRatio{};
 
     int res = _ptr_robot->AuxServoGetParam(servoId,&servoCompany,&servoModel,&servoSoftVersion,&servoResolution,&axisMechTransRatio);
     return std::string(std::to_string(res) + "," + std::to_string(servoCompany) + "," +\
@@ -3805,8 +3815,8 @@ std::string robot_command_thread::AuxServoGetParam(std::string para){
  * @return  错误码
  */
 std::string robot_command_thread::AuxServoGetAcc(std::string para){
-    double acc;
-    double dec;
+    double acc{};
+    double dec{};
 
     int res = _ptr_robot->AuxServoGetAcc(acc,dec);
     return std::string(std::to_string(res) + "," + std::to_string(acc) + "," + \
@@ -3820,8 +3830,8 @@ std::string robot_command_thread::AuxServoGetAcc(std::string para){
  * @return  错误码
  */
 std::string robot_command_thread::AuxServoGetEmergencyStopAcc(std::string para){
-    double acc;
-    double dec;
+    double acc{};
+    double dec{};
 
     int res = _ptr_robot->AuxServoGetEmergencyStopAcc(acc,dec);
     return std::string(std::to_string(res) + "," + std::to_string(acc) + "," + \
