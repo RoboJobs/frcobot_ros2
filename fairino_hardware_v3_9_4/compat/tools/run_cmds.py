@@ -131,6 +131,7 @@ def main():
     ap.add_argument("--server-log", default=None)
     ap.add_argument("--only", help="comma-separated commands")
     ap.add_argument("--no-motion", action="store_true")
+    ap.add_argument("--with-motion", action="store_true", help="run the motion block even with --only")
     a = ap.parse_args()
 
     target = a.target
@@ -179,7 +180,7 @@ def main():
     try:
         for cmd, args, cat, _ in rows:
             run(cmd, args, cat)
-        if allow_write and not a.no_motion and not a.only:
+        if allow_write and not a.no_motion and (a.with_motion or not a.only):
             ensure_server()
             for cmd, args in motion_block(r, r.joints()):
                 run(cmd, args, "motion")
