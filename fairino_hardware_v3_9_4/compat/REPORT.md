@@ -11,7 +11,7 @@ each result was produced.
 | 1 Transport / protocol | done for 8080/8081/20003/20004; 20006 (CNDE) pending a live controller |
 | 2 Static API matrix | done offline (`data/offline/matrix.md`); controller side partial (see F4) |
 | 3 Simulator dynamic tests | **blocked**: simulator controller process down since ~19:13 (F9). Needs a container restart |
-| 4 Real robot (staged) | stage A (read-only) **paused**: two communication outages (F5) |
+| 4 Real robot (staged) | **blocked**: controller communication down since 19:57 (F5), needs a restart |
 | 5 Fixes | 14 commits (table below) |
 | 6 MoveIt2 readiness | plugin fixed and verified offline; sim/real activation pending |
 
@@ -81,6 +81,9 @@ each result was produced.
   20003 that sends no request takes the controller's communication process down.
   The SDK always sends complete requests. Port scanners or health checks would not.
 - Since then, nothing touches the robot's ports except complete requests.
+- **Second outage did not recover on its own**: still refused (20003 and 8080)
+  at 20:14, 17 min after it started. The first one recovered after ~5 min.
+  The controller probably needs a restart (WebApp or power cycle).
 
 ### F6 – CNDE (UDP 20006)
 - `CNDE_recv_thread` sends stop/config/start frames and expects 104-byte
