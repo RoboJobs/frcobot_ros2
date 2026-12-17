@@ -454,6 +454,9 @@ void robot_version_thread::_state_recv_callback(){
                     "export LD_LIBRARY_PATH=" + libdir + ":$LD_LIBRARY_PATH ; "
                     "trap \"kill $(jobs -p)\" SIGINT; "  // 捕获 SIGINT 并关闭后台进程
                     "ros2 run " + pkg + " ros2_cmd_server &";  // 后台运行 ros2_cmd_server
+            // std::system() 使用 /bin/sh(dash)，不支持 source / trap SIGINT，需用 bash 执行
+            // std::system() runs /bin/sh (dash on Ubuntu), which lacks `source` and `trap SIGINT`
+            cmd = "bash -c '" + cmd + "'";
 
             // 阻塞运行
             std::thread([cmd]() {
