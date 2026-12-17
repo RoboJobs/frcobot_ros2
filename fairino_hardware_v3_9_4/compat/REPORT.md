@@ -3,16 +3,16 @@
 Progress log and findings. See `PLAN.md` for the method and `tools/` for how
 each result was produced.
 
-## Status (2026-12-17 20:00)
+## Status (2026-12-17 23:20)
 
 | Phase | State |
 |---|---|
 | 0 Test infrastructure | done: configurable IP, fake controller, logging proxy, signature probe, runner, analysis, plugin bench |
 | 1 Transport / protocol | done for 8080/8081/20003/20004; 20006 (CNDE) pending a live controller |
 | 2 Static API matrix | done offline (`data/offline/matrix.md`); controller side partial (see F4) |
-| 3 Simulator dynamic tests | **blocked**: simulator controller does not start even after a container restart (F9) |
+| 3 Simulator dynamic tests | stage A done (reads, local, IO, program, transient config, motion block) and plugin bench passed (F13, F14); persistent config/peripheral writes pending a container snapshot |
 | 4 Real robot (staged) | restarted by operator, healthy (read-only check 22:57); not started |
-| 5 Fixes | 14 commits (table below) |
+| 5 Fixes | see table below |
 | 6 MoveIt2 readiness | plugin fixed and verified offline; sim/real activation pending |
 
 ## Fixes committed (branch `feature/fix-incompatible`)
@@ -31,6 +31,9 @@ each result was produced.
 | c1e16b1 | plugin | version-specific plugin name (12 packages register the same name) |
 | a5ce3a9 | cmd server | `ServoJ` command period truncated to `int` (0.008 → 0) |
 | 8dc7e8c | cmd server | file names sent without terminator / possible stack overflow |
+| 28a68d6 | cmd server | outputs printed uninitialised on SDK errors (114 locals); `GetExDevProtocol` SDK bug; `GetTrajectoryStartPose` hid errors |
+| 239270f | cmd server | `MoveC` with JNT points sent unset joint positions (shadowed locals) |
+| e3ec159 | cmd server | `nonrt_state_data` joints/poses/IO/errors from the SDK realtime state; unknown 8081 layouts no longer published |
 
 ## Findings
 
@@ -45,6 +48,8 @@ each result was produced.
   bytes come later. Of the published fields, only `UDPCmdState` lies after that point.
 - Sim: frame_len 10892, a different layout. No package in the repo matches either.
 - Upstream v4_0_2 dropped the 8081 reader and uses the SDK state.
+- Fixed in e3ec159: the topic's state fields come from the SDK realtime state; 8081-only
+  fields are published only for the verified sizes 9861/9875 (F13 shows why).
 
 ### F3 – 20004 RT state (`ROBOT_STATE_PKG`), used by the SDK and the plugin
 - Both controllers send 1236 B = `sizeof(ROBOT_STATE_PKG)` in SDK 2.3.4 ✔
@@ -140,6 +145,34 @@ each result was produced.
   SDK**: they are newer, C++-SDK-only methods. The ROS commands of the same names depend on them.
 - `SetWeldMachineCtrlMode`: C++ sends `(mode, ioType)`, Python sends `(mode)`. To be checked
   on the simulator.
+
+### F13 – Simulator, stage A (2026-12-17 23:07, `data/sim/`)
+- 60 commands (reads, local, IO, program, transient config) + motion block, through the proxy.
+  Server never died. Controller-side results:
+  - `Get/Set{DI,DO,ToolDI}Config[Level]`, `Get/SetStandard{DI,DO}Level`: fault -506
+    "method not defined" (v3.9.1 simulator; also absent from the Python SDK, F12).
+    The ROS layer printed stack garbage after the -4 → fixed (28a68d6).
+  - `GetExDevProtocol`: controller replies `[0, 4096]`; libfairino 2.3.4 returns 0 and leaves the
+    output unset (reproduced with a 5-line SDK program) → ROS returns -1 now.
+  - `GetTrajectoryStartPose` (missing file): controller error 8, ROS reported a zero pose → fixed.
+  - `ComputeTcp4` without recorded points: fault -500 (controller cannot encode NaN). Controller quirk.
+  - `SetAuxDO/AO` 116, `ScriptLoad`/`LuaDelete` 144, `LoadTrajectoryJ` 8: expected errors
+    (no aux board / file). The requests were well-formed.
+- **Motion block with joints from `/nonrt_state_data` read all zeros** (8081 layout mismatch, F2):
+  the simulator was commanded towards the zero pose, stopped at about (0.1,-77.8,77.8,-77.8,-77.8,0)
+  with fault 1/3. Fixed in e3ec159 (topic now from the SDK state) and the runner refuses
+  all-zero joint readings. **This would have been dangerous on the real robot.**
+- `MoveC` returned 69: the request carried zero joint positions (shadowing bug) → fixed (239270f).
+- Rerun after the fixes (`results_motion.jsonl`): every motion command returns 0, including MoveC,
+  spline, jog, ServoJ and StopMotion; the simulator ended fault-free at its start pose.
+
+### F14 – ros2_control plugin on the simulator (2026-12-17 23:16)
+- `plugin_test/run_plugin_test.sh 127.0.0.2` (through the proxy), 100 Hz, JTC goals: hold,
+  +1° on j1 in 3 s, back. All three SUCCEEDED and the simulator followed exactly
+  (0.136° → 1.136° → 0.136°). `/joint_states` equals the SDK reading.
+- Controller traffic: `ServoMoveStart` ×1 (0), 4143 `ServoJ` at 100.0/s (gap p50 10.0 ms,
+  p95 11.0 ms, max 16.9 ms), cmdT 0.01, all replies 0; `ServoMoveEnd` ×1 (0).
+- SIGINT: "System successfully stopped", deactivate/shutdown successful, exit 0.
 
 ### F10 – Packaging
 - The binaries could not load `libfairino.so.2` after a rebuild unless the
