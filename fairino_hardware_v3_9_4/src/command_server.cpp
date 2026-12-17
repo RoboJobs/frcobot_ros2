@@ -1,6 +1,8 @@
 #include "fairino_hardware/command_server.hpp"
 #include <sys/types.h>
 #include <sys/socket.h>
+#include <vector>
+#include <algorithm>
 #include "fairino_hardware/version_control.h"
 #include "sys/mman.h"
 
@@ -4052,42 +4054,51 @@ int robot_recv_thread::setKeepAlive(int fd, int idle_time, int interval_time, in
  * @brief 8081反馈数据端口topic监听回调函数
 */
 void robot_recv_thread::_state_recv_callback(){
+    /*
+     * 8081帧格式 / frame layout on the wire:
+     *   head[7]("/f/bIII") | frame_len(int32) | payload | end[7]("III/b/f")
+     *   帧总长 / total frame size = 11 + frame_len + 3
+     * 控制器固件可能比本功能包的CTRL_STATE多发送字段（例如固件3.9.4的新版本多14字节）。
+     * 整帧先收进按frame_len分配的缓冲区，再按CTRL_STATE大小截取，避免缓冲区越界。
+     * The controller may send more fields than CTRL_STATE knows about, so the whole
+     * frame is received into a buffer sized from frame_len, then truncated to CTRL_STATE.
+     */
+    static constexpr size_t FRAME_HEAD_LEN = 11;            // head[7] + frame_len
+    static constexpr int32_t FRAME_MAX_LEN = 1 << 20;        // 防止异常帧长度 / sanity limit
     static bool concatante_flag = 0;//帧数据拼接flag
     static std::once_flag oneflag;
     static _CTRL_STATE ctrl_state;
-    static uint32_t delta_length = 0;
-    static int length_left = 0;
-    static uint32_t begin_index = 0;
+    static std::vector<char> frame_buff;                     // 当前帧缓存 / current frame
+    static size_t frame_total = 0;                           // 当前帧总长度 / total size
+    static size_t frame_received = 0;                        // 已接收长度 / bytes received
     static std::queue<_CTRL_STATE> ctrl_state_store_buff;//用于存储缓存区多余的数据，需要限制长度
-    static char ctrl_state_temp_buff[_CTRL_STATE_SIZE] = {0};//用于临时存储不完整帧的数据，之后用于数据拼接
     static uint64_t motion_done_triggle_time = RCL_NS_TO_S(rclcpp::Clock().now().nanoseconds());
     static int last_motion_done_flag = -1;
 
    /* 如果处于重连流程，不需要再读取，直接返回 */
     if(_reconnect_flag){
-        //RCLCPP_INFO(rclcpp::get_logger(LOGGER_NAME),"重连中，请等待......");
+        concatante_flag = 0;//重连后从新帧头开始 / restart from a frame head after reconnect
         return;
     }
 
-    if(!concatante_flag){//不需要数据拼接的情况
-        char recv_buff[_CTRL_STATE_SIZE] = {0};
+    if(!concatante_flag){//寻找新的帧头 / look for a new frame head
+        char head_buff[FRAME_HEAD_LEN] = {0};
         int length_read = 0;
 
         //使用while循环寻找帧头，这个对于数据错乱重新寻数据的时候有用
         do{
-            length_read = recv(_socketfd1,recv_buff,1,0);
+            length_read = recv(_socketfd1,head_buff,1,0);
             // 这里是非阻塞读，开启探针后，当recv失败时，通过errno查看结果
             if ((length_read == 0) || ((length_read == -1) && (errno != EINTR )&&\
             (errno != EWOULDBLOCK) && (errno != EAGAIN))){
                 _reconnect_flag.store(true);
-                //_p_robot->CloseRPC();
-                //RCLCPP_INFO(rclcpp::get_logger(LOGGER_NAME),"SDK关闭连接");
-                RCLCPP_INFO(rclcpp::get_logger(LOGGER_NAME),msgout[msg_id(network_diconnect)]);
+                RCLCPP_INFO(rclcpp::get_logger(LOGGER_NAME),"%s (recv=%d, errno=%d: %s)",
+                    msgout[msg_id(network_diconnect)],length_read,errno,strerror(errno));
                 break;
             }
-            if(length_read == 1 && recv_buff[0] == '/'){
-                length_read = recv(_socketfd1,&recv_buff[1],3,0);
-                std::string head_str(recv_buff,4); 
+            if(length_read == 1 && head_buff[0] == '/'){
+                length_read = recv(_socketfd1,&head_buff[1],3,0);
+                std::string head_str(head_buff,4);
                 if(length_read == 3 && head_str == "/f/b"){
                     break;
                 }
@@ -4098,88 +4109,65 @@ void robot_recv_thread::_state_recv_callback(){
             return;
         }
 
-        int len = recv(_socketfd1,&recv_buff[4],7,0);
-        if(len == -1){
+        int len = recv(_socketfd1,&head_buff[4],FRAME_HEAD_LEN-4,0);
+        if(len != (int)(FRAME_HEAD_LEN-4)){//帧头不完整，重新寻找帧头 / incomplete head, resync
             return;
         }
-        int32_t* ptr_frame_length = (int32_t*)(&recv_buff[7]);
-        if(*ptr_frame_length < (_CTRL_STATE_SIZE-14)){//帧长度小于等于预期，直接填装
+        int32_t frame_length = 0;
+        memcpy(&frame_length,&head_buff[7],sizeof(frame_length));
+        if(frame_length <= 0 || frame_length > FRAME_MAX_LEN){//异常帧长度，重新寻找帧头 / bogus length, resync
+            RCLCPP_ERROR(rclcpp::get_logger(LOGGER_NAME),msgout[msg_id(search_head_again)]);
+            return;
+        }
+        if(frame_length < (int32_t)(_CTRL_STATE_SIZE-14)){//帧长度小于预期
             std::call_once(oneflag,[&](){
-                RCLCPP_WARN(rclcpp::get_logger(LOGGER_NAME),msgout[msg_id(feedback_data_small)]
-                    //_CTRL_STATE_SIZE-14-*ptr_frame_length
-                );
+                RCLCPP_WARN(rclcpp::get_logger(LOGGER_NAME),"%s (frame_len=%d, expected=%d)",
+                    msgout[msg_id(feedback_data_small)],frame_length,(int)(_CTRL_STATE_SIZE-14));
             });
-            delta_length = 0;
-        }else if(*ptr_frame_length > (_CTRL_STATE_SIZE-14)){//帧长度大于预期，需要削去多余数据，默认削去尾部数据
+        }else if(frame_length > (int32_t)(_CTRL_STATE_SIZE-14)){//帧长度大于预期，多余的尾部字段会被丢弃
             std::call_once(oneflag,[&](){
-                RCLCPP_WARN(rclcpp::get_logger(LOGGER_NAME),msgout[msg_id(feedback_data_large)]);
+                RCLCPP_WARN(rclcpp::get_logger(LOGGER_NAME),"%s (frame_len=%d, expected=%d)",
+                    msgout[msg_id(feedback_data_large)],frame_length,(int)(_CTRL_STATE_SIZE-14));
             });
-            delta_length = *ptr_frame_length - _CTRL_STATE_SIZE + 14;
-        }else{
-            delta_length = 0;
         }
-        
-        int future_len = *ptr_frame_length + 3;//注意别漏掉帧尾的数据，需要考虑到已经读了frame_length
-        char oneshot_buff[future_len] = {0};
-        int recv_length = recv(_socketfd1,oneshot_buff,future_len,0);
-        memset(ctrl_state_temp_buff,0,_CTRL_STATE_SIZE);
-        if(recv_length < future_len){//获取长度小于预期，说明帧数据需要进行拼接
-            if(recv_length != -1){
-                concatante_flag = 1;
-                memcpy(&recv_buff[11],oneshot_buff,recv_length);//如果是数据长度差太多，执行这句可能出现数组越界的情况
-                memcpy(ctrl_state_temp_buff,recv_buff,_CTRL_STATE_SIZE);
-                length_left = future_len - recv_length;
-                begin_index = recv_length + 11;
-                //RCLCPP_INFO(rclcpp::get_logger(LOGGER_NAME),"已读取数据长度：%i,剩余长度：%i",recv_length,length_left);
-            }
-            return;
-        }else{//recv_length == *ptr_frame_length
-            memcpy(&recv_buff[11],oneshot_buff,future_len-delta_length);
-            memcpy(&ctrl_state, recv_buff, sizeof(ctrl_state));
-            if(ctrl_state_store_buff.size() < 3){
-                ctrl_state_store_buff.push(ctrl_state);//将数据放入队列中
-            }else{//如果队列中数据满10个，那么删掉队列头部数据然后队尾再插入数据
-                ctrl_state_store_buff.pop();//弹出队首的元素
-                ctrl_state_store_buff.push(ctrl_state);
-            }
-        }
-    }else{//需要数据拼接的情况
-        //RCLCPP_INFO(rclcpp::get_logger(LOGGER_NAME),"进入拼接状态,%i",length_left);
-        char concatante_buff[length_left] = {0};
-        int length_concatante = recv(_socketfd1,concatante_buff,length_left,0);
-        if ((length_concatante == 0) || ((length_concatante == -1) && (errno != EINTR )&&\
-        (errno != EWOULDBLOCK) && (errno != EAGAIN))){
-            _reconnect_flag.store(true);
-            RCLCPP_INFO(rclcpp::get_logger(LOGGER_NAME),msgout[msg_id(network_diconnect)]);
-            return;
-        }
-        if(length_concatante < length_left){
-            if(length_concatante != -1){
-                memcpy(&ctrl_state_temp_buff[begin_index],concatante_buff,length_concatante);
-                begin_index += length_concatante;
-                length_left -= length_concatante;
-                //RCLCPP_INFO(rclcpp::get_logger(LOGGER_NAME),"已读取拼接数据长度2：%i,剩余长度：%i",length_concatante,length_left);
-            }
-            return;
-        }else{//length_concatante == length_left
-            concatante_flag = 0;
-            //RCLCPP_INFO(rclcpp::get_logger(LOGGER_NAME),"获得最后一段帧数据：%i,%i",length_concatante,delta_length);
-            std::string tail(&concatante_buff[length_left-7],7);
-            if(tail == "III/b/f" && length_concatante>delta_length){
-                memcpy(&ctrl_state_temp_buff[begin_index],concatante_buff,length_concatante-delta_length);
-                memcpy(&ctrl_state,ctrl_state_temp_buff,_CTRL_STATE_SIZE);
-                if(ctrl_state_store_buff.size() < 3){
-                    ctrl_state_store_buff.push(ctrl_state);//将数据放入队列中
-                }else{//如果队列中数据满10个，那么删掉队列头部数据然后队尾再插入数据
-                    ctrl_state_store_buff.pop();//弹出队首的元素
-                    ctrl_state_store_buff.push(ctrl_state);
-                }
-            }else{
-                //RCLCPP_ERROR(rclcpp::get_logger(LOGGER_NAME),"帧数据拼接失败，帧尾数据校验失败，重新寻找帧头,%i,%i",length_concatante,length_left);
-                RCLCPP_ERROR(rclcpp::get_logger(LOGGER_NAME),msgout[msg_id(search_head_again)]);
-                return;
-            }
-        }
+
+        frame_total = FRAME_HEAD_LEN + frame_length + 3;
+        frame_buff.assign(frame_total,0);
+        memcpy(frame_buff.data(),head_buff,FRAME_HEAD_LEN);
+        frame_received = FRAME_HEAD_LEN;
+        concatante_flag = 1;
+    }
+
+    //读取帧剩余数据（可能分多次到达）/ read the rest of the frame (may take several calls)
+    int length_recv = recv(_socketfd1,frame_buff.data()+frame_received,frame_total-frame_received,0);
+    if ((length_recv == 0) || ((length_recv == -1) && (errno != EINTR )&&\
+    (errno != EWOULDBLOCK) && (errno != EAGAIN))){
+        _reconnect_flag.store(true);
+        concatante_flag = 0;
+        RCLCPP_INFO(rclcpp::get_logger(LOGGER_NAME),"%s (recv=%d, errno=%d: %s)",
+            msgout[msg_id(network_diconnect)],length_recv,errno,strerror(errno));
+        return;
+    }
+    if(length_recv > 0){
+        frame_received += length_recv;
+    }
+    if(frame_received < frame_total){//数据未收全，下次继续拼接 / wait for the rest
+        return;
+    }
+    concatante_flag = 0;
+
+    std::string tail(&frame_buff[frame_total-7],7);
+    if(tail != "III/b/f"){
+        RCLCPP_ERROR(rclcpp::get_logger(LOGGER_NAME),msgout[msg_id(search_head_again)]);
+        return;
+    }
+    memset(&ctrl_state,0,sizeof(ctrl_state));
+    memcpy(&ctrl_state,frame_buff.data(),std::min(frame_total,(size_t)_CTRL_STATE_SIZE));
+    if(ctrl_state_store_buff.size() < 3){
+        ctrl_state_store_buff.push(ctrl_state);//将数据放入队列中
+    }else{//如果队列中数据满3个，那么删掉队列头部数据然后队尾再插入数据
+        ctrl_state_store_buff.pop();//弹出队首的元素
+        ctrl_state_store_buff.push(ctrl_state);
     }
 
     //下面是从队列中读取数据
