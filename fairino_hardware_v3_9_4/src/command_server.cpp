@@ -253,10 +253,14 @@ robot_command_thread::robot_command_thread(const std::string node_name):rclcpp::
  */
 robot_command_thread::~robot_command_thread()
 {
-    //_ptr_robot->CloseRPC();
     // _ptr_robot是unique_ptr，手动调用析构函数会导致重复析构(double free)
     // _ptr_robot is a unique_ptr: calling ~FRRobot() by hand destroyed it twice (double free)
-    _ptr_robot.reset();
+    if(_ptr_robot){
+        // Stop the SDK's threads first: ~FRRobot() frees the realtime state buffer while
+        // its 20004 receive thread may still be writing into it (heap use-after-free).
+        _ptr_robot->CloseRPC();
+        _ptr_robot.reset();
+    }
 }
 
 
@@ -294,6 +298,15 @@ void robot_command_thread::_parseROSCommandData_callback(
                     res->cmd_res = "-1";
                 }catch(const std::logic_error& e){
                     RCLCPP_ERROR(rclcpp::get_logger(LOGGER_NAME),msgout[msg_id(invalid_paranum)]);
+                    res->cmd_res = "-1";
+                }catch(const std::exception& e){
+                    RCLCPP_ERROR(rclcpp::get_logger(LOGGER_NAME),"%s: exception: %s",func_name.c_str(),e.what());
+                    res->cmd_res = "-1";
+                }catch(...){
+                    // libfairino throws XmlRpc::XmlRpcException when a controller reply
+                    // does not have the shape it expects; uncaught, it aborts the node
+                    RCLCPP_ERROR(rclcpp::get_logger(LOGGER_NAME),
+                        "%s: SDK exception (unexpected controller reply)",func_name.c_str());
                     res->cmd_res = "-1";
                 }
             }
