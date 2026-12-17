@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<!-- Minimal 6-joint robot to exercise FairinoHardwareInterface (not the real kinematics) -->
+<robot name="fairino_plugin_test">
+  <link name="l0"/>
+  <link name="l1"/>
+  <link name="l2"/>
+  <link name="l3"/>
+  <link name="l4"/>
+  <link name="l5"/>
+  <link name="l6"/>
+  <joint name="j1" type="revolute"><parent link="l0"/><child link="l1"/>
+    <origin xyz="0 0 0.1"/><axis xyz="0 0 1"/><limit lower="-6.28" upper="6.28" effort="100" velocity="3.14"/></joint>
+  <joint name="j2" type="revolute"><parent link="l1"/><child link="l2"/>
+    <origin xyz="0 0 0.1"/><axis xyz="0 0 1"/><limit lower="-6.28" upper="6.28" effort="100" velocity="3.14"/></joint>
+  <joint name="j3" type="revolute"><parent link="l2"/><child link="l3"/>
+    <origin xyz="0 0 0.1"/><axis xyz="0 0 1"/><limit lower="-6.28" upper="6.28" effort="100" velocity="3.14"/></joint>
+  <joint name="j4" type="revolute"><parent link="l3"/><child link="l4"/>
+    <origin xyz="0 0 0.1"/><axis xyz="0 0 1"/><limit lower="-6.28" upper="6.28" effort="100" velocity="3.14"/></joint>
+  <joint name="j5" type="revolute"><parent link="l4"/><child link="l5"/>
+    <origin xyz="0 0 0.1"/><axis xyz="0 0 1"/><limit lower="-6.28" upper="6.28" effort="100" velocity="3.14"/></joint>
+  <joint name="j6" type="revolute"><parent link="l5"/><child link="l6"/>
+    <origin xyz="0 0 0.1"/><axis xyz="0 0 1"/><limit lower="-6.28" upper="6.28" effort="100" velocity="3.14"/></joint>
+  <ros2_control name="fairino" type="system">
+    <hardware>
+      <plugin>fairino_hardware_v3_9_4/FairinoHardwareInterface</plugin>
+      <param name="controller_ip">CONTROLLER_IP</param>
+    </hardware>
+    <joint name="j1"><command_interface name="position"/><state_interface name="position"/></joint>
+    <joint name="j2"><command_interface name="position"/><state_interface name="position"/></joint>
+    <joint name="j3"><command_interface name="position"/><state_interface name="position"/></joint>
+    <joint name="j4"><command_interface name="position"/><state_interface name="position"/></joint>
+    <joint name="j5"><command_interface name="position"/><state_interface name="position"/></joint>
+    <joint name="j6"><command_interface name="position"/><state_interface name="position"/></joint>
+  </ros2_control>
+</robot>
