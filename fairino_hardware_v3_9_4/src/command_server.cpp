@@ -1478,6 +1478,29 @@ std::string robot_command_thread::ImmStopJOG(std::string para){
 }
 
 /**
+ * @brief Number of tokens after the current one (the current one is the last point name).
+ *        Used to require speed,tool,user (and all four ext-axis values if any is given)
+ *        before the motion handlers dereference the iterator.
+ */
+template <class It>
+static size_t tokens_after(It it, const It& end){
+    size_t n = 0;
+    if(it == end) return 0;
+    for(++it; it != end; ++it) n++;
+    return n;
+}
+
+static bool motion_args_ok(size_t n, size_t min_n, bool has_eaxis, const char* cmd){
+    bool ok = n >= min_n && (!has_eaxis || n == min_n || n >= min_n + 4);
+    if(!ok){
+        RCLCPP_ERROR(rclcpp::get_logger(LOGGER_NAME),
+            "%s: expected %zu value(s) after the point(s)%s, got %zu",
+            cmd, min_n, has_eaxis ? " (+4 optional ext-axis values)" : "", n);
+    }
+    return ok;
+}
+
+/**
  * @brief 机械臂关节空间运动
  * @param [in] para - 顺序依次为JNT点位/CART点位,speed,tool,user
  * @return 指令执行是否成功
@@ -1543,6 +1566,9 @@ std::string robot_command_thread::MoveJ(std::string para){
         return "-1";
     }
 
+    if(!motion_args_ok(tokens_after(iter_data,end),3,true,"MoveJ")){
+        return "-1";
+    }
     if (iter_data != end){
         iter_data++;
 
@@ -1632,6 +1658,9 @@ std::string robot_command_thread::MoveL(std::string para){
         return "-1";
     }
 
+    if(!motion_args_ok(tokens_after(iter_data,end),3,true,"MoveL")){
+        return "-1";
+    }
     if (iter_data != end){
         iter_data++;
 
@@ -1738,6 +1767,9 @@ std::string robot_command_thread::MoveC(std::string para){
 
     ExaxisPos extpos1{eaxis1,eaxis2,eaxis3,eaxis4},extpos2{eaxis1,eaxis2,eaxis3,eaxis4};
 
+    if(!motion_args_ok(tokens_after(iter_data,end),3,true,"MoveC")){
+        return "-1";
+    }
     if (iter_data != end){
         iter_data++;
 
@@ -1863,6 +1895,9 @@ std::string robot_command_thread::SplinePTP(std::string para){
             return "-1";
         }
 
+        if(!motion_args_ok(tokens_after(iter_data,end),3,false,"SplinePTP")){
+            return "-1";
+        }
         if (iter_data != end){
             iter_data++;
 
@@ -1948,6 +1983,9 @@ std::string robot_command_thread::NewSplinePoint(std::string para){
             return "-1";
         }
 
+        if(!motion_args_ok(tokens_after(iter_data,end),4,false,"NewSplinePoint")){
+            return "-1";
+        }
         if (iter_data != end){
             iter_data++;
 
