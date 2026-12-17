@@ -539,6 +539,8 @@ std::string robot_command_thread::getVariable(std::string para_list){
     }else{
         RCLCPP_INFO(rclcpp::get_logger(LOGGER_NAME),msgout[msg_id(illegal_get_para)]);
     }
+    // every error path above used to fall off the end of the function (undefined behaviour)
+    return "-1";
 }
 
 /**
@@ -2271,14 +2273,13 @@ std::string robot_command_thread::GetDHCompensation(std::string para){
  * @retval breakOffState,weldArcState
  */
 std::string robot_command_thread::GetWeldingBreakOffState(std::string para){
-    // static WELDING_BREAKOFF_STATE state;
-    // int res = _ptr_robot->GetRobotRealTimeState(&_robot_realtime_state);
-    // state = _robot_realtime_state.weldingBreakOffState;
-    // RCLCPP_INFO(rclcpp::get_logger(LOGGER_NAME),"焊接状态参数:%i,%i",\
-    //     _robot_realtime_state.weldingBreakOffState.breakOffState,
-    //     _robot_realtime_state.weldingBreakOffState.weldArcState);
-    // return std::string(std::to_string(res) + "," + std::to_string(state.breakOffState) + \
-    //         "," + std::to_string(state.weldArcState));
+    // The body used to be commented out entirely, leaving no return statement:
+    // calling the command smashed the stack and aborted the server.
+    (void)para;
+    ROBOT_STATE_PKG state{};
+    int res = _ptr_robot->GetRobotRealTimeState(&state);
+    return std::to_string(res) + "," + std::to_string(state.weldingBreakOffState.breakOffState) +
+           "," + std::to_string(state.weldingBreakOffState.weldArcState);
 }
 
 /**
