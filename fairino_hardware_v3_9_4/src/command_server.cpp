@@ -149,6 +149,23 @@ static_assert(sizeof(msgout)/sizeof(msgout[0]) == search_head_again + 1,
 
 
 /**
+ * @brief Copy a name into a fixed-size SDK buffer with a terminator.
+ * @return false (buffer untouched except for an empty string) if it does not fit
+ */
+template <size_t N>
+static bool copy_name(const std::string& src, char (&dst)[N]){
+    dst[0] = '\0';
+    if(src.size() >= N){
+        RCLCPP_ERROR(rclcpp::get_logger(LOGGER_NAME),"name too long (%zu chars, max %zu): %s",
+                     src.size(), N - 1, src.c_str());
+        return false;
+    }
+    src.copy(dst, src.size());
+    dst[src.size()] = '\0';
+    return true;
+}
+
+/**
  * @brief 构造函数，用于初始化参数服务器中的变量，加载SDK库并连接机械臂
  * @param[in] node_name-节点名称，构建ros2 node必须的参数
  */
@@ -2156,9 +2173,8 @@ std::string robot_command_thread::AuxServoSetStatusID(std::string para){
 std::string robot_command_thread::ScriptLoad(std::string para){
     //program_name[64]
     char name[64];
-    if(para.length() < 64){
-        para.copy(name,para.length());
-        name[para.length()] = '\0';
+    if(!copy_name(para,name)){
+        return "-1";
     }
     return std::to_string(_ptr_robot->ProgramLoad(name));
 }
@@ -2428,7 +2444,11 @@ std::string robot_command_thread::LoadTrajectoryJ(std::string para){
     std::list<std::string> list;
     _splitString2List(para,list);
     char name[30];
-    list.front().copy(name,list.front().size());list.pop_front();
+    // was copied without a terminator (stack bytes sent after the name) and could overflow
+    if(!copy_name(list.front(),name)){
+        return "-1";
+    }
+    list.pop_front();
     float ovl = std::stof(list.front());
     return std::to_string(_ptr_robot->LoadTrajectoryJ(name,ovl,1));
 }
@@ -2452,9 +2472,8 @@ std::string robot_command_thread::MoveTrajectoryJ(std::string para){
 std::string robot_command_thread::GetTrajectoryStartPose(std::string para){
     //char name[30]
     char name[30];
-    if(para.length() <= 29){
-        para.copy(name,para.length());
-        name[para.length()] = '\0';
+    if(!copy_name(para,name)){
+        return "-1";
     }
     DescPose pos;
     if(_ptr_robot->GetTrajectoryStartPose(name,&pos) == 0){
