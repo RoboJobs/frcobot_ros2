@@ -76,7 +76,6 @@ char* msgout[] = {
     "Parameter fomart:index,x,y,z,r,p,y,please input correct format",
     "Invalid command GET parameter",
     "Illegal command GET parameter,format:[JNT|CART],[index]",
-    "Joint/Cartesean position container index out of range",
     "Forward kinematic error occur,please check input point",
     "Inverse kinematic error occur,please check input point",
     "Invalid container index,can't find the point",
@@ -137,6 +136,10 @@ typedef enum _msg_id{
     feedback_data_large,
     search_head_again
 }msg_id;
+
+// msgout[] is indexed by msg_id: both lists must have the same length and order
+static_assert(sizeof(msgout)/sizeof(msgout[0]) == search_head_again + 1,
+              "msgout[] and msg_id are out of sync");
 
 
 
