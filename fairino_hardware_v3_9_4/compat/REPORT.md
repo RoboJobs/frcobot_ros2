@@ -11,7 +11,7 @@ each result was produced.
 | 1 Transport / protocol | done for 8080/8081/20003/20004; 20006 (CNDE) verified on the simulator |
 | 2 Static API matrix | done offline (`data/offline/matrix.md`); controller side partial (see F4) |
 | 3 Simulator dynamic tests | stage A done (reads, local, IO, program, transient config, motion block) and plugin bench passed (F13, F14); stage B (persistent writes) done (F15) |
-| 4 Real robot (staged) | **stopped**: fourth outage 23:52 during a single read-only session, 0.1 s after `GetLuaList` (F5); controller log needed |
+| 4 Real robot (staged) | read-only stage passed with the SDK-only footprint (F5, 00:29); next: soak, plugin activation, tiny motion — each on approval |
 | 5 Fixes | see table below |
 | 6 MoveIt2 readiness | plugin + fairino5 config verified on the simulator (F16); MoveIt itself not installed yet; real robot pending |
 
@@ -125,6 +125,19 @@ each result was produced.
   23:52 (long session, right after `GetLuaList`). No single trigger explains all four; the
   simulator reproduces none. **Testing on the real robot is stopped.** The controller's own log
   (WebApp log export after an outage) is needed to see what crashes.
+- **Change after the fourth outage (9f00566): the ROS server now has the Python SDK's footprint**
+  (photobot runs for hours on it): only the SDK's 20004 + 8080 connections and per-call XML-RPC.
+  No 8081 client (it also had a busy loop and went unread for ~3 s at startup, after which the
+  controller closed it), no CNDE stream, `GetLuaList` simulator-only, ROS discovery kept off the
+  robot network (`ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST`), runner watchdog stops the server at
+  the first controller error.
+- **Read-only session on the real robot with that setup (2026-12-18 00:29–00:30)**: 60 s idle with
+  the session open, then 33 read/local commands, clean exit; no error in the server log
+  (`data/real/results_read2.jsonl`). Robot v3.9.4 / V3.9.22-QX, error 0/0.
+  - The DI/DO configuration methods **exist and work on v3.9.4** (`GetDIConfig`, `GetDOConfig`,
+    `GetToolDIConfig`, `Get*ConfigLevel`, `GetStandardDILevel/DOLevel`); only the v3.9.1 simulator
+    lacks them (F4/F13).
+  - `GetExDevProtocol` → -1 (libfairino bug, F13). Everything else answered with plausible values.
 
 ### F6 – CNDE (UDP 20006)
 - `CNDE_recv_thread` sends stop/config/start frames and expects 104-byte
