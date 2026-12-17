@@ -78,3 +78,18 @@ free, `bash -c` in launcher. Fixes found in phases 1–4 are listed in `REPORT.m
   upstream issue #35 (heap corruption in `FRRobot()` during activate).
 - Robot description: the repo only has `fairino5_v6`; the real arm is FR5 **V5.0**.
   The kinematic differences need to be checked before MoveIt is used on the real robot.
+
+## Revisions (2026-12-17 evening)
+- **No more XML-RPC format sweeps** (`sig_probe.py`). The "invalid requests never execute"
+  assumption was wrong for methods without parameters (44 ran on the simulator) and the burst
+  of ~440 malformed calls took the simulator's controller down. Formats are checked instead by
+  (a) sending only the requests the SDK itself sends for each ROS command, at a normal rate,
+  through `fr_proxy.py`, and (b) comparing statically with the Python SDK (`pysdk_formats.py`),
+  which is known to work on the real robot.
+- **No bare TCP connects** to controller ports (suspected cause of the real controller's outages,
+  F5). Health checks use `tools/state_probe` (complete SDK session, read-only).
+- **Simulator writes in two stages**: transient commands first; commands that persist controller
+  settings (frames, DI/DO config, install pose, collision/friction, ext-axis, UDP driver, welding)
+  only after the container has been snapshotted, so it can be restored.
+- **Joint positions for any generated motion come from the SDK realtime state**, never from 8081;
+  the runner refuses all-zero readings.
