@@ -3,6 +3,7 @@
 #include <sys/socket.h>
 #include <vector>
 #include <limits>
+#include <mutex>
 #include <algorithm>
 #include "fairino_hardware/version_control.h"
 #include "sys/mman.h"
@@ -10,6 +11,11 @@
 std::atomic_bool _reconnect_flag;
 std::atomic<int> mainerrcode;
 std::atomic<int> suberrcode;
+// Latest SDK realtime state (port 20004, same 1236-byte layout on every controller tested),
+// shared with the non-RT publisher: the 8081 frame layout changes with the controller version.
+static std::mutex g_rt_state_mtx;
+static ROBOT_STATE_PKG g_rt_state{};
+static std::atomic<bool> g_rt_state_valid{false};
 
 #define LOGGER_NAME "fairino_ros2_command_server"
 
@@ -415,9 +421,17 @@ void robot_command_thread::_fillJointPose(std::list<std::string>& data,JointPos&
 
 void robot_command_thread::_getRobotRTState(){
     static ROBOT_STATE_PKG tmp;
-    _ptr_robot->GetRobotRealTimeState(&tmp);
+    if(_ptr_robot->GetRobotRealTimeState(&tmp) != 0){
+        g_rt_state_valid = false;
+        return;
+    }
     mainerrcode = tmp.main_code;
     suberrcode = tmp.sub_code;
+    {
+        std::lock_guard<std::mutex> lk(g_rt_state_mtx);
+        g_rt_state = tmp;
+    }
+    g_rt_state_valid = true;
 }
 
 
@@ -4098,6 +4112,55 @@ int robot_recv_thread::setKeepAlive(int fd, int idle_time, int interval_time, in
 /**
  * @brief 8081反馈数据端口topic监听回调函数
 */
+/**
+ * @brief Overwrite the fields that the SDK realtime state (port 20004) also carries.
+ *        That layout is the same on every controller tested; 8081's is not.
+ */
+void robot_recv_thread::_fill_from_rt_state(robot_feedback_msg& msg){
+    ROBOT_STATE_PKG st;
+    {
+        std::lock_guard<std::mutex> lk(g_rt_state_mtx);
+        st = g_rt_state;
+    }
+    msg.j1_cur_pos = st.jt_cur_pos[0]; msg.j2_cur_pos = st.jt_cur_pos[1]; msg.j3_cur_pos = st.jt_cur_pos[2];
+    msg.j4_cur_pos = st.jt_cur_pos[3]; msg.j5_cur_pos = st.jt_cur_pos[4]; msg.j6_cur_pos = st.jt_cur_pos[5];
+    msg.j1_cur_tor = st.jt_cur_tor[0]; msg.j2_cur_tor = st.jt_cur_tor[1]; msg.j3_cur_tor = st.jt_cur_tor[2];
+    msg.j4_cur_tor = st.jt_cur_tor[3]; msg.j5_cur_tor = st.jt_cur_tor[4]; msg.j6_cur_tor = st.jt_cur_tor[5];
+    msg.cart_x_cur_pos = st.tl_cur_pos[0]; msg.cart_y_cur_pos = st.tl_cur_pos[1]; msg.cart_z_cur_pos = st.tl_cur_pos[2];
+    msg.cart_a_cur_pos = st.tl_cur_pos[3]; msg.cart_b_cur_pos = st.tl_cur_pos[4]; msg.cart_c_cur_pos = st.tl_cur_pos[5];
+    msg.flange_x_cur_pos = st.flange_cur_pos[0]; msg.flange_y_cur_pos = st.flange_cur_pos[1];
+    msg.flange_z_cur_pos = st.flange_cur_pos[2]; msg.flange_a_cur_pos = st.flange_cur_pos[3];
+    msg.flange_b_cur_pos = st.flange_cur_pos[4]; msg.flange_c_cur_pos = st.flange_cur_pos[5];
+    msg.ft_fx_data = st.ft_sensor_data[0]; msg.ft_fy_data = st.ft_sensor_data[1]; msg.ft_fz_data = st.ft_sensor_data[2];
+    msg.ft_tx_data = st.ft_sensor_data[3]; msg.ft_ty_data = st.ft_sensor_data[4]; msg.ft_tz_data = st.ft_sensor_data[5];
+    msg.ft_actstatus = st.ft_sensor_active;
+    msg.robot_mode = st.robot_mode;
+    msg.tool_num = st.tool;
+    msg.work_num = st.user;
+    msg.prg_state = st.program_state;
+    msg.dgt_output_h = st.cl_dgt_output_h; msg.dgt_output_l = st.cl_dgt_output_l;
+    msg.dgt_input_h = st.cl_dgt_input_h;   msg.dgt_input_l = st.cl_dgt_input_l;
+    msg.tl_dgt_output_l = st.tl_dgt_output_l; msg.tl_dgt_input_l = st.tl_dgt_input_l;
+    msg.emg = st.EmergencyStop;
+    msg.robot_motion_done = (st.motion_done == 1 && st.program_state != 2) ? 1 : 0;
+    msg.grip_motion_done = st.gripper_motiondone;
+    msg.weldbreakoffstate = st.weldingBreakOffState.breakOffState;
+    msg.weldarcstate = st.weldingBreakOffState.weldArcState;
+    msg.main_error_code = st.main_code;
+    msg.sub_error_code = st.sub_code;
+    double* pos[4] = {&msg.exaxispos1,&msg.exaxispos2,&msg.exaxispos3,&msg.exaxispos4};
+    int i = 0;
+    for(auto* a : {&msg.exaxistatus1,&msg.exaxistatus2,&msg.exaxistatus3,&msg.exaxistatus4}){
+        const EXT_AXIS_STATUS& e = st.extAxisStatus[i];
+        *pos[i] = e.pos;
+        (*a)[0] = e.errorCode; (*a)[1] = e.ready; (*a)[2] = e.inPos; (*a)[3] = e.alarm; (*a)[4] = e.flerr;
+        (*a)[5] = e.nlimit; (*a)[6] = e.pLimit; (*a)[7] = e.mdbsOffLine; (*a)[8] = e.mdbsTimeout;
+        (*a)[9] = e.homingStatus;
+        global_exaxis_pos()[i] = e.pos;
+        i++;
+    }
+}
+
 void robot_recv_thread::_state_recv_callback(){
     /*
      * 8081帧格式 / frame layout on the wire:
@@ -4115,7 +4178,8 @@ void robot_recv_thread::_state_recv_callback(){
     static _CTRL_STATE ctrl_state;
     static std::vector<char> frame_buff;                     // 当前帧缓存 / current frame
     static size_t frame_total = 0;                           // 当前帧总长度 / total size
-    static size_t frame_received = 0;                        // 已接收长度 / bytes received
+    static size_t frame_received = 0;
+    static bool layout_ok = false;                           // 帧长度为已验证的布局 / verified layout                        // 已接收长度 / bytes received
     static std::queue<_CTRL_STATE> ctrl_state_store_buff;//用于存储缓存区多余的数据，需要限制长度
     static uint64_t motion_done_triggle_time = RCL_NS_TO_S(rclcpp::Clock().now().nanoseconds());
     static int last_motion_done_flag = -1;
@@ -4160,6 +4224,20 @@ void robot_recv_thread::_state_recv_callback(){
         }
         int32_t frame_length = 0;
         memcpy(&frame_length,&head_buff[7],sizeof(frame_length));
+        // Layouts whose CTRL_STATE fields were checked against the controller:
+        // 9861 (this package) and 9875 (v3.9.4 / V3.9.22-QX: 14 extra bytes after offset ~8073).
+        // Any other size (e.g. the v3.9.1 simulator: 10892, doubles) decodes to garbage.
+        layout_ok = frame_length == (int32_t)(_CTRL_STATE_SIZE-14) ||
+                    frame_length == (int32_t)(_CTRL_STATE_SIZE-14) + 14;
+        if(!layout_ok){
+            static std::once_flag layout_flag;
+            std::call_once(layout_flag,[&](){
+                RCLCPP_ERROR(rclcpp::get_logger(LOGGER_NAME),
+                    "8081 frame_len=%d is not a known CTRL_STATE layout: nonrt_state_data will carry "
+                    "only the fields available from the SDK realtime state (joints, poses, IO, errors...)",
+                    frame_length);
+            });
+        }
         if(frame_length <= 0 || frame_length > FRAME_MAX_LEN){//异常帧长度，重新寻找帧头 / bogus length, resync
             RCLCPP_ERROR(rclcpp::get_logger(LOGGER_NAME),msgout[msg_id(search_head_again)]);
             return;
@@ -4456,6 +4534,16 @@ void robot_recv_thread::_state_recv_callback(){
         
         // std::cout<<"msg.extpiooutput:"<<"1:"<<msg.extpiooutput[0]<<"2:"<<msg.extpiooutput[1]
         // <<"2:"<<msg.extpiooutput[2]<<"4:"<<msg.extpiooutput[3]<<"5:"<<msg.extpiooutput[4]<<"6:"<<msg.extpiooutput[5]<<std::endl;
+        if(!layout_ok){
+            msg = robot_feedback_msg();   // don't publish fields decoded with the wrong layout
+            msg.main_error_code = mainerrcode;
+            msg.sub_error_code = suberrcode;
+        }
+        if(g_rt_state_valid){
+            _fill_from_rt_state(msg);
+        }else if(!layout_ok){
+            return;                       // nothing trustworthy to publish
+        }
         _state_publisher->publish(msg);
     }
 }

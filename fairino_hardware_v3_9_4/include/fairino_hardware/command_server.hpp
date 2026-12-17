@@ -490,6 +490,7 @@ private:
     void _try_to_reconnect();
 
     std::string _controller_ip;
+    void _fill_from_rt_state(robot_feedback_msg& msg);
     void _state_recv_callback();
     rclcpp::Publisher<robot_feedback_msg>::SharedPtr _state_publisher;//进程内通信，用于发送状态数据字符串
     rclcpp::TimerBase::SharedPtr _locktimer;
