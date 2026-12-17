@@ -104,6 +104,13 @@ each result was produced.
   Long-lived sessions (ros2_cmd_server, the plugin, the Python SDK) keep their connections open.
   To be reproduced on the simulator only. **No further connections to the real robot until the
   operator says so.**
+- Symptom seen by the operator: robot LEDs cycling red/green/blue/off, WebApp shows the red
+  robot icon ("not connected"). Recovered after a power cycle. **Operator instruction: never repeat
+  this sequence on the real robot.**
+- Simulator check (23:35, `tools/short_session_test.py`): 10 short SDK sessions, 10 bare
+  open/close on 8080, 10 on 20004, health via XML-RPC after each: **no failure**. The software-only
+  v3.9.1 simulator does not reproduce it; the trigger on the real v3.9.4 controller remains
+  unconfirmed. Practical rule: one long-lived session per program; no probes or check-ins.
 
 ### F6 – CNDE (UDP 20006)
 - `CNDE_recv_thread` sends stop/config/start frames and expects 104-byte
