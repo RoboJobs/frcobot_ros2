@@ -1776,7 +1776,8 @@ std::string robot_command_thread::ServoJ(std::string para){
     eaxispos.ePos[2] = std::stod(datalist.front().c_str());datalist.pop_front();
     eaxispos.ePos[3] = std::stod(datalist.front().c_str());datalist.pop_front();
 
-    int deltaT = std::stod(datalist.front().c_str());
+    // was 'int deltaT', which truncated the period (e.g. 0.008 s) to 0
+    float deltaT = std::stof(datalist.front().c_str());
     return std::to_string(_ptr_robot->ServoJ(&jpos,&eaxispos,0,0,deltaT,0,0));
 }
 
