@@ -3,7 +3,7 @@
 Progress log and findings. See `PLAN.md` for the method and `tools/` for how
 each result was produced.
 
-## Status (2026-12-17 23:20)
+## Status (2026-12-17 23:55)
 
 | Phase | State |
 |---|---|
@@ -13,7 +13,7 @@ each result was produced.
 | 3 Simulator dynamic tests | stage A done (reads, local, IO, program, transient config, motion block) and plugin bench passed (F13, F14); stage B (persistent writes) done (F15) |
 | 4 Real robot (staged) | restarted by operator, healthy (read-only check 22:57); not started |
 | 5 Fixes | see table below |
-| 6 MoveIt2 readiness | plugin fixed and verified offline; sim/real activation pending |
+| 6 MoveIt2 readiness | plugin + fairino5 config verified on the simulator (F16); MoveIt itself not installed yet; real robot pending |
 
 ## Fixes committed (branch `feature/fix-incompatible`)
 
@@ -31,6 +31,9 @@ each result was produced.
 | c1e16b1 | plugin | version-specific plugin name (12 packages register the same name) |
 | a5ce3a9 | cmd server | `ServoJ` command period truncated to `int` (0.008 → 0) |
 | 8dc7e8c | cmd server | file names sent without terminator / possible stack overflow |
+| 722c873 | cmd server | `MoveJ/MoveL/MoveC/SplinePTP/NewSplinePoint` read past the arguments when speed/tool/user were missing; now rejected |
+| a6d1e2b | CNDE | `recvfrom` address length/overwrite; stream stopped and socket closed on exit |
+| 050ae3b | MoveIt config | fairino5: `use_fake_hardware:=false` loads the fixed plugin (`FAIRINO_USE_FAKE_HARDWARE`, `FAIRINO_ROBOT_IP`) |
 | 28a68d6 | cmd server | outputs printed uninitialised on SDK errors (114 locals); `GetExDevProtocol` SDK bug; `GetTrajectoryStartPose` hid errors |
 | 239270f | cmd server | `MoveC` with JNT points sent unset joint positions (shadowed locals) |
 | e3ec159 | cmd server | `nonrt_state_data` joints/poses/IO/errors from the SDK realtime state; unknown 8081 layouts no longer published |
@@ -209,6 +212,18 @@ each result was produced.
 - `SetTcp4RefPoint`/`SetToolPoint` 37, `ExtAxisServoOn`/`TractorEnable` 140, `ExtDevLoadUDPDriver` 14,
   `SetAirControlExtDoNum` 116, `SetCtrlOpenLUAName` 144: controller errors for missing hardware /
   state / files, requests well-formed.
+
+### F16 – MoveIt config with the plugin, on the simulator (2026-12-17 23:48)
+- `fairino5_v6_moveit2_config` now takes `use_fake_hardware` / `fairino_plugin` / `controller_ip`
+  (launch files: `FAIRINO_USE_FAKE_HARDWARE=false FAIRINO_ROBOT_IP=...`). Default unchanged (mock).
+- MoveIt is not installed, so everything below it was run: this URDF (real FR5 description +
+  plugin) and the config's `ros2_controllers.yaml` (100 Hz, `fairino5_controller`), against the
+  simulator. Goals hold / +1° j1 / back: all SUCCEEDED; clean shutdown.
+- At goal success the arm was ~0.012° short of the +1° target (the controller follows ServoJ one
+  or two cycles behind). Set the JTC goal tolerances / `goal_time` deliberately for the real arm.
+- Open: the repo's description is `fairino5_v6`; the real arm reports `FR5-V1-001(V5.0)`. Whether the
+  V5.0 kinematics/meshes differ is not known from the repo; the DH parameters should be checked
+  against the robot's documentation before planning near obstacles.
 
 ### F10 – Packaging
 - The binaries could not load `libfairino.so.2` after a rebuild unless the
