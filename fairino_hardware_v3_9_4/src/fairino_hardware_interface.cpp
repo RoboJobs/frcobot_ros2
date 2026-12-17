@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <cstdlib>
 #include "fairino_hardware/fairino_hardware_interface.hpp"
 
@@ -18,6 +19,21 @@ hardware_interface::CallbackReturn FairinoHardwareInterface::on_init(const hardw
         _controller_ip = ip_param->second;
     }
     RCLCPP_INFO(rclcpp::get_logger("FairinoHardwareInterface"), "Controller IP: %s", _controller_ip.c_str());
+
+    // ServoJ cmdT must match the period at which write() is called, otherwise the
+    // controller interpolates each target over the wrong time (stop-and-go motion).
+    // <param name="servoj_cmd_period"> (s) > 1/rw_rate > the period passed to write().
+    auto cmdt_param = info_.hardware_parameters.find("servoj_cmd_period");
+    if (cmdt_param != info_.hardware_parameters.end() && !cmdt_param->second.empty()) {
+        _servoj_cmd_period = std::stod(cmdt_param->second);
+    } else if (info_.rw_rate > 0) {
+        _servoj_cmd_period = 1.0 / info_.rw_rate;
+    }
+    if (_servoj_cmd_period > 0.0) {
+        RCLCPP_INFO(rclcpp::get_logger("FairinoHardwareInterface"), "ServoJ cmdT: %.4f s", _servoj_cmd_period);
+    } else {
+        RCLCPP_INFO(rclcpp::get_logger("FairinoHardwareInterface"), "ServoJ cmdT: follows the write() period");
+    }
     
     for (const hardware_interface::ComponentInfo& joint : info_.joints) {
 
@@ -128,10 +144,23 @@ hardware_interface::CallbackReturn FairinoHardwareInterface::on_activate(const r
         _jnt_torque_state[i] = 0;
     }
     _control_mode = 0;//默认是位置控制,0-位置控制，1-扭矩控制 2-速度控制
+    try{
+        return _activate();
+    }catch(...){
+        RCLCPP_ERROR(rclcpp::get_logger("FairinoHardwareInterface"), "SDK exception during activation");
+        _shutdown_robot();
+        return hardware_interface::CallbackReturn::ERROR;
+    }
+}
+
+hardware_interface::CallbackReturn FairinoHardwareInterface::_activate()
+{
+    using namespace std::chrono_literals;
     errno_t returncode = _ptr_robot->RPC(_controller_ip.c_str());//建立xmlrpc连接
     rclcpp::sleep_for(200ms);//等待一段时间让控制器的rpc连接建立完毕
     if(returncode != 0){
         RCLCPP_INFO(rclcpp::get_logger("FairinoHardwareInterface"), "机械臂SDK连接失败！请检查端口时候被占用");
+        _shutdown_robot();
         return hardware_interface::CallbackReturn::ERROR;
     }else{
         RCLCPP_INFO(rclcpp::get_logger("FairinoHardwareInterface"), "机械臂SDK连接成功！");
@@ -146,13 +175,24 @@ hardware_interface::CallbackReturn FairinoHardwareInterface::on_activate(const r
     if(returncode == 0){
         for(int j=0;j<6;j++){
             _jnt_position_command[j] = jntpos.jPos[j]/180.0*M_PI;
+            _jnt_position_state[j] = _jnt_position_command[j];  // no zero state before the first read()
         }
+        // Enter servo mode once for the whole session (without it each ServoJ stream
+        // starts with a long delay on the controller); ended in on_deactivate.
+        returncode = _ptr_robot->ServoMoveStart();
+        if(returncode != 0){
+            RCLCPP_ERROR(rclcpp::get_logger("FairinoHardwareInterface"), "ServoMoveStart failed: %d", returncode);
+            _shutdown_robot();
+            return hardware_interface::CallbackReturn::ERROR;
+        }
+        _servo_started = true;
         RCLCPP_INFO(rclcpp::get_logger("FairinoHardwareInterface"),"初始指令位置: %f,%f,%f,%f,%f,%f",_jnt_position_command[0],\
         _jnt_position_command[1],_jnt_position_command[2],_jnt_position_command[3],_jnt_position_command[4],_jnt_position_command[5]);    
         RCLCPP_INFO(rclcpp::get_logger("FairinoHardwareInterface"), "机械臂硬件启动成功!");
         return hardware_interface::CallbackReturn::SUCCESS;
     }else{
         RCLCPP_INFO(rclcpp::get_logger("FairinoHardwareInterface"), "读取初始关节角度错误，硬件无法启动！请检查通讯内容");
+        _shutdown_robot();
         return hardware_interface::CallbackReturn::ERROR;
     }
 }
@@ -162,11 +202,35 @@ hardware_interface::CallbackReturn FairinoHardwareInterface::on_activate(const r
 hardware_interface::CallbackReturn FairinoHardwareInterface::on_deactivate(const rclcpp_lifecycle::State& previous_state)
 {
     RCLCPP_INFO(rclcpp::get_logger("FairinoHardwareInterface"), "Stopping ...please wait...");
-    _ptr_robot->StopMotion();//停止机器人
-    _ptr_robot->CloseRPC();//销毁实例，连接断开
-    _ptr_robot.release();
+    _shutdown_robot();
     RCLCPP_INFO(rclcpp::get_logger("FairinoHardwareInterface"), "System successfully stopped!");
     return hardware_interface::CallbackReturn::SUCCESS;
+}
+
+FairinoHardwareInterface::~FairinoHardwareInterface()
+{
+    // Also reached when ros2_control_node exits while the hardware is still active
+    _shutdown_robot();
+}
+
+void FairinoHardwareInterface::_shutdown_robot()
+{
+    if(!_ptr_robot){
+        return;
+    }
+    try{
+        if(_servo_started){
+            _ptr_robot->ServoMoveEnd();
+            _servo_started = false;
+        }
+        _ptr_robot->StopMotion();//停止机器人
+    }catch(...){
+        RCLCPP_ERROR(rclcpp::get_logger("FairinoHardwareInterface"), "SDK exception while stopping");
+    }
+    // CloseRPC() stops the SDK threads; ~FRRobot() before that frees the state buffer the
+    // 20004 receive thread is still writing to. reset() (not release()) frees the object.
+    _ptr_robot->CloseRPC();
+    _ptr_robot.reset();
 }
 
 
@@ -174,14 +238,23 @@ hardware_interface::CallbackReturn FairinoHardwareInterface::on_deactivate(const
 hardware_interface::return_type FairinoHardwareInterface::read(const rclcpp::Time& time,const rclcpp::Duration& period)
 {//从RTDE反馈数据中获取所需的位置，速度和扭矩信息
     JointPos state_data;
-    error_t returncode = _ptr_robot->GetActualJointPosDegree(1,&state_data);
+    error_t returncode;
+    try{
+        returncode = _ptr_robot->GetActualJointPosDegree(1,&state_data);
+    }catch(...){
+        RCLCPP_ERROR(rclcpp::get_logger("FairinoHardwareInterface"), "SDK exception in read()");
+        return hardware_interface::return_type::ERROR;
+    }
     if(returncode == 0){
         for(int i=0;i<6;i++){
             _jnt_position_state[i] = state_data.jPos[i]/180.0*M_PI;//注意单位转换，moveit统一用弧度
             //_jnt_torque_state[i] = state_data.jt_cur_tor[i];//注意单位转换
         }
     }else{
-        hardware_interface::return_type::ERROR;
+        // this used to be a bare expression (no return): stale positions were reported as current
+        RCLCPP_ERROR_THROTTLE(rclcpp::get_logger("FairinoHardwareInterface"), *rclcpp::Clock::make_shared(),
+                              1000, "GetActualJointPosDegree failed: %d", returncode);
+        return hardware_interface::return_type::ERROR;
     }
     //RCLCPP_INFO(rclcpp::get_logger("FairinoHardwareInterface"), "System successfully read: %f,%f,%f,%f,%f,%f",_jnt_position_state[0],\
     _jnt_position_state[1],_jnt_position_state[2],_jnt_position_state[3],_jnt_position_state[4],_jnt_position_state[5]);
@@ -193,7 +266,8 @@ hardware_interface::return_type FairinoHardwareInterface::read(const rclcpp::Tim
 hardware_interface::return_type FairinoHardwareInterface::write(const rclcpp::Time& time,const rclcpp::Duration& period)
 {
     if(_control_mode == 0){//位置控制模式
-        if (std::any_of(&_jnt_position_command[0], &_jnt_position_command[5],\
+        // end pointer is one past the last joint (it was &cmd[5], which skipped joint 6)
+        if (std::any_of(&_jnt_position_command[0], &_jnt_position_command[6],\
             [](double c) { return not std::isfinite(c); })) {
             return hardware_interface::return_type::ERROR;
         }
@@ -204,12 +278,20 @@ hardware_interface::return_type FairinoHardwareInterface::write(const rclcpp::Ti
         }
         //RCLCPP_INFO(rclcpp::get_logger("FairinoHardwareInterface"), "ServoJ下发位置:%f,%f,%f,%f,%f,%f",\
             cmd.jPos[0],cmd.jPos[1],cmd.jPos[2],cmd.jPos[3],cmd.jPos[4],cmd.jPos[5]);
-        int returncode = _ptr_robot->ServoJ(&cmd,&extcmd,0,0,0.008,0,0);
+        double cmdT = _servoj_cmd_period > 0.0 ? _servoj_cmd_period
+                                               : std::clamp(period.seconds(), 0.001, 0.016);
+        int returncode;
+        try{
+            returncode = _ptr_robot->ServoJ(&cmd,&extcmd,0,0,static_cast<float>(cmdT),0,0);
+        }catch(...){
+            RCLCPP_ERROR(rclcpp::get_logger("FairinoHardwareInterface"), "SDK exception in ServoJ");
+            return hardware_interface::return_type::ERROR;
+        }
         if(returncode != 0){
             RCLCPP_INFO(rclcpp::get_logger("FairinoHardwareInterface"), "ServoJ指令下发错误,错误码:%d",returncode);
         }
     }else if(_control_mode == 1){//扭矩控制模式
-        if (std::any_of(&_jnt_torque_command[0], &_jnt_torque_command[5],\
+        if (std::any_of(&_jnt_torque_command[0], &_jnt_torque_command[6],\
             [](double c) { return not std::isfinite(c); })) {
             return hardware_interface::return_type::ERROR;
         }
