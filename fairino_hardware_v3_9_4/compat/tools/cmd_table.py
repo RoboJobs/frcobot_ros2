@@ -28,7 +28,7 @@ add("local", True,
 # ---- read-only queries
 add("read", True,
     "GetRobotVersion", "GetControllerVersion", "GetErrorCode", "GetWeldingBreakOffState",
-    ("GetTCPOffset", "0"), "GetDHCompensation", "GetLuaList",
+    ("GetTCPOffset", "0"), "GetDHCompensation",
     "GetDIConfig", "GetDOConfig", "GetToolDIConfig", "GetDIConfigLevel", "GetDOConfigLevel",
     "GetToolDIConfigLevel", "GetStandardDILevel", "GetStandardDOLevel",
     "WeldingGetCheckArcInterruptionParam", "WeldingGetReWeldAfterBreakOffParam",
@@ -37,6 +37,10 @@ add("read", True,
     "ExtDevGetUDPComParam", ("GetCtrlOpenLUAName", ""), "ExtAxisGetCoord",
     "GetTrajectoryPointNum",
     ("GetInverseKin", "0,-100,-300,300,180,0,0,-1"))
+
+# GetLuaList: simulator only. The real controller went down 0.1 s after answering it
+# (2026-12-17 23:52, REPORT F5); the cause is not known.
+add("read", False, "GetLuaList")
 
 # ---- configuration (simulator only; restored by the runner where possible)
 add("config", False,
