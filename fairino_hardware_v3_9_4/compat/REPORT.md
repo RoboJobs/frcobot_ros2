@@ -13,7 +13,7 @@ each result was produced.
 | 3 Simulator dynamic tests | stage A done (reads, local, IO, program, transient config, motion block) and plugin bench passed (F13, F14); stage B (persistent writes) done (F15) |
 | 4 Real robot (staged) | read-only stage passed (F5, 00:29); operator-run soak, plugin activation and joint 6 motion passed (F17). Open: end-of-move lag, goal tolerances, joints 1-5 |
 | 5 Fixes | see table below |
-| 6 MoveIt2 readiness | plugin + fairino5 config verified on the simulator (F16); MoveIt itself not installed yet; plugin motion verified on the real robot, joint 6 only (F17) |
+| 6 MoveIt2 readiness | plugin + fairino5 config verified on the simulator (F16); MoveIt 2.12.4 plans and executes on the mock, the simulator and the real robot (F18). Open: tool and obstacles in the scene, V5.0 dimensions, goal tolerances |
 
 ## Fixes committed (branch `feature/fix-incompatible`)
 
@@ -264,6 +264,19 @@ each result was produced.
   again, so it converges later. Cause not determined (command delay or slow settling); needs
   commanded vs actual position over time.
 - `status 4` does not prove arrival: `ros2_controllers.yaml` sets no goal tolerances.
+
+### F18 – MoveIt 2 on the simulator and the real robot (2026-12-18, run by the operator)
+- **Simulator** (15:47-16:03): 4 executions succeeded, no plugin errors, clean plugin shutdown.
+- **Real robot** (16:18-16:33, `data/real/moveit_real.log.txt`): connected for 15 min, 5 executions
+  succeeded, no plugin errors or controller outage, clean plugin shutdown in 1.4 s. The log does not
+  record which joints moved, how far, or the speed scaling.
+- MoveIt refused 2 executions on the simulator and 1 on the real robot: the plan's start state
+  differed from the robot's by more than 0.01 rad. Set Start State to `<current>` before planning.
+- **RViz crashed once (simulator session, 16:02:26)**, no move running: SIGSEGV in
+  `AllowedCollisionMatrix::getEntry`, called from `MotionPlanningDisplay::drawQueryGoalState`
+  (MoveIt 2.12.4, not this package). Cause not determined; did not recur in the real-robot session.
+- `move_group` hangs on Ctrl-C and is killed after 5 s in every session, mock hardware included.
+- Not covered: the model has no tool (offset ~400 mm) and no obstacles, and it is a V6 (arm is V5.0).
 
 ### F10 – Packaging
 - The binaries could not load `libfairino.so.2` after a rebuild unless the
