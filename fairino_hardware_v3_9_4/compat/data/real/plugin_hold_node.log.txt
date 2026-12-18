@@ -1,0 +1,59 @@
+[INFO] [1797562540.042097030] [controller_manager]: Using Steady (Monotonic) clock for triggering controller manager cycles.
+[INFO] [1797562540.056195486] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[INFO] [1797562540.056290355] [controller_manager]: update rate is 100 Hz
+[INFO] [1797562540.056298506] [controller_manager]: Overruns handling is : enabled
+[INFO] [1797562540.056303194] [controller_manager]: Spawning controller_manager RT thread with scheduler priority: 50
+[WARN] [1797562540.056376045] [controller_manager]: Could not enable FIFO RT scheduling policy: with error number <1>(Operation not permitted). See [https://control.ros.org/master/doc/ros2_control/controller_manager/doc/userdoc.html] for details on how to enable realtime scheduling.
+[INFO] [1797562540.385392872] [controller_manager]: Received robot description from topic.
+[INFO] [1797562540.385579227] [controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+[INFO] [1797562540.399105424] [controller_manager]: Loading hardware 'FairinoSystem' 
+[INFO] [1797562540.401561618] [controller_manager]: Loaded hardware 'FairinoSystem' from plugin 'fairino_hardware_v3_9_4/FairinoHardwareInterface'
+[INFO] [1797562540.402223253] [controller_manager]: Initialize hardware 'FairinoSystem' 
+[INFO] [1797562540.410658611] [FairinoHardwareInterface]: Controller IP: 192.168.58.2
+[INFO] [1797562540.410681700] [FairinoHardwareInterface]: ServoJ cmdT: 0.0100 s
+[INFO] [1797562540.410759074] [controller_manager]: Successful initialization of hardware 'FairinoSystem'
+[INFO] [1797562540.412093520] [controller_manager]: Activating component 'FairinoSystem'.
+[INFO] [1797562540.412207293] [resource_manager]: 'configure' hardware 'FairinoSystem' 
+[INFO] [1797562540.412240627] [resource_manager]: Successful 'configure' of hardware 'FairinoSystem'
+[INFO] [1797562540.412265263] [resource_manager]: 'activate' hardware 'FairinoSystem' 
+[INFO] [1797562540.412291642] [FairinoHardwareInterface]: Starting ...please wait...
+[INFO] [1797562543.613883957] [FairinoHardwareInterface]: 机械臂SDK连接成功！
+[INFO] [1797562543.630854204] [FairinoHardwareInterface]: 初始指令位置: 2.525077,-0.852514,-1.990621,-1.483621,1.804292,0.898556
+[INFO] [1797562543.630884563] [FairinoHardwareInterface]: 机械臂硬件启动成功!
+[INFO] [1797562543.630913706] [resource_manager]: Successful 'activate' of hardware 'FairinoSystem'
+[INFO] [1797562543.631218860] [controller_manager]: Registering statistics for : FairinoSystem
+[INFO] [1797562543.631467894] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[INFO] [1797562543.749470247] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[INFO] [1797562543.749672816] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[INFO] [1797562543.759173077] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /home/juan/ros2_ws/install/fairino5_v6_moveit2_config/share/fairino5_v6_moveit2_config/config/ros2_controllers.yaml 
+[INFO] [1797562543.768252644] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[INFO] [1797562543.768394499] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[INFO] [1797562543.777904761] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[INFO] [1797562543.787802502] [controller_manager]: Successfully switched controllers!
+[INFO] [1797562543.810800598] [controller_manager]: Loading controller : 'fairino5_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[INFO] [1797562543.810894275] [controller_manager]: Loading controller 'fairino5_controller'
+[INFO] [1797562543.819069746] [controller_manager]: Controller 'fairino5_controller' node arguments: --ros-args --params-file /home/juan/ros2_ws/install/fairino5_v6_moveit2_config/share/fairino5_v6_moveit2_config/config/ros2_controllers.yaml --params-file /home/juan/ros2_ws/install/fairino5_v6_moveit2_config/share/fairino5_v6_moveit2_config/config/ros2_controllers.yaml 
+[INFO] [1797562543.837992261] [controller_manager]: Configuring controller: 'fairino5_controller'
+[INFO] [1797562543.838474547] [fairino5_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[INFO] [1797562543.838792497] [fairino5_controller]: Command interfaces are [position] and state interfaces are [position].
+[INFO] [1797562543.839066036] [fairino5_controller]: Using 'splines' interpolation method.
+[INFO] [1797562543.843497296] [fairino5_controller]: Action status changes will be monitored at 20.00 Hz.
+[INFO] [1797562543.848851709] [fairino5_controller]: Setting initial scaling factor to 1.000000
+[INFO] [1797562543.848876407] [fairino5_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[INFO] [1797562543.857682762] [controller_manager]: Activating controllers: [ fairino5_controller ]
+[INFO] [1797562543.867913690] [fairino5_controller]: action_execution_timeout is disabled (set to 0.0)
+[INFO] [1797562543.868057561] [controller_manager]: Successfully switched controllers!
+[INFO] [1797563862.226918999] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1797563862.227244286] [controller_manager]: Shutdown request received....
+[INFO] [1797563862.227414807] [controller_manager]: Shutting down all controllers in the controller manager.
+[INFO] [1797563862.227570152] [controller_manager]: Deactivating controller 'joint_state_broadcaster'
+[INFO] [1797563862.228220469] [controller_manager]: Shutting down controller 'joint_state_broadcaster'
+[INFO] [1797563862.228838190] [controller_manager]: Deactivating controller 'fairino5_controller'
+[INFO] [1797563862.229391367] [controller_manager]: Shutting down controller 'fairino5_controller'
+[INFO] [1797563862.230070540] [resource_manager]: 'deactivate' hardware 'FairinoSystem' 
+[INFO] [1797563862.230184035] [FairinoHardwareInterface]: Stopping ...please wait...
+[INFO] [1797563864.064651805] [FairinoHardwareInterface]: System successfully stopped!
+[INFO] [1797563864.064762310] [resource_manager]: Successful 'deactivate' of hardware 'FairinoSystem'
+[INFO] [1797563864.064801375] [resource_manager]: 'shutdown' hardware 'FairinoSystem' 
+[INFO] [1797563864.064840124] [resource_manager]: Successful 'shutdown' of hardware 'FairinoSystem'
+[INFO] [1797563864.065312988] [controller_manager]: Shutting down the controller manager.
