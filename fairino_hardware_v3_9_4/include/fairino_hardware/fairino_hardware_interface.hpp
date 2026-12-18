@@ -68,6 +68,7 @@ private:
   double _servoj_cmd_period = 0.0;   // s; 0 = use the period passed to write()
   bool _servo_started = false;
   void _shutdown_robot();
+  void _stop_after_fault();
   hardware_interface::CallbackReturn _activate();
 };
 
