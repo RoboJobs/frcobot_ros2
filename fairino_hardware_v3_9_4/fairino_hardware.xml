@@ -1,9 +1,19 @@
 <library path="fairino_hardware">
+    <!-- Unambiguous name: use this one in the ros2_control URDF block. Every
+         fairino_hardware_vX_Y_Z package registers the legacy name below, so with
+         several of them installed pluginlib may load another version's plugin. -->
+    <class name="fairino_hardware_v3_9_4/FairinoHardwareInterface"
+           type="fairino_hardware::FairinoHardwareInterface"
+           base_class_type="hardware_interface::SystemInterface">
+        <description>
+            Hardware interface for Fairino robots, controller software V3.9.4 (SDK 2.3.4)
+        </description>
+    </class>
     <class name="fairino_hardware/FairinoHardwareInterface"
            type="fairino_hardware::FairinoHardwareInterface"
            base_class_type="hardware_interface::SystemInterface">
         <description>
-            Hardware interface for Fairino Robots
+            Legacy name, shared by all fairino_hardware_vX_Y_Z packages
         </description>
     </class>
 </library>

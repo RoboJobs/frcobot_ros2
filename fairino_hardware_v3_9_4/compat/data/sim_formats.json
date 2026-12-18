@@ -1,0 +1,1130 @@
+{
+ "aborted": "GetFieldBusConfig: [Errno 111] Connection refused",
+ "calls": 440,
+ "methods": {
+  "ARCEnd": {
+   "fmt": [
+    "i",
+    "i",
+    "i"
+   ],
+   "n": 3
+  },
+  "ARCStart": {
+   "fmt": [
+    "i",
+    "i",
+    "i"
+   ],
+   "n": 3
+  },
+  "AccSmoothEnd": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "AccSmoothStart": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "ActGripper": {
+   "fmt": [
+    "i",
+    "i"
+   ],
+   "n": 2
+  },
+  "AllDataSourceDownloadPrepare": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "0"
+   ]
+  },
+  "AngularSpeedEnd": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "0"
+   ]
+  },
+  "AngularSpeedStart": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "ArcWeldTraceAIChannelCurrent": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "ArcWeldTraceAIChannelVoltage": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "ArcWeldTraceControl": {
+   "fmt": [
+    "i",
+    "d",
+    "i",
+    "A",
+    "i",
+    "A",
+    "i",
+    "i",
+    "d",
+    "d",
+    "d",
+    "i",
+    "i"
+   ],
+   "n": 13
+  },
+  "ArcWeldTraceCurrentPara": {
+   "fmt": [
+    "d",
+    "d",
+    "d",
+    "d"
+   ],
+   "n": 4
+  },
+  "ArcWeldTraceExtAIChannelConfig": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "ArcWeldTraceReplayEnd": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "0"
+   ]
+  },
+  "ArcWeldTraceReplayStart": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "0"
+   ]
+  },
+  "ArcWeldTraceVoltagePara": {
+   "fmt": [
+    "d",
+    "d",
+    "d",
+    "d"
+   ],
+   "n": 4
+  },
+  "AuxServoClearError": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "AuxServoEnable": {
+   "fmt": [
+    "i",
+    "i"
+   ],
+   "n": 2
+  },
+  "AuxServoGetAcc": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "[0, 1000.0, 1000.0]"
+   ]
+  },
+  "AuxServoGetEmergencyStopAcc": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "[0, 3000.0, 3000.0]"
+   ]
+  },
+  "AuxServoGetParam": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "AuxServoGetStatus": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "AuxServoHoming": {
+   "fmt": [
+    "i",
+    "i",
+    "d",
+    "d",
+    "d"
+   ],
+   "n": 5
+  },
+  "AuxServoSetAcc": {
+   "fmt": [
+    "d",
+    "d"
+   ],
+   "n": 2
+  },
+  "AuxServoSetControlMode": {
+   "fmt": [
+    "i",
+    "i"
+   ],
+   "n": 2
+  },
+  "AuxServoSetEmergencyStopAcc": {
+   "fmt": [
+    "d",
+    "d"
+   ],
+   "n": 2
+  },
+  "AuxServoSetParam": {
+   "fmt": [
+    "i",
+    "i",
+    "i",
+    "i",
+    "i",
+    "d"
+   ],
+   "n": 6
+  },
+  "AuxServoSetStatusID": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "AuxServoSetTargetPos": {
+   "fmt": [
+    "i",
+    "d",
+    "d",
+    "d"
+   ],
+   "n": 4
+  },
+  "AuxServoSetTargetSpeed": {
+   "fmt": [
+    "i",
+    "d",
+    "d"
+   ],
+   "n": 3
+  },
+  "AuxServoSetTargetTorque": {
+   "fmt": [
+    "i",
+    "d"
+   ],
+   "n": 2
+  },
+  "AxleSensorActivate": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "AxleSensorConfig": {
+   "fmt": [
+    "i",
+    "i",
+    "i",
+    "i"
+   ],
+   "n": 4
+  },
+  "AxleSensorConfigGet": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "[0, 0, 0]"
+   ]
+  },
+  "AxleSensorRegWrite": {
+   "fmt": [
+    "i",
+    "i",
+    "i",
+    "i",
+    "i",
+    "i",
+    "i"
+   ],
+   "n": 7
+  },
+  "Circle": {
+   "fmt": [
+    "A"
+   ],
+   "n": 1
+  },
+  "ComputeExTCF": {
+   "n": null,
+   "note": [
+    -500,
+    "Value is not a finite number, so cannot be represented in XML-RPC"
+   ]
+  },
+  "ComputeFileMD5": {
+   "fmt": [],
+   "n": 1,
+   "note": "item 0: -501 Value of type BASE64 supplied where string type was expected."
+  },
+  "ComputeFocusCalib": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "ComputePostPick": {
+   "fmt": [
+    "A",
+    "d",
+    "d"
+   ],
+   "n": 3
+  },
+  "ComputePrePick": {
+   "fmt": [
+    "A",
+    "d",
+    "d"
+   ],
+   "n": 3
+  },
+  "ComputeTcp4": {
+   "n": null,
+   "note": [
+    -500,
+    "Value is not a finite number, so cannot be represented in XML-RPC"
+   ]
+  },
+  "ComputeTool": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "[25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
+   ]
+  },
+  "ComputeToolCoordWithPoints": {
+   "fmt": [
+    "i",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ],
+   "n": 7
+  },
+  "ComputeWObjCoord": {
+   "fmt": [
+    "i",
+    "i"
+   ],
+   "n": 2
+  },
+  "ComputeWObjCoordWithPoints": {
+   "fmt": [
+    "i",
+    "A",
+    "A",
+    "A",
+    "i"
+   ],
+   "n": 5
+  },
+  "ConveyorCatchPointComp": {
+   "fmt": [
+    "A"
+   ],
+   "n": 1
+  },
+  "ConveyorComDetect": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "ConveyorComDetectTrigger": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "0"
+   ]
+  },
+  "ConveyorGetTrackData": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "ConveyorIODetect": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "ConveyorPointARecord": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "0"
+   ]
+  },
+  "ConveyorPointBRecord": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "0"
+   ]
+  },
+  "ConveyorPointIORecord": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "0"
+   ]
+  },
+  "ConveyorRefPointRecord": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "0"
+   ]
+  },
+  "ConveyorSetParam": {
+   "fmt": [
+    "A",
+    "i",
+    "i",
+    "i"
+   ],
+   "n": 4
+  },
+  "ConveyorStartEnd": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "ConveyorTrackEnd": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "0"
+   ]
+  },
+  "ConveyorTrackMoveL": {
+   "fmt": [],
+   "n": 9,
+   "note": "item 0: -501 Value of type BASE64 supplied where string type was expected."
+  },
+  "ConveyorTrackStart": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "CtrlOpenLuaUpLoadCheck": {
+   "fmt": [],
+   "n": 1,
+   "note": "item 0: -501 Value of type BASE64 supplied where string type was expected."
+  },
+  "CustomCollisionDetectionEnd": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "0"
+   ]
+  },
+  "CustomCollisionDetectionStart": {
+   "fmt": [
+    "i",
+    "A",
+    "A",
+    "i"
+   ],
+   "n": 4
+  },
+  "CustomWeaveGetPara": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "CustomWeaveSetPara": {
+   "fmt": [
+    "A"
+   ],
+   "n": 1
+  },
+  "DataPackageDownloadPrepare": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "0"
+   ]
+  },
+  "DragTeachSwitch": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "EndForceDragControl": {
+   "fmt": [
+    "i",
+    "i",
+    "i",
+    "i",
+    "i",
+    "A",
+    "A",
+    "A",
+    "A",
+    "d",
+    "d"
+   ],
+   "n": 11
+  },
+  "ExtAxisActiveECoordSys": {
+   "fmt": [
+    "i",
+    "i",
+    "d",
+    "d",
+    "d",
+    "d",
+    "d",
+    "d",
+    "i"
+   ],
+   "n": 9
+  },
+  "ExtAxisComputeECoordSys": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "[25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
+   ]
+  },
+  "ExtAxisGetCoord": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "[0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
+   ]
+  },
+  "ExtAxisGetStatus": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "ExtAxisMoveJ": {
+   "fmt": [
+    "i",
+    "d",
+    "d",
+    "d",
+    "d",
+    "d",
+    "d"
+   ],
+   "n": 7
+  },
+  "ExtAxisParamConfig": {
+   "fmt": [
+    "i",
+    "i",
+    "i",
+    "d",
+    "d",
+    "d",
+    "d",
+    "d",
+    "i",
+    "d",
+    "i",
+    "i",
+    "i"
+   ],
+   "n": 13
+  },
+  "ExtAxisServoOn": {
+   "fmt": [
+    "i",
+    "i"
+   ],
+   "n": 2
+  },
+  "ExtAxisSetHoming": {
+   "fmt": [
+    "i",
+    "i",
+    "d",
+    "d"
+   ],
+   "n": 4
+  },
+  "ExtAxisSetRefPoint": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "ExtAxisStartJog": {
+   "fmt": [
+    "i",
+    "i",
+    "i",
+    "d",
+    "d",
+    "d"
+   ],
+   "n": 6
+  },
+  "ExtDevGetUDPComParam": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "[0, '2021', 2, 50, 5, 50, 1, 2, 5, 0, 0]"
+   ]
+  },
+  "ExtDevLoadUDPDriver": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "0"
+   ]
+  },
+  "ExtDevSetUDPComParam": {
+   "fmt": [],
+   "n": 10,
+   "note": "item 0: -501 Value of type BASE64 supplied where string type was expected."
+  },
+  "ExtDevUDPClientComClose": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "0"
+   ]
+  },
+  "ExtDevUDPClientComReset": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "0"
+   ]
+  },
+  "ExtDevUnloadUDPDriver": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "0"
+   ]
+  },
+  "FT_Activate": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "FT_CalCenterEnd": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "[0, 0.0, 0.0, 0.0, 180.0, 0.0, 135.0]"
+   ]
+  },
+  "FT_CalCenterStart": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "0"
+   ]
+  },
+  "FT_ComplianceStart": {
+   "fmt": [
+    "d",
+    "d"
+   ],
+   "n": 2
+  },
+  "FT_ComplianceStop": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "0"
+   ]
+  },
+  "FT_Control": {
+   "fmt": [
+    "i",
+    "i",
+    "A",
+    "A",
+    "A",
+    "i",
+    "i",
+    "d",
+    "d",
+    "d",
+    "i",
+    "i",
+    "A",
+    "i"
+   ],
+   "n": 14
+  },
+  "FT_FindSurface": {
+   "fmt": [
+    "i",
+    "i",
+    "i",
+    "d",
+    "d",
+    "d",
+    "d"
+   ],
+   "n": 7
+  },
+  "FT_GetConfig": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "[0, 0, 0, 0, 0]"
+   ]
+  },
+  "FT_GetForceTorqueOrigin": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "FT_GetForceTorqueRCS": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "FT_Guard": {
+   "fmt": [
+    "i",
+    "i",
+    "A",
+    "A",
+    "A",
+    "A"
+   ],
+   "n": 6
+  },
+  "FT_LinInsertion": {
+   "fmt": [
+    "i",
+    "d",
+    "d",
+    "d",
+    "d",
+    "i"
+   ],
+   "n": 6
+  },
+  "FT_PdCogIdenCompute": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "[25, 0.0, 0.0, 0.0]"
+   ]
+  },
+  "FT_PdCogIdenRecord": {
+   "fmt": [
+    "i",
+    "i"
+   ],
+   "n": 2
+  },
+  "FT_PdIdenCompute": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "[0, 0.0]"
+   ]
+  },
+  "FT_PdIdenRecord": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "FT_RotInsertion": {
+   "fmt": [
+    "i",
+    "d",
+    "d",
+    "d",
+    "i",
+    "d",
+    "i"
+   ],
+   "n": 7
+  },
+  "FT_SetConfig": {
+   "fmt": [
+    "i",
+    "i",
+    "i",
+    "i"
+   ],
+   "n": 4
+  },
+  "FT_SetRCS": {
+   "fmt": [
+    "i",
+    "A"
+   ],
+   "n": 2
+  },
+  "FT_SetZero": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "FT_SpiralSearch": {
+   "fmt": [
+    "i",
+    "d",
+    "d",
+    "d",
+    "d"
+   ],
+   "n": 5
+  },
+  "FieldBusSlaveReadAI": {
+   "fmt": [
+    "i",
+    "i"
+   ],
+   "n": 2
+  },
+  "FieldBusSlaveReadDI": {
+   "fmt": [
+    "i",
+    "i"
+   ],
+   "n": 2
+  },
+  "FieldBusSlaveWaitAI": {
+   "fmt": [
+    "i",
+    "i",
+    "d",
+    "i"
+   ],
+   "n": 4
+  },
+  "FieldBusSlaveWaitDI": {
+   "fmt": [
+    "i",
+    "i",
+    "i"
+   ],
+   "n": 3
+  },
+  "FieldBusSlaveWriteAO": {
+   "fmt": [
+    "i",
+    "i",
+    "A"
+   ],
+   "n": 3
+  },
+  "FieldBusSlaveWriteDO": {
+   "fmt": [
+    "i",
+    "i",
+    "A"
+   ],
+   "n": 3
+  },
+  "FileDelete": {
+   "skipped": "blocklist"
+  },
+  "FileDownload": {
+   "fmt": [
+    "i"
+   ],
+   "n": 2,
+   "note": "item 1: -501 Value of type BASE64 supplied where string type was expected."
+  },
+  "FileUpload": {
+   "fmt": [
+    "i"
+   ],
+   "n": 2,
+   "note": "item 1: -501 Value of type BASE64 supplied where string type was expected."
+  },
+  "FocusEnd": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "0"
+   ]
+  },
+  "FocusStart": {
+   "fmt": [
+    "d",
+    "d",
+    "d",
+    "d",
+    "i"
+   ],
+   "n": 5
+  },
+  "ForceAndJointImpedanceStartStop": {
+   "fmt": [
+    "i",
+    "i",
+    "A",
+    "A",
+    "A",
+    "d",
+    "d"
+   ],
+   "n": 7
+  },
+  "ForceSensorComputeLoad": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "[135, 0.0, 0.0, 0.0, 0.0]"
+   ]
+  },
+  "ForceSensorSetSaveDataFlag": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "FrictionCompensationOnOff": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "GetAI": {
+   "fmt": [
+    "i",
+    "i"
+   ],
+   "n": 2
+  },
+  "GetActualJointPosDegree": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "GetActualJointPosRadian": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "GetActualJointSpeedsDegree": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "GetActualJointSpeedsRadian": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "GetActualTCPCompositeSpeed": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "[0, 0.0, 1.9221853357406556e-35]"
+   ]
+  },
+  "GetActualTCPNum": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "GetActualTCPPose": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "GetActualTCPSpeed": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "[0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
+   ]
+  },
+  "GetActualToolFlangePose": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "GetActualWObjNum": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "GetAuxAI": {
+   "fmt": [
+    "i",
+    "i"
+   ],
+   "n": 2
+  },
+  "GetAuxDI": {
+   "fmt": [
+    "i",
+    "i"
+   ],
+   "n": 2
+  },
+  "GetAxleCommunicationParam": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "[0, 0, 0, 0, 0, 0, 0, 0]"
+   ]
+  },
+  "GetAxleLuaEnableDevice": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "[0, '0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0']"
+   ]
+  },
+  "GetAxleLuaEnableDeviceType": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "[0, 0, 0, 0]"
+   ]
+  },
+  "GetAxleLuaEnableStatus": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "[0, 0]"
+   ]
+  },
+  "GetAxleLuaGripperFunc": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "GetControllerIP": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "[0, '192.168.50.2']"
+   ]
+  },
+  "GetCtrlOpenLUAName": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "[0, ',,,']"
+   ]
+  },
+  "GetCurrentLine": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "[0, 0]"
+   ]
+  },
+  "GetDFCState": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "[0, 0, 0, 0]"
+   ]
+  },
+  "GetDHCompensation": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "[0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
+   ]
+  },
+  "GetDI": {
+   "fmt": [
+    "i",
+    "i"
+   ],
+   "n": 2
+  },
+  "GetDefaultTransVel": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "[0, 1000.0]"
+   ]
+  },
+  "GetExAxisCoordWithID": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "GetExAxisDriverConfig": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  },
+  "GetExDevProtocol": {
+   "n": null,
+   "note": [
+    "EXECUTED",
+    "[0, 4096]"
+   ]
+  },
+  "GetExToolCoordWithID": {
+   "fmt": [
+    "i"
+   ],
+   "n": 1
+  }
+ },
+ "target": "192.168.50.2",
+ "time": "2026-12-17T19:13:09"
+}

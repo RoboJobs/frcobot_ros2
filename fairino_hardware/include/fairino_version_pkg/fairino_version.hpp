@@ -84,6 +84,12 @@ class robot_version_thread:public rclcpp::Node{
 
 /*用于控制器IP地址的宏定义*/
 #define CONTROLLER_IP "192.168.58.2"
+/* Controller address used at runtime: $FAIRINO_ROBOT_IP if set, else CONTROLLER_IP */
+#include <cstdlib>
+inline std::string fairino_controller_ip(){
+    const char* env = std::getenv("FAIRINO_ROBOT_IP");
+    return (env && *env) ? std::string(env) : std::string(CONTROLLER_IP);
+}
 /******************************/
 
 /*用于接受缓存大小的宏定义*/

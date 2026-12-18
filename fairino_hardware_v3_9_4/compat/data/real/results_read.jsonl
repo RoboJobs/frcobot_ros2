@@ -1,0 +1,18 @@
+{"cmd": "GetVersion", "args": "", "cat": "local", "result": "0,fairino_hardware:V3.0.0", "dt": 3.927, "server": "alive", "t": 1797519152.062}
+{"cmd": "GetMsgVersion", "args": "", "cat": "local", "result": "0,fairino_msgs:V3.0.4", "dt": 0.002, "server": "alive", "t": 1797519152.565}
+{"cmd": "JNTPoint", "args": "1,0,-90,90,-90,-90,0", "cat": "local", "result": "0", "dt": 0.002, "server": "alive", "t": 1797519153.068}
+{"cmd": "CARTPoint", "args": "1,-100,-300,300,180,0,0", "cat": "local", "result": "0", "dt": 0.002, "server": "alive", "t": 1797519153.571}
+{"cmd": "GET", "args": "JNT,1", "cat": "local", "result": "0.000000,-90.000000,90.000000,-90.000000,-90.000000,0.000000", "dt": 0.001, "server": "alive", "t": 1797519154.072}
+{"cmd": "GET", "args": "CART,1", "cat": "local", "result": "-100.000000,-300.000000,300.000000,180.000000,0.000000,0.000000", "dt": 0.001, "server": "alive", "t": 1797519154.573}
+{"cmd": "GetRobotVersion", "args": "", "cat": "read", "result": "0,robot:v3.9.4", "dt": 0.017, "server": "alive", "t": 1797519155.09}
+{"cmd": "GetControllerVersion", "args": "", "cat": "read", "result": "0,robot_controller:V3.9.22-QX", "dt": 0.003, "server": "alive", "t": 1797519155.593}
+{"cmd": "GetErrorCode", "args": "", "cat": "read", "result": "0,0", "dt": 0.003, "server": "alive", "t": 1797519156.096}
+{"cmd": "GetWeldingBreakOffState", "args": "", "cat": "read", "result": "0,0,0", "dt": 0.002, "server": "alive", "t": 1797519156.599}
+{"cmd": "GetTCPOffset", "args": "0", "cat": "read", "result": "0,-282.000000,-282.000000,-40.000000,90.000000,0.000000,-45.000000", "dt": 0.007, "server": "alive", "t": 1797519157.106}
+{"cmd": "GetDHCompensation", "args": "", "cat": "read", "result": "0,-0.298118,-1.000000,-0.472015,-0.142534,-0.088656,-0.445220", "dt": 0.006, "server": "alive", "t": 1797519157.613}
+{"cmd": "GetLuaList", "args": "", "cat": "read", "result": "-1", "dt": 0.011, "server": "alive", "t": 1797519158.124}
+{"cmd": "GetDIConfig", "args": "", "cat": "read", "result": null, "dt": 15.0, "server": "alive", "t": 1797519173.624}
+{"cmd": "GetDOConfig", "args": "", "cat": "read", "result": null, "dt": 15.0, "server": "alive", "t": 1797519189.125}
+{"cmd": "GetToolDIConfig", "args": "", "cat": "read", "result": null, "dt": 15.0, "server": "alive", "t": 1797519204.625}
+{"cmd": "GetDIConfigLevel", "args": "", "cat": "read", "result": null, "dt": 15.0, "server": "alive", "t": 1797519220.126}
+{"ev": "server_exit", "rc": -15}

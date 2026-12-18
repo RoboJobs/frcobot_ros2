@@ -1,0 +1,490 @@
+{"ev": "start", "listen": "127.0.0.3", "t": 1797504931.0938}
+{"ev": "open", "port": 8080, "t": 1797504932.436}
+{"ev": "open", "port": 20004, "t": 1797504932.4361}
+{"ev": "marker", "port": 29999, "n": 18, "text": "BEGIN GetVersion()", "t": 1797504933.5287}
+{"ev": "open", "port": 8081, "t": 1797504935.4469}
+{"ev": "udp20006", "port": 20006, "n": 8, "text": "ZZ\u0000\u0003\u0000\u0000\ufffd\ufffd", "t": 1797504935.456}
+{"ev": "udp20006", "port": 20006, "n": 41, "text": "ZZ\u0000\u0001!\u0000\u0005\u0000actual_joint_pos,actual_TCP_pos\ufffd\ufffd", "t": 1797504935.4561}
+{"ev": "udp20006", "port": 20006, "n": 8, "text": "ZZ\u0000\u0002\u0000\u0000\ufffd\ufffd", "t": 1797504937.4563}
+{"ev": "marker", "port": 29999, "n": 14, "text": "END GetVersion", "t": 1797504937.6613}
+{"ev": "marker", "port": 29999, "n": 21, "text": "BEGIN GetMsgVersion()", "t": 1797504937.6616}
+{"ev": "marker", "port": 29999, "n": 17, "text": "END GetMsgVersion", "t": 1797504937.8636}
+{"ev": "marker", "port": 29999, "n": 36, "text": "BEGIN JNTPoint(1,0,-90,90,-90,-90,0)", "t": 1797504937.8638}
+{"ev": "marker", "port": 29999, "n": 12, "text": "END JNTPoint", "t": 1797504938.0663}
+{"ev": "marker", "port": 29999, "n": 40, "text": "BEGIN CARTPoint(1,-100,-300,300,180,0,0)", "t": 1797504938.0665}
+{"ev": "marker", "port": 29999, "n": 13, "text": "END CARTPoint", "t": 1797504938.269}
+{"ev": "marker", "port": 29999, "n": 16, "text": "BEGIN GET(JNT,1)", "t": 1797504938.2691}
+{"ev": "marker", "port": 29999, "n": 7, "text": "END GET", "t": 1797504938.4715}
+{"ev": "marker", "port": 29999, "n": 17, "text": "BEGIN GET(CART,1)", "t": 1797504938.4717}
+{"ev": "marker", "port": 29999, "n": 7, "text": "END GET", "t": 1797504938.6742}
+{"ev": "marker", "port": 29999, "n": 23, "text": "BEGIN GetRobotVersion()", "t": 1797504938.6744}
+{"ev": "xmlrpc", "method": "GetSoftwareVersion", "params": [], "types": [], "t": 1797504938.6807}
+{"ev": "marker", "port": 29999, "n": 19, "text": "END GetRobotVersion", "t": 1797504938.8817}
+{"ev": "marker", "port": 29999, "n": 28, "text": "BEGIN GetControllerVersion()", "t": 1797504938.8819}
+{"ev": "xmlrpc", "method": "GetSoftwareVersion", "params": [], "types": [], "t": 1797504938.8843}
+{"ev": "marker", "port": 29999, "n": 24, "text": "END GetControllerVersion", "t": 1797504939.0862}
+{"ev": "marker", "port": 29999, "n": 20, "text": "BEGIN GetErrorCode()", "t": 1797504939.0864}
+{"ev": "marker", "port": 29999, "n": 16, "text": "END GetErrorCode", "t": 1797504939.2888}
+{"ev": "marker", "port": 29999, "n": 31, "text": "BEGIN GetWeldingBreakOffState()", "t": 1797504939.289}
+{"ev": "marker", "port": 29999, "n": 27, "text": "END GetWeldingBreakOffState", "t": 1797504939.4916}
+{"ev": "marker", "port": 29999, "n": 21, "text": "BEGIN GetTCPOffset(0)", "t": 1797504939.4917}
+{"ev": "xmlrpc", "method": "GetTCPOffset", "params": [0], "types": ["i4"], "t": 1797504939.4939}
+{"ev": "marker", "port": 29999, "n": 16, "text": "END GetTCPOffset", "t": 1797504939.6964}
+{"ev": "marker", "port": 29999, "n": 25, "text": "BEGIN GetDHCompensation()", "t": 1797504939.6966}
+{"ev": "xmlrpc", "method": "GetDHCompensation", "params": [], "types": [], "t": 1797504939.6988}
+{"ev": "marker", "port": 29999, "n": 21, "text": "END GetDHCompensation", "t": 1797504939.9009}
+{"ev": "marker", "port": 29999, "n": 18, "text": "BEGIN GetLuaList()", "t": 1797504939.9011}
+{"ev": "xmlrpc", "method": "GetLuaList", "params": [], "types": [], "t": 1797504939.9016}
+{"ev": "marker", "port": 29999, "n": 14, "text": "END GetLuaList", "t": 1797504940.1022}
+{"ev": "marker", "port": 29999, "n": 19, "text": "BEGIN GetDIConfig()", "t": 1797504940.1023}
+{"ev": "xmlrpc", "method": "GetDIConfig", "params": [], "types": [], "t": 1797504940.103}
+{"ev": "marker", "port": 29999, "n": 15, "text": "END GetDIConfig", "t": 1797504940.3035}
+{"ev": "marker", "port": 29999, "n": 19, "text": "BEGIN GetDOConfig()", "t": 1797504940.3035}
+{"ev": "xmlrpc", "method": "GetDOConfig", "params": [], "types": [], "t": 1797504940.3041}
+{"ev": "marker", "port": 29999, "n": 15, "text": "END GetDOConfig", "t": 1797504940.5047}
+{"ev": "marker", "port": 29999, "n": 23, "text": "BEGIN GetToolDIConfig()", "t": 1797504940.5048}
+{"ev": "xmlrpc", "method": "GetToolDIConfig", "params": [], "types": [], "t": 1797504940.5054}
+{"ev": "marker", "port": 29999, "n": 19, "text": "END GetToolDIConfig", "t": 1797504940.706}
+{"ev": "marker", "port": 29999, "n": 24, "text": "BEGIN GetDIConfigLevel()", "t": 1797504940.7061}
+{"ev": "xmlrpc", "method": "GetDIConfigLevel", "params": [], "types": [], "t": 1797504940.7071}
+{"ev": "marker", "port": 29999, "n": 20, "text": "END GetDIConfigLevel", "t": 1797504940.9077}
+{"ev": "marker", "port": 29999, "n": 24, "text": "BEGIN GetDOConfigLevel()", "t": 1797504940.9078}
+{"ev": "xmlrpc", "method": "GetDOConfigLevel", "params": [], "types": [], "t": 1797504940.9086}
+{"ev": "marker", "port": 29999, "n": 20, "text": "END GetDOConfigLevel", "t": 1797504941.1092}
+{"ev": "marker", "port": 29999, "n": 28, "text": "BEGIN GetToolDIConfigLevel()", "t": 1797504941.1093}
+{"ev": "xmlrpc", "method": "GetToolDIConfigLevel", "params": [], "types": [], "t": 1797504941.1101}
+{"ev": "marker", "port": 29999, "n": 24, "text": "END GetToolDIConfigLevel", "t": 1797504941.3105}
+{"ev": "marker", "port": 29999, "n": 26, "text": "BEGIN GetStandardDILevel()", "t": 1797504941.3105}
+{"ev": "xmlrpc", "method": "GetStandardDILevel", "params": [], "types": [], "t": 1797504941.3111}
+{"ev": "marker", "port": 29999, "n": 22, "text": "END GetStandardDILevel", "t": 1797504941.5115}
+{"ev": "marker", "port": 29999, "n": 26, "text": "BEGIN GetStandardDOLevel()", "t": 1797504941.5115}
+{"ev": "xmlrpc", "method": "GetStandardDOLevel", "params": [], "types": [], "t": 1797504941.5122}
+{"ev": "marker", "port": 29999, "n": 22, "text": "END GetStandardDOLevel", "t": 1797504941.7126}
+{"ev": "marker", "port": 29999, "n": 43, "text": "BEGIN WeldingGetCheckArcInterruptionParam()", "t": 1797504941.7126}
+{"ev": "xmlrpc", "method": "WeldingGetCheckArcInterruptionParam", "params": [], "types": [], "t": 1797504941.7133}
+{"ev": "marker", "port": 29999, "n": 39, "text": "END WeldingGetCheckArcInterruptionParam", "t": 1797504941.9137}
+{"ev": "marker", "port": 29999, "n": 42, "text": "BEGIN WeldingGetReWeldAfterBreakOffParam()", "t": 1797504941.9138}
+{"ev": "xmlrpc", "method": "WeldingGetReWeldAfterBreakOffParam", "params": [], "types": [], "t": 1797504941.9145}
+{"ev": "marker", "port": 29999, "n": 38, "text": "END WeldingGetReWeldAfterBreakOffParam", "t": 1797504942.1151}
+{"ev": "marker", "port": 29999, "n": 33, "text": "BEGIN WeldingGetCurrentRelation()", "t": 1797504942.1151}
+{"ev": "xmlrpc", "method": "WeldingGetCurrentRelation", "params": [], "types": [], "t": 1797504942.1157}
+{"ev": "marker", "port": 29999, "n": 29, "text": "END WeldingGetCurrentRelation", "t": 1797504942.3161}
+{"ev": "marker", "port": 29999, "n": 33, "text": "BEGIN WeldingGetVoltageRelation()", "t": 1797504942.3162}
+{"ev": "xmlrpc", "method": "WeldingGetVoltageRelation", "params": [], "types": [], "t": 1797504942.3168}
+{"ev": "marker", "port": 29999, "n": 29, "text": "END WeldingGetVoltageRelation", "t": 1797504942.5174}
+{"ev": "marker", "port": 29999, "n": 24, "text": "BEGIN GetExDevProtocol()", "t": 1797504942.5174}
+{"ev": "xmlrpc", "method": "GetExDevProtocol", "params": [], "types": [], "t": 1797504942.518}
+{"ev": "marker", "port": 29999, "n": 20, "text": "END GetExDevProtocol", "t": 1797504942.7185}
+{"ev": "marker", "port": 29999, "n": 25, "text": "BEGIN AuxServoGetParam(1)", "t": 1797504942.7185}
+{"ev": "xmlrpc", "method": "AuxServoGetParam", "params": [1], "types": ["i4"], "t": 1797504942.7191}
+{"ev": "marker", "port": 29999, "n": 20, "text": "END AuxServoGetParam", "t": 1797504942.9197}
+{"ev": "marker", "port": 29999, "n": 22, "text": "BEGIN AuxServoGetAcc()", "t": 1797504942.9197}
+{"ev": "xmlrpc", "method": "AuxServoGetAcc", "params": [], "types": [], "t": 1797504942.9204}
+{"ev": "marker", "port": 29999, "n": 18, "text": "END AuxServoGetAcc", "t": 1797504943.1209}
+{"ev": "marker", "port": 29999, "n": 35, "text": "BEGIN AuxServoGetEmergencyStopAcc()", "t": 1797504943.1209}
+{"ev": "xmlrpc", "method": "AuxServoGetEmergencyStopAcc", "params": [], "types": [], "t": 1797504943.1216}
+{"ev": "marker", "port": 29999, "n": 31, "text": "END AuxServoGetEmergencyStopAcc", "t": 1797504943.3222}
+{"ev": "marker", "port": 29999, "n": 28, "text": "BEGIN ExtDevGetUDPComParam()", "t": 1797504943.3222}
+{"ev": "xmlrpc", "method": "ExtDevGetUDPComParam", "params": [], "types": [], "t": 1797504943.3228}
+{"ev": "marker", "port": 29999, "n": 24, "text": "END ExtDevGetUDPComParam", "t": 1797504943.5235}
+{"ev": "marker", "port": 29999, "n": 26, "text": "BEGIN GetCtrlOpenLUAName()", "t": 1797504943.5235}
+{"ev": "xmlrpc", "method": "GetCtrlOpenLUAName", "params": [], "types": [], "t": 1797504943.5243}
+{"ev": "marker", "port": 29999, "n": 22, "text": "END GetCtrlOpenLUAName", "t": 1797504943.7249}
+{"ev": "marker", "port": 29999, "n": 23, "text": "BEGIN ExtAxisGetCoord()", "t": 1797504943.725}
+{"ev": "xmlrpc", "method": "ExtAxisGetCoord", "params": [], "types": [], "t": 1797504943.7257}
+{"ev": "marker", "port": 29999, "n": 19, "text": "END ExtAxisGetCoord", "t": 1797504943.9263}
+{"ev": "marker", "port": 29999, "n": 29, "text": "BEGIN GetTrajectoryPointNum()", "t": 1797504943.9263}
+{"ev": "marker", "port": 29999, "n": 25, "text": "END GetTrajectoryPointNum", "t": 1797504944.1271}
+{"ev": "marker", "port": 29999, "n": 47, "text": "BEGIN GetInverseKin(0,-100,-300,300,180,0,0,-1)", "t": 1797504944.1271}
+{"ev": "xmlrpc", "method": "GetInverseKin", "params": [0, [-100.0, -300.0, 300.0, 180.0, 0.0, 0.0], -1], "types": ["i4", "array[6 double]", "i4"], "t": 1797504944.1278}
+{"ev": "marker", "port": 29999, "n": 17, "text": "END GetInverseKin", "t": 1797504944.3284}
+{"ev": "marker", "port": 29999, "n": 18, "text": "BEGIN SetSpeed(20)", "t": 1797504944.3285}
+{"ev": "xmlrpc", "method": "SetSpeed", "params": [20], "types": ["i4"], "t": 1797504944.3292}
+{"ev": "marker", "port": 29999, "n": 12, "text": "END SetSpeed", "t": 1797504944.5297}
+{"ev": "marker", "port": 29999, "n": 13, "text": "BEGIN Mode(0)", "t": 1797504944.5297}
+{"ev": "xmlrpc", "method": "Mode", "params": [0], "types": ["i4"], "t": 1797504944.5304}
+{"ev": "marker", "port": 29999, "n": 8, "text": "END Mode", "t": 1797504944.7309}
+{"ev": "marker", "port": 29999, "n": 24, "text": "BEGIN DragTeachSwitch(0)", "t": 1797504944.731}
+{"ev": "xmlrpc", "method": "DragTeachSwitch", "params": [0], "types": ["i4"], "t": 1797504944.7316}
+{"ev": "marker", "port": 29999, "n": 19, "text": "END DragTeachSwitch", "t": 1797504944.9321}
+{"ev": "marker", "port": 29999, "n": 20, "text": "BEGIN RobotEnable(1)", "t": 1797504944.9321}
+{"ev": "xmlrpc", "method": "RobotEnable", "params": [1], "types": ["i4"], "t": 1797504944.9328}
+{"ev": "marker", "port": 29999, "n": 15, "text": "END RobotEnable", "t": 1797504945.1334}
+{"ev": "marker", "port": 29999, "n": 34, "text": "BEGIN SetToolCoord(1,0,0,10,0,0,0)", "t": 1797504945.1334}
+{"ev": "xmlrpc", "method": "SetToolCoord", "params": [1, [0.0, 0.0, 10.0, 0.0, 0.0, 0.0], 0, 0, 0, 0], "types": ["i4", "array[6 double]", "i4", "i4", "i4", "i4"], "t": 1797504945.1342}
+{"ev": "marker", "port": 29999, "n": 16, "text": "END SetToolCoord", "t": 1797504945.3347}
+{"ev": "marker", "port": 29999, "n": 33, "text": "BEGIN SetToolList(1,0,0,10,0,0,0)", "t": 1797504945.3348}
+{"ev": "xmlrpc", "method": "SetToolList", "params": [1, [0.0, 0.0, 10.0, 0.0, 0.0, 0.0], 0, 0, 0], "types": ["i4", "array[6 double]", "i4", "i4", "i4"], "t": 1797504945.3355}
+{"ev": "marker", "port": 29999, "n": 15, "text": "END SetToolList", "t": 1797504945.536}
+{"ev": "marker", "port": 29999, "n": 47, "text": "BEGIN SetExToolCoord(1,0,0,0,0,0,0,0,0,0,0,0,0)", "t": 1797504945.5361}
+{"ev": "xmlrpc", "method": "SetExToolCoord", "params": [1, [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]], "types": ["i4", "array[6 double]", "array[6 double]"], "t": 1797504945.5369}
+{"ev": "marker", "port": 29999, "n": 18, "text": "END SetExToolCoord", "t": 1797504945.7374}
+{"ev": "marker", "port": 29999, "n": 46, "text": "BEGIN SetExToolList(1,0,0,0,0,0,0,0,0,0,0,0,0)", "t": 1797504945.7375}
+{"ev": "xmlrpc", "method": "SetExToolList", "params": [1, [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]], "types": ["i4", "array[6 double]", "array[6 double]"], "t": 1797504945.7385}
+{"ev": "marker", "port": 29999, "n": 17, "text": "END SetExToolList", "t": 1797504945.939}
+{"ev": "marker", "port": 29999, "n": 33, "text": "BEGIN SetWObjCoord(1,0,0,0,0,0,0)", "t": 1797504945.9391}
+{"ev": "xmlrpc", "method": "SetWObjCoord", "params": [1, [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 0], "types": ["i4", "array[6 double]", "i4"], "t": 1797504945.9398}
+{"ev": "marker", "port": 29999, "n": 16, "text": "END SetWObjCoord", "t": 1797504946.1404}
+{"ev": "marker", "port": 29999, "n": 32, "text": "BEGIN SetWObjList(1,0,0,0,0,0,0)", "t": 1797504946.1404}
+{"ev": "xmlrpc", "method": "SetWObjList", "params": [1, [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 0], "types": ["i4", "array[6 double]", "i4"], "t": 1797504946.1411}
+{"ev": "marker", "port": 29999, "n": 15, "text": "END SetWObjList", "t": 1797504946.3416}
+{"ev": "marker", "port": 29999, "n": 24, "text": "BEGIN SetLoadWeight(0,0)", "t": 1797504946.3416}
+{"ev": "xmlrpc", "method": "SetLoadWeight", "params": [0, 0.0], "types": ["i4", "double"], "t": 1797504946.3423}
+{"ev": "marker", "port": 29999, "n": 17, "text": "END SetLoadWeight", "t": 1797504946.5429}
+{"ev": "marker", "port": 29999, "n": 25, "text": "BEGIN SetLoadCoord(0,0,0)", "t": 1797504946.5429}
+{"ev": "xmlrpc", "method": "SetLoadCoord", "params": [0.0, 0.0, 0.0, 0], "types": ["double", "double", "double", "i4"], "t": 1797504946.5437}
+{"ev": "marker", "port": 29999, "n": 16, "text": "END SetLoadCoord", "t": 1797504946.7441}
+{"ev": "marker", "port": 29999, "n": 27, "text": "BEGIN SetRobotInstallPos(0)", "t": 1797504946.7441}
+{"ev": "xmlrpc", "method": "SetRobotInstallPos", "params": [0], "types": ["i4"], "t": 1797504946.7448}
+{"ev": "marker", "port": 29999, "n": 22, "text": "END SetRobotInstallPos", "t": 1797504946.9453}
+{"ev": "marker", "port": 29999, "n": 31, "text": "BEGIN SetRobotInstallAngle(0,0)", "t": 1797504946.9453}
+{"ev": "xmlrpc", "method": "SetRobotInstallAngle", "params": [0.0, 0.0], "types": ["double", "double"], "t": 1797504946.946}
+{"ev": "marker", "port": 29999, "n": 24, "text": "END SetRobotInstallAngle", "t": 1797504947.1465}
+{"ev": "marker", "port": 29999, "n": 51, "text": "BEGIN SetAnticollision(0,100,100,100,100,100,100,1)", "t": 1797504947.1465}
+{"ev": "xmlrpc", "method": "SetAnticollision", "params": [0, [0.0, 100.0, 100.0, 100.0, 100.0, 100.0], 100], "types": ["i4", "array[6 double]", "i4"], "t": 1797504947.1472}
+{"ev": "marker", "port": 29999, "n": 20, "text": "END SetAnticollision", "t": 1797504947.3477}
+{"ev": "marker", "port": 29999, "n": 42, "text": "BEGIN SetCollisionStrategy(0,1000,250,250)", "t": 1797504947.3477}
+{"ev": "xmlrpc", "method": "SetCollisionStrategy", "params": [0, 1000, 1000, 250, [1, 1, 1, 1, 1, 1]], "types": ["i4", "i4", "i4", "i4", "array[6 i4]"], "t": 1797504947.3484}
+{"ev": "marker", "port": 29999, "n": 24, "text": "END SetCollisionStrategy", "t": 1797504947.549}
+{"ev": "marker", "port": 29999, "n": 53, "text": "BEGIN SetFrictionValue_level(0.5,0.5,0.5,0.5,0.5,0.5)", "t": 1797504947.549}
+{"ev": "xmlrpc", "method": "SetFrictionValue_level", "params": [[0.5, 0.5, 0.5, 0.5, 0.5, 0.5]], "types": ["array[6 double]"], "t": 1797504947.5498}
+{"ev": "marker", "port": 29999, "n": 26, "text": "END SetFrictionValue_level", "t": 1797504947.7503}
+{"ev": "marker", "port": 29999, "n": 52, "text": "BEGIN SetFrictionValue_wall(0.5,0.5,0.5,0.5,0.5,0.5)", "t": 1797504947.7504}
+{"ev": "xmlrpc", "method": "SetFrictionValue_wall", "params": [[0.5, 0.5, 0.5, 0.5, 0.5, 0.5]], "types": ["array[6 double]"], "t": 1797504947.7512}
+{"ev": "marker", "port": 29999, "n": 25, "text": "END SetFrictionValue_wall", "t": 1797504947.9517}
+{"ev": "marker", "port": 29999, "n": 55, "text": "BEGIN SetFrictionValue_ceiling(0.5,0.5,0.5,0.5,0.5,0.5)", "t": 1797504947.9518}
+{"ev": "xmlrpc", "method": "SetFrictionValue_ceiling", "params": [[0.5, 0.5, 0.5, 0.5, 0.5, 0.5]], "types": ["array[6 double]"], "t": 1797504947.9525}
+{"ev": "marker", "port": 29999, "n": 28, "text": "END SetFrictionValue_ceiling", "t": 1797504948.1529}
+{"ev": "marker", "port": 29999, "n": 55, "text": "BEGIN SetFrictionValue_freedom(0.5,0.5,0.5,0.5,0.5,0.5)", "t": 1797504948.153}
+{"ev": "xmlrpc", "method": "SetFrictionValue_freedom", "params": [[0.5, 0.5, 0.5, 0.5, 0.5, 0.5]], "types": ["array[6 double]"], "t": 1797504948.1536}
+{"ev": "marker", "port": 29999, "n": 28, "text": "END SetFrictionValue_freedom", "t": 1797504948.3541}
+{"ev": "marker", "port": 29999, "n": 34, "text": "BEGIN FrictionCompensationOnOff(0)", "t": 1797504948.3542}
+{"ev": "xmlrpc", "method": "FrictionCompensationOnOff", "params": [0], "types": ["i4"], "t": 1797504948.3548}
+{"ev": "marker", "port": 29999, "n": 29, "text": "END FrictionCompensationOnOff", "t": 1797504948.5553}
+{"ev": "marker", "port": 29999, "n": 24, "text": "BEGIN SetTcp4RefPoint(1)", "t": 1797504948.5554}
+{"ev": "xmlrpc", "method": "SetTcp4RefPoint", "params": [1], "types": ["i4"], "t": 1797504948.5561}
+{"ev": "marker", "port": 29999, "n": 19, "text": "END SetTcp4RefPoint", "t": 1797504948.7564}
+{"ev": "marker", "port": 29999, "n": 19, "text": "BEGIN ComputeTcp4()", "t": 1797504948.7564}
+{"ev": "xmlrpc", "method": "ComputeTcp4", "params": [], "types": [], "t": 1797504948.7571}
+{"ev": "marker", "port": 29999, "n": 15, "text": "END ComputeTcp4", "t": 1797504948.9576}
+{"ev": "marker", "port": 29999, "n": 21, "text": "BEGIN SetToolPoint(1)", "t": 1797504948.9576}
+{"ev": "xmlrpc", "method": "SetToolPoint", "params": [1], "types": ["i4"], "t": 1797504948.9582}
+{"ev": "marker", "port": 29999, "n": 16, "text": "END SetToolPoint", "t": 1797504949.1587}
+{"ev": "marker", "port": 29999, "n": 19, "text": "BEGIN ComputeTool()", "t": 1797504949.1588}
+{"ev": "xmlrpc", "method": "ComputeTool", "params": [], "types": [], "t": 1797504949.1594}
+{"ev": "marker", "port": 29999, "n": 15, "text": "END ComputeTool", "t": 1797504949.3599}
+{"ev": "marker", "port": 29999, "n": 150, "text": "BEGIN ComputeToolCoordWithPoints(0,0,-90,90,-90,-90,0,10,-90,90,-90,-90,0,0,-80,90,-90,-90,0,0,-90,80,-90,-90,0,0,-90,90,-80,-90,0,0,-90,90,-90,-80,0)", "t": 1797504949.36}
+{"ev": "xmlrpc", "method": "ComputeToolCoordWithPoints", "params": [0, [0.0, -90.0, 90.0, -90.0, -90.0, 0.0], [0.0, -1.4107325114595988e+91, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]], "types": ["i4", "array[6 double]", "array[6 double]", "array[6 double]", "array[6 double]", "array[6 double]", "array[6 double]"], "t": 1797504949.3611}
+{"ev": "marker", "port": 29999, "n": 30, "text": "END ComputeToolCoordWithPoints", "t": 1797504949.5617}
+{"ev": "marker", "port": 29999, "n": 102, "text": "BEGIN ComputeWObjCoordWithPoints(0,-100,-300,300,180,0,0,-50,-300,300,180,0,0,-100,-250,300,180,0,0,0)", "t": 1797504949.5618}
+{"ev": "xmlrpc", "method": "ComputeWObjCoordWithPoints", "params": [0, [-100.0, -300.0, 300.0, 180.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], -50], "types": ["i4", "array[6 double]", "array[6 double]", "array[6 double]", "i4"], "t": 1797504949.5627}
+{"ev": "marker", "port": 29999, "n": 30, "text": "END ComputeWObjCoordWithPoints", "t": 1797504949.7632}
+{"ev": "marker", "port": 29999, "n": 34, "text": "BEGIN SetDIConfig(0,0,0,0,0,0,0,0)", "t": 1797504949.7632}
+{"ev": "xmlrpc", "method": "SetDIConfig", "params": [[0, 0, 0, 0, 0, 0, 0, 0]], "types": ["array[8 i4]"], "t": 1797504949.7639}
+{"ev": "marker", "port": 29999, "n": 15, "text": "END SetDIConfig", "t": 1797504949.9644}
+{"ev": "marker", "port": 29999, "n": 34, "text": "BEGIN SetDOConfig(0,0,0,0,0,0,0,0)", "t": 1797504949.9644}
+{"ev": "xmlrpc", "method": "SetDOConfig", "params": [[0, 0, 0, 0, 0, 0, 0, 0]], "types": ["array[8 i4]"], "t": 1797504949.9652}
+{"ev": "marker", "port": 29999, "n": 15, "text": "END SetDOConfig", "t": 1797504950.1657}
+{"ev": "marker", "port": 29999, "n": 26, "text": "BEGIN SetToolDIConfig(0,0)", "t": 1797504950.1657}
+{"ev": "xmlrpc", "method": "SetToolDIConfig", "params": [[0, 0]], "types": ["array[2 i4]"], "t": 1797504950.1665}
+{"ev": "marker", "port": 29999, "n": 19, "text": "END SetToolDIConfig", "t": 1797504950.3669}
+{"ev": "marker", "port": 29999, "n": 39, "text": "BEGIN SetDIConfigLevel(0,0,0,0,0,0,0,0)", "t": 1797504950.367}
+{"ev": "xmlrpc", "method": "SetDIConfigLevel", "params": [[0, 0, 0, 0, 0, 0, 0, 0]], "types": ["array[8 i4]"], "t": 1797504950.3677}
+{"ev": "marker", "port": 29999, "n": 20, "text": "END SetDIConfigLevel", "t": 1797504950.5681}
+{"ev": "marker", "port": 29999, "n": 39, "text": "BEGIN SetDOConfigLevel(0,0,0,0,0,0,0,0)", "t": 1797504950.5682}
+{"ev": "xmlrpc", "method": "SetDOConfigLevel", "params": [[0, 0, 0, 0, 0, 0, 0, 0]], "types": ["array[8 i4]"], "t": 1797504950.5689}
+{"ev": "marker", "port": 29999, "n": 20, "text": "END SetDOConfigLevel", "t": 1797504950.7693}
+{"ev": "marker", "port": 29999, "n": 31, "text": "BEGIN SetToolDIConfigLevel(0,0)", "t": 1797504950.7694}
+{"ev": "xmlrpc", "method": "SetToolDIConfigLevel", "params": [[0, 0]], "types": ["array[2 i4]"], "t": 1797504950.7703}
+{"ev": "marker", "port": 29999, "n": 24, "text": "END SetToolDIConfigLevel", "t": 1797504950.9707}
+{"ev": "marker", "port": 29999, "n": 41, "text": "BEGIN SetStandardDILevel(0,0,0,0,0,0,0,0)", "t": 1797504950.9708}
+{"ev": "xmlrpc", "method": "SetStandardDILevel", "params": [[0, 0, 0, 0, 0, 0, 0, 0]], "types": ["array[8 i4]"], "t": 1797504950.9715}
+{"ev": "marker", "port": 29999, "n": 22, "text": "END SetStandardDILevel", "t": 1797504951.1719}
+{"ev": "marker", "port": 29999, "n": 41, "text": "BEGIN SetStandardDOLevel(0,0,0,0,0,0,0,0)", "t": 1797504951.1719}
+{"ev": "xmlrpc", "method": "SetStandardDOLevel", "params": [[0, 0, 0, 0, 0, 0, 0, 0]], "types": ["array[8 i4]"], "t": 1797504951.1725}
+{"ev": "marker", "port": 29999, "n": 22, "text": "END SetStandardDOLevel", "t": 1797504951.373}
+{"ev": "marker", "port": 29999, "n": 39, "text": "BEGIN PointsOffsetEnable(0,0,0,0,0,0,0)", "t": 1797504951.373}
+{"ev": "xmlrpc", "method": "PointsOffsetEnable", "params": [0, [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]], "types": ["i4", "array[6 double]"], "t": 1797504951.3736}
+{"ev": "marker", "port": 29999, "n": 22, "text": "END PointsOffsetEnable", "t": 1797504951.5741}
+{"ev": "marker", "port": 29999, "n": 27, "text": "BEGIN PointsOffsetDisable()", "t": 1797504951.5741}
+{"ev": "xmlrpc", "method": "PointsOffsetDisable", "params": [], "types": [], "t": 1797504951.5747}
+{"ev": "marker", "port": 29999, "n": 23, "text": "END PointsOffsetDisable", "t": 1797504951.7752}
+{"ev": "marker", "port": 29999, "n": 21, "text": "BEGIN ResetAllError()", "t": 1797504951.7753}
+{"ev": "xmlrpc", "method": "ResetAllError", "params": [], "types": [], "t": 1797504951.7759}
+{"ev": "marker", "port": 29999, "n": 17, "text": "END ResetAllError", "t": 1797504951.9765}
+{"ev": "marker", "port": 29999, "n": 16, "text": "BEGIN SetDO(0,0)", "t": 1797504951.9765}
+{"ev": "xmlrpc", "method": "SetDO", "params": [0, 0, 0, 1], "types": ["i4", "i4", "i4", "i4"], "t": 1797504951.9772}
+{"ev": "marker", "port": 29999, "n": 9, "text": "END SetDO", "t": 1797504952.1778}
+{"ev": "marker", "port": 29999, "n": 20, "text": "BEGIN SetToolDO(0,0)", "t": 1797504952.1778}
+{"ev": "xmlrpc", "method": "SetToolDO", "params": [0, 0, 0, 1], "types": ["i4", "i4", "i4", "i4"], "t": 1797504952.1785}
+{"ev": "marker", "port": 29999, "n": 13, "text": "END SetToolDO", "t": 1797504952.3789}
+{"ev": "marker", "port": 29999, "n": 16, "text": "BEGIN SetAO(0,0)", "t": 1797504952.379}
+{"ev": "xmlrpc", "method": "SetAO", "params": [0, 0.0, 1], "types": ["i4", "double", "i4"], "t": 1797504952.3797}
+{"ev": "marker", "port": 29999, "n": 9, "text": "END SetAO", "t": 1797504952.5801}
+{"ev": "marker", "port": 29999, "n": 20, "text": "BEGIN SetToolAO(0,0)", "t": 1797504952.5801}
+{"ev": "xmlrpc", "method": "SetToolAO", "params": [0, 0.0, 1], "types": ["i4", "double", "i4"], "t": 1797504952.5809}
+{"ev": "marker", "port": 29999, "n": 13, "text": "END SetToolAO", "t": 1797504952.7815}
+{"ev": "marker", "port": 29999, "n": 19, "text": "BEGIN SetAuxDO(0,0)", "t": 1797504952.7815}
+{"ev": "xmlrpc", "method": "SetAuxDO", "params": [0, 0, 0, 0], "types": ["i4", "i4", "i4", "i4"], "t": 1797504952.7824}
+{"ev": "marker", "port": 29999, "n": 12, "text": "END SetAuxDO", "t": 1797504952.9829}
+{"ev": "marker", "port": 29999, "n": 19, "text": "BEGIN SetAuxAO(0,0)", "t": 1797504952.983}
+{"ev": "xmlrpc", "method": "SetAuxAO", "params": [0, 0.0, 1], "types": ["i4", "double", "i4"], "t": 1797504952.9836}
+{"ev": "marker", "port": 29999, "n": 12, "text": "END SetAuxAO", "t": 1797504953.1841}
+{"ev": "marker", "port": 29999, "n": 34, "text": "BEGIN ScriptLoad(/fruser/test.lua)", "t": 1797504953.1842}
+{"ev": "xmlrpc", "method": "ProgramLoad", "params": ["/fruser/test.lua"], "types": ["string"], "t": 1797504953.1849}
+{"ev": "marker", "port": 29999, "n": 14, "text": "END ScriptLoad", "t": 1797504953.3854}
+{"ev": "marker", "port": 29999, "n": 18, "text": "BEGIN ScriptStop()", "t": 1797504953.3854}
+{"ev": "xmlrpc", "method": "ProgramStop", "params": [], "types": [], "t": 1797504953.386}
+{"ev": "marker", "port": 29999, "n": 14, "text": "END ScriptStop", "t": 1797504953.5865}
+{"ev": "marker", "port": 29999, "n": 19, "text": "BEGIN ScriptPause()", "t": 1797504953.5866}
+{"ev": "xmlrpc", "method": "ProgramPause", "params": [], "types": [], "t": 1797504953.5871}
+{"ev": "marker", "port": 29999, "n": 15, "text": "END ScriptPause", "t": 1797504953.7875}
+{"ev": "marker", "port": 29999, "n": 20, "text": "BEGIN ScriptResume()", "t": 1797504953.7876}
+{"ev": "xmlrpc", "method": "ProgramResume", "params": [], "types": [], "t": 1797504953.7882}
+{"ev": "marker", "port": 29999, "n": 16, "text": "END ScriptResume", "t": 1797504953.9888}
+{"ev": "marker", "port": 29999, "n": 44, "text": "BEGIN LuaDelete(nonexistent_compat_test.lua)", "t": 1797504953.9888}
+{"ev": "xmlrpc", "method": "FileDelete", "params": [0, "nonexistent_compat_test.lua"], "types": ["i4", "string"], "t": 1797504953.9895}
+{"ev": "marker", "port": 29999, "n": 13, "text": "END LuaDelete", "t": 1797504954.19}
+{"ev": "marker", "port": 29999, "n": 52, "text": "BEGIN TrajectoryJDelete(nonexistent_compat_test.txt)", "t": 1797504954.1901}
+{"ev": "xmlrpc", "method": "FileDelete", "params": [20, "nonexistent_compat_test.txt"], "types": ["i4", "string"], "t": 1797504954.1908}
+{"ev": "marker", "port": 29999, "n": 21, "text": "END TrajectoryJDelete", "t": 1797504954.3912}
+{"ev": "marker", "port": 29999, "n": 54, "text": "BEGIN LoadTrajectoryJ(/fruser/traj/nonexistent.txt,50)", "t": 1797504954.3913}
+{"ev": "xmlrpc", "method": "<unparsed: not well-formed (invalid token): line 3, column 50>", "params": [], "types": ["parse-error:not well-formed (invalid token): line 3, column 50"], "t": 1797504954.392}
+{"ev": "marker", "port": 29999, "n": 19, "text": "END LoadTrajectoryJ", "t": 1797504954.5926}
+{"ev": "marker", "port": 29999, "n": 58, "text": "BEGIN GetTrajectoryStartPose(/fruser/traj/nonexistent.txt)", "t": 1797504954.5926}
+{"ev": "xmlrpc", "method": "GetTrajectoryStartPose", "params": ["/fruser/traj/nonexistent.txt"], "types": ["string"], "t": 1797504954.5933}
+{"ev": "marker", "port": 29999, "n": 26, "text": "END GetTrajectoryStartPose", "t": 1797504954.7937}
+{"ev": "marker", "port": 29999, "n": 29, "text": "BEGIN SetTrajectoryJSpeed(50)", "t": 1797504954.7938}
+{"ev": "xmlrpc", "method": "SetTrajectoryJSpeed", "params": [50.0], "types": ["double"], "t": 1797504954.7945}
+{"ev": "marker", "port": 29999, "n": 23, "text": "END SetTrajectoryJSpeed", "t": 1797504954.995}
+{"ev": "marker", "port": 29999, "n": 21, "text": "BEGIN ActGripper(1,0)", "t": 1797504954.9951}
+{"ev": "xmlrpc", "method": "ActGripper", "params": [1, 0], "types": ["i4", "i4"], "t": 1797504954.9959}
+{"ev": "marker", "port": 29999, "n": 14, "text": "END ActGripper", "t": 1797504955.1964}
+{"ev": "marker", "port": 29999, "n": 22, "text": "BEGIN MoveGripper(1,0)", "t": 1797504955.1965}
+{"ev": "xmlrpc", "method": "MoveGripper", "params": [1, 0, 80, 50, 30000, 1, 0, 0.0, 0, 0], "types": ["i4", "i4", "i4", "i4", "i4", "i4", "i4", "double", "i4", "i4"], "t": 1797504955.1971}
+{"ev": "marker", "port": 29999, "n": 15, "text": "END MoveGripper", "t": 1797504955.3976}
+{"ev": "marker", "port": 29999, "n": 25, "text": "BEGIN ExtAxisServoOn(1,0)", "t": 1797504955.3976}
+{"ev": "xmlrpc", "method": "ExtAxisServoOn", "params": [1, 0], "types": ["i4", "i4"], "t": 1797504955.3982}
+{"ev": "marker", "port": 29999, "n": 18, "text": "END ExtAxisServoOn", "t": 1797504955.5988}
+{"ev": "marker", "port": 29999, "n": 32, "text": "BEGIN ExtAxisSetHoming(1,0,10,1)", "t": 1797504955.5989}
+{"ev": "xmlrpc", "method": "ExtAxisSetHoming", "params": [1, 0, 10.0, 1.0], "types": ["i4", "i4", "double", "double"], "t": 1797504955.5996}
+{"ev": "marker", "port": 29999, "n": 20, "text": "END ExtAxisSetHoming", "t": 1797504955.8001}
+{"ev": "marker", "port": 29999, "n": 27, "text": "BEGIN ExtAxisSetRefPoint(1)", "t": 1797504955.8002}
+{"ev": "xmlrpc", "method": "ExtAxisSetRefPoint", "params": [1], "types": ["i4"], "t": 1797504955.8017}
+{"ev": "marker", "port": 29999, "n": 22, "text": "END ExtAxisSetRefPoint", "t": 1797504956.0023}
+{"ev": "marker", "port": 29999, "n": 31, "text": "BEGIN ExtAxisComputeECoordSys()", "t": 1797504956.0023}
+{"ev": "xmlrpc", "method": "ExtAxisComputeECoordSys", "params": [], "types": [], "t": 1797504956.003}
+{"ev": "marker", "port": 29999, "n": 27, "text": "END ExtAxisComputeECoordSys", "t": 1797504956.2035}
+{"ev": "marker", "port": 29999, "n": 47, "text": "BEGIN ExtAxisActiveECoordSys(1,1,0,0,0,0,0,0,0)", "t": 1797504956.2036}
+{"ev": "xmlrpc", "method": "ExtAxisActiveECoordSys", "params": [1, 1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0], "types": ["i4", "i4", "double", "double", "double", "double", "double", "double", "i4"], "t": 1797504956.2044}
+{"ev": "marker", "port": 29999, "n": 26, "text": "END ExtAxisActiveECoordSys", "t": 1797504956.4049}
+{"ev": "marker", "port": 29999, "n": 44, "text": "BEGIN SetAxisDHParaConfig(1,0,0,0,0,0,0,0,0)", "t": 1797504956.405}
+{"ev": "xmlrpc", "method": "SetAxisDHParaConfig", "params": [1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "types": ["i4", "double", "double", "double", "double", "double", "double", "double", "double"], "t": 1797504956.4057}
+{"ev": "marker", "port": 29999, "n": 23, "text": "END SetAxisDHParaConfig", "t": 1797504956.6063}
+{"ev": "marker", "port": 29999, "n": 27, "text": "BEGIN ExtDevLoadUDPDriver()", "t": 1797504956.6063}
+{"ev": "xmlrpc", "method": "ExtDevLoadUDPDriver", "params": [], "types": [], "t": 1797504956.607}
+{"ev": "marker", "port": 29999, "n": 23, "text": "END ExtDevLoadUDPDriver", "t": 1797504956.8074}
+{"ev": "marker", "port": 29999, "n": 23, "text": "BEGIN StopExtAxisJog(1)", "t": 1797504956.8075}
+{"ev": "rx", "port": 8080, "n": 43, "data": "/f/bIII0III240III14IIIStopExtAxisJogIII/b/f", "t": 1797504956.8083}
+{"ev": "marker", "port": 29999, "n": 18, "text": "END StopExtAxisJog", "t": 1797504957.0082}
+{"ev": "marker", "port": 29999, "n": 32, "text": "BEGIN SetExAxisCmdDoneTime(1000)", "t": 1797504957.0082}
+{"ev": "xmlrpc", "method": "SetExAxisCmdDoneTime", "params": [[1000.0]], "types": ["array[1 double]"], "t": 1797504957.009}
+{"ev": "marker", "port": 29999, "n": 24, "text": "END SetExAxisCmdDoneTime", "t": 1797504957.2094}
+{"ev": "marker", "port": 29999, "n": 26, "text": "BEGIN SetRobotPosToAxis(1)", "t": 1797504957.2095}
+{"ev": "xmlrpc", "method": "SetRobotPosToAxis", "params": [1], "types": ["i4"], "t": 1797504957.21}
+{"ev": "marker", "port": 29999, "n": 21, "text": "END SetRobotPosToAxis", "t": 1797504957.4105}
+{"ev": "marker", "port": 29999, "n": 68, "text": "BEGIN ExtDevSetUDPComParam(192.168.58.88,2021,2,50,5,100,1,100,10,0)", "t": 1797504957.4105}
+{"ev": "xmlrpc", "method": "ExtDevSetUDPComParam", "params": ["192.168.58.88", 2021, 2, 50, 5, 100, 1, 100, 10, 0], "types": ["string", "i4", "i4", "i4", "i4", "i4", "i4", "i4", "i4", "i4"], "t": 1797504957.4113}
+{"ev": "marker", "port": 29999, "n": 24, "text": "END ExtDevSetUDPComParam", "t": 1797504957.6117}
+{"ev": "marker", "port": 29999, "n": 31, "text": "BEGIN ExtDevUDPClientComReset()", "t": 1797504957.6117}
+{"ev": "xmlrpc", "method": "ExtDevUDPClientComReset", "params": [], "types": [], "t": 1797504957.6124}
+{"ev": "marker", "port": 29999, "n": 27, "text": "END ExtDevUDPClientComReset", "t": 1797504957.8129}
+{"ev": "marker", "port": 29999, "n": 31, "text": "BEGIN ExtDevUDPClientComClose()", "t": 1797504957.8129}
+{"ev": "xmlrpc", "method": "ExtDevUDPClientComClose", "params": [], "types": [], "t": 1797504957.8135}
+{"ev": "marker", "port": 29999, "n": 27, "text": "END ExtDevUDPClientComClose", "t": 1797504958.0139}
+{"ev": "marker", "port": 29999, "n": 44, "text": "BEGIN AuxServoSetParam(1,1,1,1,131072,15.45)", "t": 1797504958.014}
+{"ev": "xmlrpc", "method": "AuxServoSetParam", "params": [1, 1, 1, 1, 131072, 15.45], "types": ["i4", "i4", "i4", "i4", "i4", "double"], "t": 1797504958.0147}
+{"ev": "marker", "port": 29999, "n": 20, "text": "END AuxServoSetParam", "t": 1797504958.2151}
+{"ev": "marker", "port": 29999, "n": 25, "text": "BEGIN AuxServoEnable(1,0)", "t": 1797504958.2152}
+{"ev": "xmlrpc", "method": "AuxServoEnable", "params": [1, 0], "types": ["i4", "i4"], "t": 1797504958.2158}
+{"ev": "marker", "port": 29999, "n": 18, "text": "END AuxServoEnable", "t": 1797504958.4163}
+{"ev": "marker", "port": 29999, "n": 33, "text": "BEGIN AuxServoSetControlMode(1,0)", "t": 1797504958.4163}
+{"ev": "xmlrpc", "method": "AuxServoSetControlMode", "params": [1, 0], "types": ["i4", "i4"], "t": 1797504958.4169}
+{"ev": "marker", "port": 29999, "n": 26, "text": "END AuxServoSetControlMode", "t": 1797504958.6174}
+{"ev": "marker", "port": 29999, "n": 27, "text": "BEGIN AuxServoClearError(1)", "t": 1797504958.6175}
+{"ev": "xmlrpc", "method": "AuxServoClearError", "params": [1], "types": ["i4"], "t": 1797504958.6182}
+{"ev": "marker", "port": 29999, "n": 22, "text": "END AuxServoClearError", "t": 1797504958.8186}
+{"ev": "marker", "port": 29999, "n": 28, "text": "BEGIN AuxServoSetStatusID(1)", "t": 1797504958.8187}
+{"ev": "xmlrpc", "method": "AuxServoSetStatusID", "params": [1], "types": ["i4"], "t": 1797504958.8193}
+{"ev": "marker", "port": 29999, "n": 23, "text": "END AuxServoSetStatusID", "t": 1797504959.0197}
+{"ev": "marker", "port": 29999, "n": 31, "text": "BEGIN AuxServoSetAcc(3000,3000)", "t": 1797504959.0198}
+{"ev": "xmlrpc", "method": "AuxServoSetAcc", "params": [3000.0, 3000.0], "types": ["double", "double"], "t": 1797504959.0204}
+{"ev": "marker", "port": 29999, "n": 18, "text": "END AuxServoSetAcc", "t": 1797504959.2208}
+{"ev": "marker", "port": 29999, "n": 44, "text": "BEGIN AuxServoSetEmergencyStopAcc(5000,5000)", "t": 1797504959.2209}
+{"ev": "xmlrpc", "method": "AuxServoSetEmergencyStopAcc", "params": [5000.0, 5000.0], "types": ["double", "double"], "t": 1797504959.2215}
+{"ev": "marker", "port": 29999, "n": 31, "text": "END AuxServoSetEmergencyStopAcc", "t": 1797504959.4221}
+{"ev": "marker", "port": 29999, "n": 22, "text": "BEGIN TractorEnable(0)", "t": 1797504959.4221}
+{"ev": "xmlrpc", "method": "TractorEnable", "params": [0], "types": ["i4"], "t": 1797504959.4226}
+{"ev": "marker", "port": 29999, "n": 17, "text": "END TractorEnable", "t": 1797504959.623}
+{"ev": "marker", "port": 29999, "n": 19, "text": "BEGIN TractorStop()", "t": 1797504959.623}
+{"ev": "xmlrpc", "method": "ProgramStop", "params": [], "types": [], "t": 1797504959.6235}
+{"ev": "marker", "port": 29999, "n": 15, "text": "END TractorStop", "t": 1797504959.8239}
+{"ev": "marker", "port": 29999, "n": 32, "text": "BEGIN WeldingSetCurrent(0,0,0,0)", "t": 1797504959.824}
+{"ev": "xmlrpc", "method": "WeldingSetCurrent", "params": [0, 0.0, 0, 0], "types": ["i4", "double", "i4", "i4"], "t": 1797504959.8246}
+{"ev": "marker", "port": 29999, "n": 21, "text": "END WeldingSetCurrent", "t": 1797504960.025}
+{"ev": "marker", "port": 29999, "n": 32, "text": "BEGIN WeldingSetVoltage(0,0,0,0)", "t": 1797504960.025}
+{"ev": "xmlrpc", "method": "WeldingSetVoltage", "params": [0, 0.0, 0, 0], "types": ["i4", "double", "i4", "i4"], "t": 1797504960.0257}
+{"ev": "marker", "port": 29999, "n": 21, "text": "END WeldingSetVoltage", "t": 1797504960.2262}
+{"ev": "marker", "port": 29999, "n": 48, "text": "BEGIN WeldingSetCheckArcInterruptionParam(0,200)", "t": 1797504960.2262}
+{"ev": "xmlrpc", "method": "WeldingSetCheckArcInterruptionParam", "params": [0, 200], "types": ["i4", "i4"], "t": 1797504960.2268}
+{"ev": "marker", "port": 29999, "n": 39, "text": "END WeldingSetCheckArcInterruptionParam", "t": 1797504960.4273}
+{"ev": "marker", "port": 29999, "n": 50, "text": "BEGIN WeldingSetReWeldAfterBreakOffParam(0,5,50,0)", "t": 1797504960.4273}
+{"ev": "xmlrpc", "method": "WeldingSetReWeldAfterBreakOffParam", "params": [0, 5.0, 50.0, 0], "types": ["i4", "double", "double", "i4"], "t": 1797504960.428}
+{"ev": "marker", "port": 29999, "n": 38, "text": "END WeldingSetReWeldAfterBreakOffParam", "t": 1797504960.6283}
+{"ev": "marker", "port": 29999, "n": 45, "text": "BEGIN WeldingSetCurrentRelation(0,400,0,10,0)", "t": 1797504960.6284}
+{"ev": "xmlrpc", "method": "WeldingSetCurrentRelation", "params": [0.0, 400.0, 0.0, 10.0, 0], "types": ["double", "double", "double", "double", "i4"], "t": 1797504960.629}
+{"ev": "marker", "port": 29999, "n": 29, "text": "END WeldingSetCurrentRelation", "t": 1797504960.8295}
+{"ev": "marker", "port": 29999, "n": 44, "text": "BEGIN WeldingSetVoltageRelation(0,40,0,10,1)", "t": 1797504960.8295}
+{"ev": "xmlrpc", "method": "WeldingSetVoltageRelation", "params": [0.0, 40.0, 0.0, 10.0, 1], "types": ["double", "double", "double", "double", "i4"], "t": 1797504960.8302}
+{"ev": "marker", "port": 29999, "n": 29, "text": "END WeldingSetVoltageRelation", "t": 1797504961.0307}
+{"ev": "marker", "port": 29999, "n": 27, "text": "BEGIN SetArcDoneExtDiNum(0)", "t": 1797504961.0307}
+{"ev": "xmlrpc", "method": "SetArcDoneExtDiNum", "params": [0], "types": ["i4"], "t": 1797504961.0315}
+{"ev": "marker", "port": 29999, "n": 22, "text": "END SetArcDoneExtDiNum", "t": 1797504961.2319}
+{"ev": "marker", "port": 29999, "n": 29, "text": "BEGIN SetWeldReadyExtDiNum(0)", "t": 1797504961.2319}
+{"ev": "xmlrpc", "method": "SetWeldReadyExtDiNum", "params": [0], "types": ["i4"], "t": 1797504961.2326}
+{"ev": "marker", "port": 29999, "n": 24, "text": "END SetWeldReadyExtDiNum", "t": 1797504961.433}
+{"ev": "marker", "port": 29999, "n": 38, "text": "BEGIN SetExtDIWeldBreakOffRecover(0,1)", "t": 1797504961.433}
+{"ev": "xmlrpc", "method": "SetExtDIWeldBreakOffRecover", "params": [0, 1], "types": ["i4", "i4"], "t": 1797504961.4336}
+{"ev": "marker", "port": 29999, "n": 31, "text": "END SetExtDIWeldBreakOffRecover", "t": 1797504961.634}
+{"ev": "marker", "port": 29999, "n": 35, "text": "BEGIN SetWireReverseFeedExtDoNum(0)", "t": 1797504961.6341}
+{"ev": "xmlrpc", "method": "SetWireReverseFeedExtDoNum", "params": [0], "types": ["i4"], "t": 1797504961.6348}
+{"ev": "marker", "port": 29999, "n": 30, "text": "END SetWireReverseFeedExtDoNum", "t": 1797504961.8353}
+{"ev": "marker", "port": 29999, "n": 35, "text": "BEGIN SetWireForwardFeedExtDoNum(0)", "t": 1797504961.8354}
+{"ev": "xmlrpc", "method": "SetWireForwardFeedExtDoNum", "params": [0], "types": ["i4"], "t": 1797504961.8362}
+{"ev": "marker", "port": 29999, "n": 30, "text": "END SetWireForwardFeedExtDoNum", "t": 1797504962.0366}
+{"ev": "marker", "port": 29999, "n": 30, "text": "BEGIN SetAirControlExtDoNum(0)", "t": 1797504962.0367}
+{"ev": "xmlrpc", "method": "SetAirControlExtDoNum", "params": [0], "types": ["i4"], "t": 1797504962.0373}
+{"ev": "marker", "port": 29999, "n": 25, "text": "END SetAirControlExtDoNum", "t": 1797504962.2378}
+{"ev": "marker", "port": 29999, "n": 28, "text": "BEGIN SetArcStartExtDoNum(0)", "t": 1797504962.2378}
+{"ev": "xmlrpc", "method": "SetArcStartExtDoNum", "params": [0], "types": ["i4"], "t": 1797504962.2385}
+{"ev": "marker", "port": 29999, "n": 23, "text": "END SetArcStartExtDoNum", "t": 1797504962.4389}
+{"ev": "marker", "port": 29999, "n": 33, "text": "BEGIN SetWireSearchExtDIONum(0,0)", "t": 1797504962.4389}
+{"ev": "xmlrpc", "method": "SetWireSearchExtDIONum", "params": [0, 0], "types": ["i4", "i4"], "t": 1797504962.4396}
+{"ev": "marker", "port": 29999, "n": 26, "text": "END SetWireSearchExtDIONum", "t": 1797504962.64}
+{"ev": "marker", "port": 29999, "n": 33, "text": "BEGIN SetWeldMachineCtrlMode(0,0)", "t": 1797504962.64}
+{"ev": "xmlrpc", "method": "SetWeldMachineCtrlMode", "params": [0, 0], "types": ["i4", "i4"], "t": 1797504962.6407}
+{"ev": "marker", "port": 29999, "n": 26, "text": "END SetWeldMachineCtrlMode", "t": 1797504962.8412}
+{"ev": "marker", "port": 29999, "n": 29, "text": "BEGIN SetForwardWireFeed(0,0)", "t": 1797504962.8413}
+{"ev": "xmlrpc", "method": "SetForwardWireFeed", "params": [0, 0], "types": ["i4", "i4"], "t": 1797504962.8418}
+{"ev": "marker", "port": 29999, "n": 22, "text": "END SetForwardWireFeed", "t": 1797504963.0424}
+{"ev": "marker", "port": 29999, "n": 29, "text": "BEGIN SetReverseWireFeed(0,0)", "t": 1797504963.0424}
+{"ev": "xmlrpc", "method": "SetReverseWireFeed", "params": [0, 0], "types": ["i4", "i4"], "t": 1797504963.0431}
+{"ev": "marker", "port": 29999, "n": 22, "text": "END SetReverseWireFeed", "t": 1797504963.2436}
+{"ev": "marker", "port": 29999, "n": 23, "text": "BEGIN SetAspirated(0,0)", "t": 1797504963.2437}
+{"ev": "xmlrpc", "method": "SetAspirated", "params": [0, 0], "types": ["i4", "i4"], "t": 1797504963.2443}
+{"ev": "marker", "port": 29999, "n": 16, "text": "END SetAspirated", "t": 1797504963.4448}
+{"ev": "marker", "port": 29999, "n": 37, "text": "BEGIN ArcWeldTraceAIChannelCurrent(4)", "t": 1797504963.4448}
+{"ev": "xmlrpc", "method": "ArcWeldTraceAIChannelCurrent", "params": [4], "types": ["i4"], "t": 1797504963.4455}
+{"ev": "marker", "port": 29999, "n": 32, "text": "END ArcWeldTraceAIChannelCurrent", "t": 1797504963.6459}
+{"ev": "marker", "port": 29999, "n": 37, "text": "BEGIN ArcWeldTraceAIChannelVoltage(5)", "t": 1797504963.646}
+{"ev": "xmlrpc", "method": "ArcWeldTraceAIChannelVoltage", "params": [5], "types": ["i4"], "t": 1797504963.6467}
+{"ev": "marker", "port": 29999, "n": 32, "text": "END ArcWeldTraceAIChannelVoltage", "t": 1797504963.8472}
+{"ev": "marker", "port": 29999, "n": 41, "text": "BEGIN ArcWeldTraceCurrentPara(0,10,0,100)", "t": 1797504963.8472}
+{"ev": "xmlrpc", "method": "ArcWeldTraceCurrentPara", "params": [0.0, 10.0, 0.0, 100.0], "types": ["double", "double", "double", "double"], "t": 1797504963.8481}
+{"ev": "marker", "port": 29999, "n": 27, "text": "END ArcWeldTraceCurrentPara", "t": 1797504964.0486}
+{"ev": "marker", "port": 29999, "n": 41, "text": "BEGIN ArcWeldTraceVoltagePara(0,10,0,100)", "t": 1797504964.0486}
+{"ev": "xmlrpc", "method": "ArcWeldTraceVoltagePara", "params": [0.0, 10.0, 0.0, 100.0], "types": ["double", "double", "double", "double"], "t": 1797504964.0492}
+{"ev": "marker", "port": 29999, "n": 27, "text": "END ArcWeldTraceVoltagePara", "t": 1797504964.2497}
+{"ev": "marker", "port": 29999, "n": 46, "text": "BEGIN SetCtrlOpenLUAName(0,CtrlDev_compat.lua)", "t": 1797504964.2497}
+{"ev": "xmlrpc", "method": "SetCtrlOpenLUAName", "params": [0, "CtrlDev_compat.lua"], "types": ["i4", "string"], "t": 1797504964.2506}
+{"ev": "marker", "port": 29999, "n": 22, "text": "END SetCtrlOpenLUAName", "t": 1797504964.4511}
+{"ev": "marker", "port": 29999, "n": 26, "text": "BEGIN UnloadCtrlOpenLUA(0)", "t": 1797504964.4511}
+{"ev": "xmlrpc", "method": "UnloadCtrlOpenLUA", "params": [0], "types": ["i4"], "t": 1797504964.4519}
+{"ev": "marker", "port": 29999, "n": 21, "text": "END UnloadCtrlOpenLUA", "t": 1797504964.6523}
+{"ev": "marker", "port": 29999, "n": 28, "text": "BEGIN SetExDevProtocol(4096)", "t": 1797504964.6524}
+{"ev": "xmlrpc", "method": "SetExDevProtocol", "params": [4096], "types": ["i4"], "t": 1797504964.6531}
+{"ev": "marker", "port": 29999, "n": 20, "text": "END SetExDevProtocol", "t": 1797504964.8536}
+{"ev": "marker", "port": 29999, "n": 38, "text": "BEGIN FT_InsertComp(0,3,10,1000,10,10)", "t": 1797504964.8536}
+{"ev": "marker", "port": 29999, "n": 17, "text": "END FT_InsertComp", "t": 1797504965.0542}
+{"ev": "marker", "port": 29999, "n": 21, "text": "BEGIN ResetAllError()", "t": 1797504965.0544}
+{"ev": "xmlrpc", "method": "ResetAllError", "params": [], "types": [], "t": 1797504965.0553}
+{"ev": "marker", "port": 29999, "n": 17, "text": "END ResetAllError", "t": 1797504965.2557}
+{"ev": "marker", "port": 29999, "n": 20, "text": "BEGIN RobotEnable(1)", "t": 1797504965.2559}
+{"ev": "xmlrpc", "method": "RobotEnable", "params": [1], "types": ["i4"], "t": 1797504965.2565}
+{"ev": "marker", "port": 29999, "n": 15, "text": "END RobotEnable", "t": 1797504965.457}
+{"ev": "marker", "port": 29999, "n": 13, "text": "BEGIN Mode(0)", "t": 1797504965.457}
+{"ev": "xmlrpc", "method": "Mode", "params": [0], "types": ["i4"], "t": 1797504965.4577}
+{"ev": "marker", "port": 29999, "n": 8, "text": "END Mode", "t": 1797504965.6581}
+{"ev": "marker", "port": 29999, "n": 18, "text": "BEGIN SetSpeed(10)", "t": 1797504965.6582}
+{"ev": "xmlrpc", "method": "SetSpeed", "params": [10], "types": ["i4"], "t": 1797504965.6588}
+{"ev": "marker", "port": 29999, "n": 12, "text": "END SetSpeed", "t": 1797504965.8594}
+{"ev": "marker", "port": 29999, "n": 66, "text": "BEGIN JNTPoint(1,153.695,-55.862,-138.788,-108.445,127.383,51.487)", "t": 1797504965.8594}
+{"ev": "marker", "port": 29999, "n": 12, "text": "END JNTPoint", "t": 1797504966.0601}
+{"ev": "marker", "port": 29999, "n": 66, "text": "BEGIN JNTPoint(2,154.695,-55.862,-138.788,-108.445,127.383,51.487)", "t": 1797504966.0602}
+{"ev": "marker", "port": 29999, "n": 12, "text": "END JNTPoint", "t": 1797504966.2609}
+{"ev": "marker", "port": 29999, "n": 66, "text": "BEGIN JNTPoint(3,154.195,-55.362,-138.788,-108.445,127.383,51.487)", "t": 1797504966.2609}
+{"ev": "marker", "port": 29999, "n": 12, "text": "END JNTPoint", "t": 1797504966.4616}
+{"ev": "marker", "port": 29999, "n": 24, "text": "BEGIN MoveJ(JNT2,10,0,0)", "t": 1797504966.4617}
+{"ev": "xmlrpc", "method": "GetForwardKin", "params": [[154.695, -55.862, -138.788, -108.445, 127.383, 51.487]], "types": ["array[6 double]"], "t": 1797504966.4625}
+{"ev": "xmlrpc", "method": "MoveJ", "params": [[154.695, -55.862, -138.788, -108.445, 127.383, 51.487], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 0, 0, 10.0, 0.0, 100.0, [0.0, 0.0, 0.0, 0.0], 500.0, 0, [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]], "types": ["array[6 double]", "array[6 double]", "i4", "i4", "double", "double", "double", "array[4 double]", "double", "i4", "array[6 double]"], "t": 1797504966.4631}
+{"ev": "marker", "port": 29999, "n": 9, "text": "END MoveJ", "t": 1797504966.6635}
+{"ev": "marker", "port": 29999, "n": 24, "text": "BEGIN MoveJ(JNT1,10,0,0)", "t": 1797504966.7637}
+{"ev": "xmlrpc", "method": "GetForwardKin", "params": [[153.695, -55.862, -138.788, -108.445, 127.383, 51.487]], "types": ["array[6 double]"], "t": 1797504966.7644}
+{"ev": "xmlrpc", "method": "MoveJ", "params": [[153.695, -55.862, -138.788, -108.445, 127.383, 51.487], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 0, 0, 10.0, 0.0, 100.0, [0.0, 0.0, 0.0, 0.0], 500.0, 0, [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]], "types": ["array[6 double]", "array[6 double]", "i4", "i4", "double", "double", "double", "array[4 double]", "double", "i4", "array[6 double]"], "t": 1797504966.765}
+{"ev": "marker", "port": 29999, "n": 9, "text": "END MoveJ", "t": 1797504966.9654}
+{"ev": "marker", "port": 29999, "n": 24, "text": "BEGIN MoveL(JNT2,10,0,0)", "t": 1797504967.0655}
+{"ev": "xmlrpc", "method": "GetForwardKin", "params": [[154.695, -55.862, -138.788, -108.445, 127.383, 51.487]], "types": ["array[6 double]"], "t": 1797504967.0664}
+{"ev": "xmlrpc", "method": "MoveL", "params": [[154.695, -55.862, -138.788, -108.445, 127.383, 51.487, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0, 0, 10.0, 0.0, 100.0, 500.0, 0, 0.0, 0.0, 0.0, 0.0, 0, 0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 100.0, 0]], "types": ["array[33 double/i4]"], "t": 1797504967.0671}
+{"ev": "marker", "port": 29999, "n": 9, "text": "END MoveL", "t": 1797504967.2675}
+{"ev": "marker", "port": 29999, "n": 24, "text": "BEGIN MoveL(JNT1,10,0,0)", "t": 1797504967.3677}
+{"ev": "xmlrpc", "method": "GetForwardKin", "params": [[153.695, -55.862, -138.788, -108.445, 127.383, 51.487]], "types": ["array[6 double]"], "t": 1797504967.3684}
+{"ev": "xmlrpc", "method": "MoveL", "params": [[153.695, -55.862, -138.788, -108.445, 127.383, 51.487, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0, 0, 10.0, 0.0, 100.0, 500.0, 0, 0.0, 0.0, 0.0, 0.0, 0, 0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 100.0, 0]], "types": ["array[33 double/i4]"], "t": 1797504967.3691}
+{"ev": "marker", "port": 29999, "n": 9, "text": "END MoveL", "t": 1797504967.5695}
+{"ev": "marker", "port": 29999, "n": 29, "text": "BEGIN MoveC(JNT3,JNT2,10,0,0)", "t": 1797504967.6697}
+{"ev": "xmlrpc", "method": "GetForwardKin", "params": [[154.195, -55.362, -138.788, -108.445, 127.383, 51.487]], "types": ["array[6 double]"], "t": 1797504967.6705}
+{"ev": "xmlrpc", "method": "GetForwardKin", "params": [[154.695, -55.862, -138.788, -108.445, 127.383, 51.487]], "types": ["array[6 double]"], "t": 1797504967.6712}
+{"ev": "xmlrpc", "method": "MoveC", "params": [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0, 0, 10.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0, 0, 10.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 100.0, 500.0, 100.0, 0]], "types": ["array[58 double/i4]"], "t": 1797504967.6718}
+{"ev": "marker", "port": 29999, "n": 9, "text": "END MoveC", "t": 1797504967.8722}
+{"ev": "marker", "port": 29999, "n": 24, "text": "BEGIN MoveJ(JNT1,10,0,0)", "t": 1797504967.9724}
+{"ev": "xmlrpc", "method": "GetForwardKin", "params": [[153.695, -55.862, -138.788, -108.445, 127.383, 51.487]], "types": ["array[6 double]"], "t": 1797504967.9731}
+{"ev": "xmlrpc", "method": "MoveJ", "params": [[153.695, -55.862, -138.788, -108.445, 127.383, 51.487], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 0, 0, 10.0, 0.0, 100.0, [0.0, 0.0, 0.0, 0.0], 500.0, 0, [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]], "types": ["array[6 double]", "array[6 double]", "i4", "i4", "double", "double", "double", "array[4 double]", "double", "i4", "array[6 double]"], "t": 1797504967.9737}
+{"ev": "marker", "port": 29999, "n": 9, "text": "END MoveJ", "t": 1797504968.174}
+{"ev": "marker", "port": 29999, "n": 19, "text": "BEGIN SplineStart()", "t": 1797504968.2742}
+{"ev": "xmlrpc", "method": "SplineStart", "params": [], "types": [], "t": 1797504968.2748}
+{"ev": "marker", "port": 29999, "n": 15, "text": "END SplineStart", "t": 1797504968.4753}
+{"ev": "marker", "port": 29999, "n": 28, "text": "BEGIN SplinePTP(JNT2,10,0,0)", "t": 1797504968.5754}
+{"ev": "xmlrpc", "method": "GetForwardKin", "params": [[154.695, -55.862, -138.788, -108.445, 127.383, 51.487]], "types": ["array[6 double]"], "t": 1797504968.5763}
+{"ev": "xmlrpc", "method": "SplinePTP", "params": [[154.695, -55.862, -138.788, -108.445, 127.383, 51.487], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 0, 0, 10.0, 0.0, 100.0], "types": ["array[6 double]", "array[6 double]", "i4", "i4", "double", "double", "double"], "t": 1797504968.5769}
+{"ev": "marker", "port": 29999, "n": 13, "text": "END SplinePTP", "t": 1797504968.7774}
+{"ev": "marker", "port": 29999, "n": 28, "text": "BEGIN SplinePTP(JNT1,10,0,0)", "t": 1797504968.8775}
+{"ev": "xmlrpc", "method": "GetForwardKin", "params": [[153.695, -55.862, -138.788, -108.445, 127.383, 51.487]], "types": ["array[6 double]"], "t": 1797504968.8783}
+{"ev": "xmlrpc", "method": "SplinePTP", "params": [[153.695, -55.862, -138.788, -108.445, 127.383, 51.487], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 0, 0, 10.0, 0.0, 100.0], "types": ["array[6 double]", "array[6 double]", "i4", "i4", "double", "double", "double"], "t": 1797504968.879}
+{"ev": "marker", "port": 29999, "n": 13, "text": "END SplinePTP", "t": 1797504969.0795}
+{"ev": "marker", "port": 29999, "n": 17, "text": "BEGIN SplineEnd()", "t": 1797504969.1796}
+{"ev": "xmlrpc", "method": "SplineEnd", "params": [], "types": [], "t": 1797504969.1802}
+{"ev": "marker", "port": 29999, "n": 13, "text": "END SplineEnd", "t": 1797504969.3806}
+{"ev": "marker", "port": 29999, "n": 28, "text": "BEGIN StartJOG(0,1,1,5,10,1)", "t": 1797504969.4807}
+{"ev": "xmlrpc", "method": "StartJOG", "params": [0, 1, 1, 5.0, 10.0, 1.0], "types": ["i4", "i4", "i4", "double", "double", "double"], "t": 1797504969.4814}
+{"ev": "marker", "port": 29999, "n": 12, "text": "END StartJOG", "t": 1797504969.6818}
+{"ev": "marker", "port": 29999, "n": 16, "text": "BEGIN StopJOG(1)", "t": 1797504969.682}
+{"ev": "xmlrpc", "method": "StopJOG", "params": [1], "types": ["i4"], "t": 1797504969.6826}
+{"ev": "marker", "port": 29999, "n": 11, "text": "END StopJOG", "t": 1797504969.883}
+{"ev": "marker", "port": 29999, "n": 18, "text": "BEGIN ImmStopJOG()", "t": 1797504969.883}
+{"ev": "xmlrpc", "method": "ImmStopJOG", "params": [], "types": [], "t": 1797504969.8836}
+{"ev": "marker", "port": 29999, "n": 14, "text": "END ImmStopJOG", "t": 1797504970.0841}
+{"ev": "marker", "port": 29999, "n": 24, "text": "BEGIN MoveJ(JNT1,10,0,0)", "t": 1797504970.0841}
+{"ev": "xmlrpc", "method": "GetForwardKin", "params": [[153.695, -55.862, -138.788, -108.445, 127.383, 51.487]], "types": ["array[6 double]"], "t": 1797504970.0849}
+{"ev": "xmlrpc", "method": "MoveJ", "params": [[153.695, -55.862, -138.788, -108.445, 127.383, 51.487], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 0, 0, 10.0, 0.0, 100.0, [0.0, 0.0, 0.0, 0.0], 500.0, 0, [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]], "types": ["array[6 double]", "array[6 double]", "i4", "i4", "double", "double", "double", "array[4 double]", "double", "i4", "array[6 double]"], "t": 1797504970.0857}
+{"ev": "marker", "port": 29999, "n": 9, "text": "END MoveJ", "t": 1797504970.2861}
+{"ev": "marker", "port": 29999, "n": 76, "text": "BEGIN ServoJ(153.695,-55.862,-138.788,-108.445,127.383,51.487,0,0,0,0,0.008)", "t": 1797504970.3863}
+{"ev": "xmlrpc", "method": "ServoJ", "params": [[153.695, -55.862, -138.788, -108.445, 127.383, 51.487], [0.0, 0.0, 0.0, 0.0], 0.0, 0.0, 0.008, 0.0, 0.0, 0], "types": ["array[6 double]", "array[4 double]", "double", "double", "double", "double", "double", "i4"], "t": 1797504970.3871}
+{"ev": "marker", "port": 29999, "n": 10, "text": "END ServoJ", "t": 1797504970.5875}
+{"ev": "marker", "port": 29999, "n": 76, "text": "BEGIN ServoJ(153.695,-55.862,-138.788,-108.445,127.383,51.487,0,0,0,0,0.008)", "t": 1797504970.5876}
+{"ev": "xmlrpc", "method": "ServoJ", "params": [[153.695, -55.862, -138.788, -108.445, 127.383, 51.487], [0.0, 0.0, 0.0, 0.0], 0.0, 0.0, 0.008, 0.0, 0.0, 0], "types": ["array[6 double]", "array[4 double]", "double", "double", "double", "double", "double", "i4"], "t": 1797504970.5884}
+{"ev": "marker", "port": 29999, "n": 10, "text": "END ServoJ", "t": 1797504970.7889}
+{"ev": "marker", "port": 29999, "n": 18, "text": "BEGIN StopMotion()", "t": 1797504970.7889}
+{"ev": "rx", "port": 8080, "n": 33, "data": "/f/bIII44III102III4IIISTOPIII/b/f", "t": 1797504970.79}
+{"ev": "marker", "port": 29999, "n": 14, "text": "END StopMotion", "t": 1797504970.9895}
+{"ev": "close", "port": 20004, "t": 1797504971.0966}
+{"ev": "close", "port": 8080, "t": 1797504971.2262}
+{"ev": "close", "port": 8081, "t": 1797504971.2781}

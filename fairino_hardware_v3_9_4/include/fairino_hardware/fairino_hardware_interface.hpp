@@ -22,6 +22,9 @@ public:
   RCLCPP_SHARED_PTR_DEFINITIONS(FairinoHardwareInterface)
 
   FAIRINO_HARDWARE_PUBLIC
+  ~FairinoHardwareInterface() override;
+
+  FAIRINO_HARDWARE_PUBLIC
   hardware_interface::CallbackReturn on_init(const hardware_interface::HardwareInfo& info) override;
 
   //FAIRINO_HARDWARE_PUBLIC
@@ -62,6 +65,10 @@ private:
   int _control_mode;
   std::string _controller_ip = CONTROLLER_IP_ADDRESS;
   std::unique_ptr<FRRobot> _ptr_robot;
+  double _servoj_cmd_period = 0.0;   // s; 0 = use the period passed to write()
+  bool _servo_started = false;
+  void _shutdown_robot();
+  hardware_interface::CallbackReturn _activate();
 };
 
 } //end namespace

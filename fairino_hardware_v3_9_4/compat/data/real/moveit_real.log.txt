@@ -1,0 +1,605 @@
+[INFO] [launch]: All log files can be found below /home/juan/.ros/log/2026-12-18-16-17-58-633644-juan-desktop-450324
+[INFO] [launch]: Default logging verbosity is set to INFO
+warning: Using load_yaml() directly is deprecated. Use xacro.load_yaml() instead.
+warning: Using load_yaml() directly is deprecated. Use xacro.load_yaml() instead.
+warning: Using load_yaml() directly is deprecated. Use xacro.load_yaml() instead.
+warning: Using load_yaml() directly is deprecated. Use xacro.load_yaml() instead.
+warning: Using load_yaml() directly is deprecated. Use xacro.load_yaml() instead.
+warning: Using load_yaml() directly is deprecated. Use xacro.load_yaml() instead.
+warning: Using load_yaml() directly is deprecated. Use xacro.load_yaml() instead.
+warning: Using load_yaml() directly is deprecated. Use xacro.load_yaml() instead.
+warning: Using load_yaml() directly is deprecated. Use xacro.load_yaml() instead.
+warning: Using load_yaml() directly is deprecated. Use xacro.load_yaml() instead.
+warning: Using load_yaml() directly is deprecated. Use xacro.load_yaml() instead.
+warning: Using load_yaml() directly is deprecated. Use xacro.load_yaml() instead.
+[INFO] [robot_state_publisher-1]: process started with pid [450341]
+[INFO] [move_group-2]: process started with pid [450342]
+[INFO] [rviz2-3]: process started with pid [450343]
+[INFO] [ros2_control_node-4]: process started with pid [450344]
+[INFO] [spawner-5]: process started with pid [450345]
+[INFO] [spawner-6]: process started with pid [450346]
+[ros2_control_node-4] [INFO] [1797578279.013280514] [controller_manager]: Using Steady (Monotonic) clock for triggering controller manager cycles.
+[robot_state_publisher-1] [WARN] [1797578279.021561006] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-1] [INFO] [1797578279.021684647] [robot_state_publisher]: Robot initialized
+[move_group-2] [INFO] [1797578279.026343504] [move_group.moveit.moveit.ros.rdf_loader]: Loaded robot model in 0.00360704 seconds
+[move_group-2] [INFO] [1797578279.026423141] [move_group.moveit.moveit.core.robot_model]: Loading robot model 'fairino5_v6_robot'...
+[move_group-2] [INFO] [1797578279.026433050] [move_group.moveit.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[ros2_control_node-4] [INFO] [1797578279.028536969] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[ros2_control_node-4] [INFO] [1797578279.028711907] [controller_manager]: update rate is 100 Hz
+[ros2_control_node-4] [INFO] [1797578279.028717801] [controller_manager]: Overruns handling is : enabled
+[ros2_control_node-4] [INFO] [1797578279.028721911] [controller_manager]: Spawning controller_manager RT thread with scheduler priority: 50
+[ros2_control_node-4] [WARN] [1797578279.028851808] [controller_manager]: Could not enable FIFO RT scheduling policy: with error number <1>(Operation not permitted). See [https://control.ros.org/master/doc/ros2_control/controller_manager/doc/userdoc.html] for details on how to enable realtime scheduling.
+[move_group-2] [WARN] [1797578279.059467432] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[move_group-2] [INFO] [1797578279.059531183] [move_group.moveit.moveit.kinematics.kdl_kinematics_plugin]: Joint weights for group 'fairino5_v6_group': 1 1 1 1 1 1
+[move_group-2] [INFO] [1797578279.200829328] [move_group.moveit.moveit.ros.planning_scene_monitor]: Publishing maintained planning scene on 'monitored_planning_scene'
+[move_group-2] [INFO] [1797578279.200938759] [move_group.moveit.moveit.ros.moveit_cpp]: Listening to 'joint_states' for joint states
+[move_group-2] [INFO] [1797578279.201464164] [move_group.moveit.moveit.ros.current_state_monitor]: Listening to joint states on topic 'joint_states'
+[move_group-2] [INFO] [1797578279.201679986] [move_group.moveit.moveit.ros.planning_scene_monitor]: Listening to '/attached_collision_object' for attached collision objects
+[move_group-2] [INFO] [1797578279.201688894] [move_group.moveit.moveit.ros.planning_scene_monitor]: Stopping existing planning scene publisher.
+[move_group-2] [INFO] [1797578279.202064667] [move_group.moveit.moveit.ros.planning_scene_monitor]: Stopped publishing maintained planning scene.
+[move_group-2] [INFO] [1797578279.202285829] [move_group.moveit.moveit.ros.planning_scene_monitor]: Publishing maintained planning scene on 'monitored_planning_scene'
+[move_group-2] [INFO] [1797578279.202332633] [move_group.moveit.moveit.ros.planning_scene_monitor]: Starting planning scene monitor
+[move_group-2] [INFO] [1797578279.202477355] [move_group.moveit.moveit.ros.planning_scene_monitor]: Listening to '/planning_scene'
+[move_group-2] [INFO] [1797578279.202484624] [move_group.moveit.moveit.ros.planning_scene_monitor]: Starting world geometry update monitor for collision objects, attached objects, octomap updates.
+[move_group-2] [INFO] [1797578279.202639405] [move_group.moveit.moveit.ros.planning_scene_monitor]: Listening to 'collision_object'
+[move_group-2] [INFO] [1797578279.202787608] [move_group.moveit.moveit.ros.planning_scene_monitor]: Listening to 'planning_scene_world' for planning scene world geometry
+[move_group-2] [WARN] [1797578279.203226609] [move_group.moveit.moveit.ros.occupancy_map_monitor]: Resolution not specified for Octomap. Assuming resolution = 0.1 instead
+[move_group-2] [ERROR] [1797578279.203235427] [move_group.moveit.moveit.ros.occupancy_map_monitor]: No 3D sensor plugin(s) defined for octomap updates
+[spawner-5] [INFO] [1797578279.218659753] [spawner_fairino5_controller]: waiting for service /controller_manager/list_controllers to become available...
+[move_group-2] [INFO] [1797578279.256640840] [move_group.moveit.moveit.planners.pilz.joint_limits_aggregator]: Reading limits from namespace robot_description_planning
+[move_group-2] [INFO] [1797578279.258303975] [move_group.moveit.moveit.planners.pilz.command_planner]: Available plugins: pilz_industrial_motion_planner/PlanningContextLoaderCIRC pilz_industrial_motion_planner/PlanningContextLoaderLIN pilz_industrial_motion_planner/PlanningContextLoaderPTP 
+[move_group-2] [INFO] [1797578279.258316753] [move_group.moveit.moveit.planners.pilz.command_planner]: About to load: pilz_industrial_motion_planner/PlanningContextLoaderCIRC
+[move_group-2] [INFO] [1797578279.259284889] [move_group.moveit.moveit.planners.pilz.command_planner]: Registered Algorithm [CIRC]
+[move_group-2] [INFO] [1797578279.259300405] [move_group.moveit.moveit.planners.pilz.command_planner]: About to load: pilz_industrial_motion_planner/PlanningContextLoaderLIN
+[move_group-2] [INFO] [1797578279.259990565] [move_group.moveit.moveit.planners.pilz.command_planner]: Registered Algorithm [LIN]
+[move_group-2] [INFO] [1797578279.260000212] [move_group.moveit.moveit.planners.pilz.command_planner]: About to load: pilz_industrial_motion_planner/PlanningContextLoaderPTP
+[move_group-2] [INFO] [1797578279.260633713] [move_group.moveit.moveit.planners.pilz.command_planner]: Registered Algorithm [PTP]
+[move_group-2] [INFO] [1797578279.260643691] [move_group.moveit.moveit.ros.planning_pipeline]: Successfully loaded planner 'Pilz Industrial Motion Planner'
+[move_group-2] [INFO] [1797578279.262149988] [move_group]: Try loading adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[move_group-2] [INFO] [1797578279.262767086] [move_group]: Loaded adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[move_group-2] [INFO] [1797578279.262772831] [move_group]: Try loading adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[move_group-2] [INFO] [1797578279.262863210] [move_group]: Loaded adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[move_group-2] [INFO] [1797578279.262866680] [move_group]: Try loading adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[move_group-2] [INFO] [1797578279.262876991] [move_group]: Loaded adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[move_group-2] [INFO] [1797578279.262878834] [move_group]: Try loading adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[move_group-2] [INFO] [1797578279.262887162] [move_group]: Loaded adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[move_group-2] [INFO] [1797578279.264381131] [move_group]: Try loading adapter 'default_planning_response_adapters/ValidateSolution'
+[move_group-2] [INFO] [1797578279.267201056] [move_group]: Loaded adapter 'default_planning_response_adapters/ValidateSolution'
+[move_group-2] [INFO] [1797578279.267214743] [move_group]: Try loading adapter 'default_planning_response_adapters/DisplayMotionPath'
+[move_group-2] [INFO] [1797578279.267571575] [move_group]: Loaded adapter 'default_planning_response_adapters/DisplayMotionPath'
+[move_group-2] [INFO] [1797578279.276374960] [move_group.moveit.moveit.ros.planning_pipeline]: Successfully loaded planner 'OMPL'
+[move_group-2] [INFO] [1797578279.277998894] [move_group]: Try loading adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[move_group-2] [INFO] [1797578279.278178159] [move_group]: Loaded adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[move_group-2] [INFO] [1797578279.278181604] [move_group]: Try loading adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[move_group-2] [INFO] [1797578279.278292884] [move_group]: Loaded adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[move_group-2] [INFO] [1797578279.278296363] [move_group]: Try loading adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[move_group-2] [INFO] [1797578279.278310541] [move_group]: Loaded adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[move_group-2] [INFO] [1797578279.278313353] [move_group]: Try loading adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[move_group-2] [INFO] [1797578279.278320823] [move_group]: Loaded adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[move_group-2] [INFO] [1797578279.279848562] [move_group]: Try loading adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[move_group-2] [INFO] [1797578279.280153658] [move_group]: Loaded adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[move_group-2] [INFO] [1797578279.280172005] [move_group]: Try loading adapter 'default_planning_response_adapters/ValidateSolution'
+[move_group-2] [INFO] [1797578279.280422262] [move_group]: Loaded adapter 'default_planning_response_adapters/ValidateSolution'
+[move_group-2] [INFO] [1797578279.280428005] [move_group]: Try loading adapter 'default_planning_response_adapters/DisplayMotionPath'
+[move_group-2] [INFO] [1797578279.280585824] [move_group]: Loaded adapter 'default_planning_response_adapters/DisplayMotionPath'
+[move_group-2] [INFO] [1797578279.283579293] [move_group.moveit.moveit.ros.planning_pipeline]: Successfully loaded planner 'STOMP'
+[ros2_control_node-4] [INFO] [1797578279.284702596] [controller_manager]: Received robot description from topic.
+[ros2_control_node-4] [INFO] [1797578279.284756169] [controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+[move_group-2] [INFO] [1797578279.285218528] [move_group]: Try loading adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[move_group-2] [INFO] [1797578279.285403569] [move_group]: Loaded adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[move_group-2] [INFO] [1797578279.285406983] [move_group]: Try loading adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[move_group-2] [INFO] [1797578279.285504533] [move_group]: Loaded adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[move_group-2] [INFO] [1797578279.285509220] [move_group]: Try loading adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[move_group-2] [INFO] [1797578279.285525797] [move_group]: Loaded adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[move_group-2] [INFO] [1797578279.285529633] [move_group]: Try loading adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[move_group-2] [INFO] [1797578279.285537375] [move_group]: Loaded adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[move_group-2] [INFO] [1797578279.287096904] [move_group]: Try loading adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[move_group-2] [INFO] [1797578279.287440792] [move_group]: Loaded adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[move_group-2] [INFO] [1797578279.287445564] [move_group]: Try loading adapter 'default_planning_response_adapters/ValidateSolution'
+[move_group-2] [INFO] [1797578279.287736536] [move_group]: Loaded adapter 'default_planning_response_adapters/ValidateSolution'
+[move_group-2] [INFO] [1797578279.287743296] [move_group]: Try loading adapter 'default_planning_response_adapters/DisplayMotionPath'
+[move_group-2] [INFO] [1797578279.287939230] [move_group]: Loaded adapter 'default_planning_response_adapters/DisplayMotionPath'
+[ros2_control_node-4] [INFO] [1797578279.288975446] [controller_manager]: Loading hardware 'FairinoSystem' 
+[ros2_control_node-4] [INFO] [1797578279.290525372] [controller_manager]: Loaded hardware 'FairinoSystem' from plugin 'fairino_hardware_v3_9_4/FairinoHardwareInterface'
+[ros2_control_node-4] [INFO] [1797578279.291016565] [controller_manager]: Initialize hardware 'FairinoSystem' 
+[move_group-2] [INFO] [1797578279.291341929] [move_group.moveit.moveit.ros.planning_pipeline]: Successfully loaded planner 'CHOMP'
+[move_group-2] [INFO] [1797578279.292961130] [move_group]: Try loading adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[move_group-2] [INFO] [1797578279.293149958] [move_group]: Loaded adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[move_group-2] [INFO] [1797578279.293153223] [move_group]: Try loading adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[move_group-2] [INFO] [1797578279.293282369] [move_group]: Loaded adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[move_group-2] [INFO] [1797578279.293286906] [move_group]: Try loading adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[move_group-2] [INFO] [1797578279.293298810] [move_group]: Loaded adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[move_group-2] [INFO] [1797578279.293300924] [move_group]: Try loading adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[move_group-2] [INFO] [1797578279.293307031] [move_group]: Loaded adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[move_group-2] [INFO] [1797578279.294826585] [move_group]: Try loading adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[move_group-2] [INFO] [1797578279.295161929] [move_group]: Loaded adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[move_group-2] [INFO] [1797578279.295169448] [move_group]: Try loading adapter 'default_planning_response_adapters/ValidateSolution'
+[ros2_control_node-4] [INFO] [1797578279.295206771] [FairinoHardwareInterface]: Controller IP: 192.168.58.2
+[ros2_control_node-4] [INFO] [1797578279.295221755] [FairinoHardwareInterface]: ServoJ cmdT: 0.0100 s
+[ros2_control_node-4] [INFO] [1797578279.295308562] [controller_manager]: Successful initialization of hardware 'FairinoSystem'
+[move_group-2] [INFO] [1797578279.295440255] [move_group]: Loaded adapter 'default_planning_response_adapters/ValidateSolution'
+[move_group-2] [INFO] [1797578279.295446111] [move_group]: Try loading adapter 'default_planning_response_adapters/DisplayMotionPath'
+[move_group-2] [INFO] [1797578279.295646738] [move_group]: Loaded adapter 'default_planning_response_adapters/DisplayMotionPath'
+[ros2_control_node-4] [INFO] [1797578279.296467107] [controller_manager]: Activating component 'FairinoSystem'.
+[ros2_control_node-4] [INFO] [1797578279.296551032] [resource_manager]: 'configure' hardware 'FairinoSystem' 
+[ros2_control_node-4] [INFO] [1797578279.296578867] [resource_manager]: Successful 'configure' of hardware 'FairinoSystem'
+[ros2_control_node-4] [INFO] [1797578279.296596261] [resource_manager]: 'activate' hardware 'FairinoSystem' 
+[ros2_control_node-4] [INFO] [1797578279.296615474] [FairinoHardwareInterface]: Starting ...please wait...
+[move_group-2] [INFO] [1797578279.318555059] [move_group.moveit.moveit.plugins.simple_controller_manager]: Added FollowJointTrajectory controller for fairino5_controller
+[move_group-2] [INFO] [1797578279.318689549] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-2] [INFO] [1797578279.318705290] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-2] [INFO] [1797578279.318923942] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Trajectory execution is managing controllers
+[move_group-2] [INFO] [1797578279.318937958] [move_group]: MoveGroup debug mode is ON
+[move_group-2] [INFO] [1797578279.330910222] [move_group.moveit.moveit.planners.pilz.move_group_sequence_action]: initialize move group sequence action
+[move_group-2] [INFO] [1797578279.332366062] [move_group.moveit.moveit.planners.pilz.joint_limits_aggregator]: Reading limits from namespace robot_description_planning
+[move_group-2] [INFO] [1797578279.332491354] [move_group.moveit.moveit.planners.pilz.joint_limits_aggregator]: Reading limits from namespace robot_description_planning
+[move_group-2] [INFO] [1797578279.332871438] [move_group.moveit.moveit.ros.move_group.executable]: 
+[move_group-2] 
+[move_group-2] ********************************************************
+[move_group-2] * MoveGroup using: 
+[move_group-2] *     - apply_planning_scene_service
+[move_group-2] *     - clear_octomap_service
+[move_group-2] *     - get_group_urdf
+[move_group-2] *     - load_geometry_from_file
+[move_group-2] *     - CartesianPathService
+[move_group-2] *     - execute_trajectory_action
+[move_group-2] *     - get_planning_scene_service
+[move_group-2] *     - kinematics_service
+[move_group-2] *     - move_action
+[move_group-2] *     - motion_plan_service
+[move_group-2] *     - query_planners_service
+[move_group-2] *     - state_validation_service
+[move_group-2] *     - save_geometry_to_file
+[move_group-2] *     - SequenceAction
+[move_group-2] *     - SequenceService
+[move_group-2] ********************************************************
+[move_group-2] 
+[move_group-2] [INFO] [1797578279.332900364] [move_group.moveit.moveit.ros.move_group.context]: MoveGroup context using pipeline ompl
+[move_group-2] [INFO] [1797578279.332906250] [move_group.moveit.moveit.ros.move_group.context]: MoveGroup context initialization complete
+[move_group-2] [96mLoading 'move_group/ApplyPlanningSceneService'...[0m
+[move_group-2] [96mLoading 'move_group/ClearOctomapService'...[0m
+[move_group-2] [96mLoading 'move_group/GetUrdfService'...[0m
+[move_group-2] [96mLoading 'move_group/LoadGeometryFromFileService'...[0m
+[move_group-2] [96mLoading 'move_group/MoveGroupCartesianPathService'...[0m
+[move_group-2] [96mLoading 'move_group/MoveGroupExecuteTrajectoryAction'...[0m
+[move_group-2] [96mLoading 'move_group/MoveGroupGetPlanningSceneService'...[0m
+[move_group-2] [96mLoading 'move_group/MoveGroupKinematicsService'...[0m
+[move_group-2] [96mLoading 'move_group/MoveGroupMoveAction'...[0m
+[move_group-2] [96mLoading 'move_group/MoveGroupPlanService'...[0m
+[move_group-2] [96mLoading 'move_group/MoveGroupQueryPlannersService'...[0m
+[move_group-2] [96mLoading 'move_group/MoveGroupStateValidationService'...[0m
+[move_group-2] [96mLoading 'move_group/SaveGeometryToFileService'...[0m
+[move_group-2] [96mLoading 'pilz_industrial_motion_planner/MoveGroupSequenceAction'...[0m
+[move_group-2] [96mLoading 'pilz_industrial_motion_planner/MoveGroupSequenceService'...[0m
+[move_group-2] 
+[move_group-2] [92mYou can start planning now![0m
+[move_group-2] 
+[rviz2-3] [INFO] [1797578279.721214636] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-3] [INFO] [1797578279.721281164] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[rviz2-3] [INFO] [1797578279.734278442] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-3] Warning: class_loader.impl: SEVERE WARNING!!! A namespace collision has occurred with plugin factory for class rviz_default_plugins::displays::InteractiveMarkerDisplay. New factory will OVERWRITE existing one. This situation occurs when libraries containing plugins are directly linked against an executable (the one running right now generating this message). Please separate plugins out into their own library or just don't link against the library and use either class_loader::ClassLoader/MultiLibraryClassLoader to open.
+[rviz2-3]          at line 321 in /opt/ros/jazzy/include/class_loader/class_loader/class_loader_core.hpp
+[ros2_control_node-4] [INFO] [1797578282.497833078] [FairinoHardwareInterface]: 机械臂SDK连接成功！
+[ros2_control_node-4] [INFO] [1797578282.499984658] [FairinoHardwareInterface]: 初始指令位置: 2.525084,-0.852525,-1.990632,-1.483640,1.804280,0.898541
+[ros2_control_node-4] [INFO] [1797578282.500022911] [FairinoHardwareInterface]: 机械臂硬件启动成功!
+[ros2_control_node-4] [INFO] [1797578282.500066042] [resource_manager]: Successful 'activate' of hardware 'FairinoSystem'
+[ros2_control_node-4] [INFO] [1797578282.500610794] [controller_manager]: Registering statistics for : FairinoSystem
+[ros2_control_node-4] [INFO] [1797578282.501067095] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[ros2_control_node-4] [INFO] [1797578282.725534578] [controller_manager]: Loading controller : 'fairino5_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[ros2_control_node-4] [INFO] [1797578282.725649130] [controller_manager]: Loading controller 'fairino5_controller'
+[ros2_control_node-4] [INFO] [1797578282.733752947] [controller_manager]: Controller 'fairino5_controller' node arguments: --ros-args --params-file /home/juan/ros2_ws/install/fairino5_v6_moveit2_config/share/fairino5_v6_moveit2_config/config/ros2_controllers.yaml 
+[spawner-5] [INFO] [1797578282.750312416] [spawner_fairino5_controller]: Loaded fairino5_controller
+[ros2_control_node-4] [INFO] [1797578282.751398287] [controller_manager]: Configuring controller: 'fairino5_controller'
+[ros2_control_node-4] [INFO] [1797578282.751992479] [fairino5_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[ros2_control_node-4] [INFO] [1797578282.752234670] [fairino5_controller]: Command interfaces are [position] and state interfaces are [position].
+[ros2_control_node-4] [INFO] [1797578282.752403784] [fairino5_controller]: Using 'splines' interpolation method.
+[ros2_control_node-4] [INFO] [1797578282.761102856] [fairino5_controller]: Action status changes will be monitored at 20.00 Hz.
+[ros2_control_node-4] [INFO] [1797578282.766203945] [fairino5_controller]: Setting initial scaling factor to 1.000000
+[ros2_control_node-4] [INFO] [1797578282.766230982] [fairino5_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[ros2_control_node-4] [INFO] [1797578282.770605165] [controller_manager]: Activating controllers: [ fairino5_controller ]
+[ros2_control_node-4] [INFO] [1797578282.780662176] [fairino5_controller]: action_execution_timeout is disabled (set to 0.0)
+[ros2_control_node-4] [INFO] [1797578282.780847813] [controller_manager]: Successfully switched controllers!
+[spawner-5] [INFO] [1797578282.791585860] [spawner_fairino5_controller]: Configured and activated fairino5_controller
+[rviz2-3] [ERROR] [1797578282.857268532] [moveit_382073396.moveit.ros.motion_planning_frame]: Action server: /recognize_objects not available
+[rviz2-3] [INFO] [1797578282.867961393] [moveit_382073396.moveit.ros.motion_planning_frame]: MoveGroup namespace changed: / -> . Reloading params.
+[spawner-6] [INFO] [1797578282.902615096] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[INFO] [spawner-5]: process has finished cleanly [pid 450345]
+[rviz2-3] [INFO] [1797578282.947046454] [moveit_382073396.moveit.ros.rdf_loader]: Loaded robot model in 0.0371639 seconds
+[rviz2-3] [INFO] [1797578282.947099049] [moveit_382073396.moveit.core.robot_model]: Loading robot model 'fairino5_v6_robot'...
+[rviz2-3] [INFO] [1797578282.947111287] [moveit_382073396.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[rviz2-3] [WARN] [1797578282.980609895] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[rviz2-3] [INFO] [1797578282.980705203] [moveit_382073396.moveit.kinematics.kdl_kinematics_plugin]: Joint weights for group 'fairino5_v6_group': 1 1 1 1 1 1
+[rviz2-3] [INFO] [1797578283.130142851] [moveit_382073396.moveit.ros.planning_scene_monitor]: Starting planning scene monitor
+[rviz2-3] [INFO] [1797578283.131007911] [moveit_382073396.moveit.ros.planning_scene_monitor]: Listening to '/monitored_planning_scene'
+[rviz2-3] [INFO] [1797578283.193117410] [interactive_marker_display_105982618100896]: Connected on namespace: /rviz_moveit_motion_planning_display/robot_interaction_interactive_marker_topic
+[rviz2-3] [WARN] [1797578283.194131957] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[rviz2-3] [INFO] [1797578283.196780486] [moveit_382073396.moveit.ros.motion_planning_frame]: group fairino5_v6_group
+[rviz2-3] [INFO] [1797578283.196793440] [moveit_382073396.moveit.ros.motion_planning_frame]: Constructing new MoveGroup connection for group 'fairino5_v6_group' in namespace ''
+[rviz2-3] [INFO] [1797578283.201958017] [moveit_382073396.moveit.ros.move_group_interface]: Ready to take commands for planning group fairino5_v6_group.
+[rviz2-3] [INFO] [1797578283.202799814] [moveit_382073396.moveit.ros.motion_planning_frame]: group fairino5_v6_group
+[rviz2-3] [INFO] [1797578283.206075329] [interactive_marker_display_105982618100896]: Sending request for interactive markers
+[rviz2-3] [INFO] [1797578283.237562334] [interactive_marker_display_105982618100896]: Service response received for initialization
+[ros2_control_node-4] [INFO] [1797578285.693738118] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[ros2_control_node-4] [INFO] [1797578285.693834594] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[ros2_control_node-4] [INFO] [1797578285.703295776] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /home/juan/ros2_ws/install/fairino5_v6_moveit2_config/share/fairino5_v6_moveit2_config/config/ros2_controllers.yaml 
+[spawner-6] [INFO] [1797578285.731528653] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[ros2_control_node-4] [INFO] [1797578285.733272278] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[ros2_control_node-4] [INFO] [1797578285.733568752] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[ros2_control_node-4] [INFO] [1797578285.752143871] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[ros2_control_node-4] [INFO] [1797578285.760527860] [controller_manager]: Successfully switched controllers!
+[spawner-6] [INFO] [1797578285.770646365] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+[INFO] [spawner-6]: process has finished cleanly [pid 450346]
+[rviz2-3] [INFO] [1797578341.860507574] [moveit_382073396.moveit.ros.move_group_interface]: MoveGroup action client/server ready
+[move_group-2] [INFO] [1797578341.861703432] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[rviz2-3] [INFO] [1797578341.862346219] [moveit_382073396.moveit.ros.move_group_interface]: Planning request accepted
+[move_group-2] [INFO] [1797578341.862672523] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[move_group-2] [INFO] [1797578341.869683324] [move_group.moveit.moveit.ros.move_group.move_action]: Planning request received for MoveGroup action. Forwarding to planning pipeline.
+[move_group-2] [INFO] [1797578341.869797295] [move_group.moveit.moveit.ros.move_group.capability]: Using planning pipeline 'ompl'
+[move_group-2] [INFO] [1797578341.870077775] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[move_group-2] [INFO] [1797578341.870120677] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[move_group-2] [INFO] [1797578341.870136411] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[move_group-2] [INFO] [1797578341.870171600] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[move_group-2] [INFO] [1797578341.871486115] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'fairino5_v6_group' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[move_group-2] [INFO] [1797578341.871713377] [move_group]: Calling Planner 'OMPL'
+[move_group-2] [INFO] [1797578341.886314737] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[move_group-2] [INFO] [1797578341.890936335] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[move_group-2] [INFO] [1797578341.892186924] [move_group]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[move_group-2] [WARN] [1797578341.892378018] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[move_group-2] [INFO] [1797578341.892487304] [move_group.moveit.moveit.ros.move_group.move_action]: Motion plan was computed successfully.
+[rviz2-3] [INFO] [1797578341.893168517] [moveit_382073396.moveit.ros.move_group_interface]: Planning request complete!
+[rviz2-3] [INFO] [1797578341.893864214] [moveit_382073396.moveit.ros.move_group_interface]: time taken to generate plan: 0.0143499 seconds
+[move_group-2] [INFO] [1797578351.549160580] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[rviz2-3] [INFO] [1797578351.549213298] [moveit_382073396.moveit.ros.move_group_interface]: Execute request accepted
+[move_group-2] [INFO] [1797578351.549248709] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-2] [INFO] [1797578351.549275036] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-2] [INFO] [1797578351.549387595] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[move_group-2] [INFO] [1797578351.559345220] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-2] [INFO] [1797578351.559404165] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-2] [INFO] [1797578351.559430531] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-2] [INFO] [1797578351.559581907] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to fairino5_controller
+[ros2_control_node-4] [INFO] [1797578351.560085154] [fairino5_controller]: Received new action goal
+[ros2_control_node-4] [INFO] [1797578351.560159263] [fairino5_controller]: Accepted new action goal
+[move_group-2] [INFO] [1797578351.560334628] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: fairino5_controller started execution
+[move_group-2] [INFO] [1797578351.560344241] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-4] [INFO] [1797578359.559439600] [fairino5_controller]: Goal reached, success!
+[move_group-2] [INFO] [1797578359.561838870] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'fairino5_controller' successfully finished
+[move_group-2] [INFO] [1797578359.589645690] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-2] [INFO] [1797578359.590036709] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[rviz2-3] [INFO] [1797578359.590978669] [moveit_382073396.moveit.ros.move_group_interface]: Execute request success!
+[rviz2-3] [INFO] [1797578577.107051872] [moveit_382073396.moveit.ros.move_group_interface]: MoveGroup action client/server ready
+[move_group-2] [INFO] [1797578577.107441677] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[move_group-2] [INFO] [1797578577.107629753] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[rviz2-3] [INFO] [1797578577.107697002] [moveit_382073396.moveit.ros.move_group_interface]: Planning request accepted
+[move_group-2] [INFO] [1797578577.109386151] [move_group.moveit.moveit.ros.move_group.move_action]: Planning request received for MoveGroup action. Forwarding to planning pipeline.
+[move_group-2] [INFO] [1797578577.109430568] [move_group.moveit.moveit.ros.move_group.capability]: Using planning pipeline 'ompl'
+[move_group-2] [INFO] [1797578577.109499889] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[move_group-2] [INFO] [1797578577.109518764] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[move_group-2] [INFO] [1797578577.109526451] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[move_group-2] [INFO] [1797578577.109539069] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[move_group-2] [INFO] [1797578577.109824662] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'fairino5_v6_group' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[move_group-2] [INFO] [1797578577.109877305] [move_group]: Calling Planner 'OMPL'
+[move_group-2] [INFO] [1797578577.130520215] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[move_group-2] [INFO] [1797578577.133439820] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[move_group-2] [INFO] [1797578577.134210188] [move_group]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[move_group-2] [WARN] [1797578577.134344815] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[move_group-2] [INFO] [1797578577.134413247] [move_group.moveit.moveit.ros.move_group.move_action]: Motion plan was computed successfully.
+[rviz2-3] [INFO] [1797578577.134686094] [moveit_382073396.moveit.ros.move_group_interface]: Planning request complete!
+[rviz2-3] [INFO] [1797578577.134932531] [moveit_382073396.moveit.ros.move_group_interface]: time taken to generate plan: 0.0204415 seconds
+[move_group-2] [INFO] [1797578589.586481383] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-2] [INFO] [1797578589.586580130] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-2] [INFO] [1797578589.586620949] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[rviz2-3] [INFO] [1797578589.586555078] [moveit_382073396.moveit.ros.move_group_interface]: Execute request accepted
+[move_group-2] [INFO] [1797578589.586735124] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[move_group-2] [INFO] [1797578589.589573234] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-2] [INFO] [1797578589.589690777] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-2] [INFO] [1797578589.589752766] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-2] [INFO] [1797578589.589925640] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to fairino5_controller
+[ros2_control_node-4] [INFO] [1797578589.590523388] [fairino5_controller]: Received new action goal
+[ros2_control_node-4] [INFO] [1797578589.590696970] [fairino5_controller]: Accepted new action goal
+[move_group-2] [INFO] [1797578589.590902011] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: fairino5_controller started execution
+[move_group-2] [INFO] [1797578589.590927451] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-4] [INFO] [1797578595.859135269] [fairino5_controller]: Goal reached, success!
+[move_group-2] [INFO] [1797578595.891418573] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'fairino5_controller' successfully finished
+[move_group-2] [INFO] [1797578595.919222817] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-2] [INFO] [1797578595.919369466] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[rviz2-3] [INFO] [1797578595.919576101] [moveit_382073396.moveit.ros.move_group_interface]: Execute request success!
+[rviz2-3] [INFO] [1797578675.998810036] [moveit_382073396.moveit.ros.move_group_interface]: MoveGroup action client/server ready
+[move_group-2] [INFO] [1797578675.999330358] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[move_group-2] [INFO] [1797578675.999729387] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[rviz2-3] [INFO] [1797578675.999856794] [moveit_382073396.moveit.ros.move_group_interface]: Planning request accepted
+[move_group-2] [INFO] [1797578676.009637226] [move_group.moveit.moveit.ros.move_group.move_action]: Planning request received for MoveGroup action. Forwarding to planning pipeline.
+[move_group-2] [INFO] [1797578676.009679660] [move_group.moveit.moveit.ros.move_group.capability]: Using planning pipeline 'ompl'
+[move_group-2] [INFO] [1797578676.009770412] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[move_group-2] [INFO] [1797578676.009795309] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[move_group-2] [INFO] [1797578676.009806762] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[move_group-2] [INFO] [1797578676.009825049] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[move_group-2] [INFO] [1797578676.010220497] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'fairino5_v6_group' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[move_group-2] [INFO] [1797578676.010315254] [move_group]: Calling Planner 'OMPL'
+[move_group-2] [INFO] [1797578676.016561754] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[move_group-2] [INFO] [1797578676.018416715] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[move_group-2] [INFO] [1797578676.018984705] [move_group]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[move_group-2] [WARN] [1797578676.019073852] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[move_group-2] [INFO] [1797578676.019130560] [move_group.moveit.moveit.ros.move_group.move_action]: Motion plan was computed successfully.
+[rviz2-3] [INFO] [1797578676.019392862] [moveit_382073396.moveit.ros.move_group_interface]: Planning request complete!
+[rviz2-3] [INFO] [1797578676.020124048] [moveit_382073396.moveit.ros.move_group_interface]: time taken to generate plan: 0.00616588 seconds
+[rviz2-3] [INFO] [1797578720.867892201] [moveit_382073396.moveit.ros.move_group_interface]: MoveGroup action client/server ready
+[move_group-2] [INFO] [1797578720.868410492] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[move_group-2] [INFO] [1797578720.868778196] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[rviz2-3] [INFO] [1797578720.868873993] [moveit_382073396.moveit.ros.move_group_interface]: Planning request accepted
+[move_group-2] [INFO] [1797578720.869710211] [move_group.moveit.moveit.ros.move_group.move_action]: Planning request received for MoveGroup action. Forwarding to planning pipeline.
+[move_group-2] [INFO] [1797578720.869806839] [move_group.moveit.moveit.ros.move_group.capability]: Using planning pipeline 'ompl'
+[move_group-2] [INFO] [1797578720.870007502] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[move_group-2] [INFO] [1797578720.870068710] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[move_group-2] [INFO] [1797578720.870093441] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[move_group-2] [INFO] [1797578720.870130343] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[move_group-2] [INFO] [1797578720.870869054] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'fairino5_v6_group' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[move_group-2] [INFO] [1797578720.871047052] [move_group]: Calling Planner 'OMPL'
+[move_group-2] [INFO] [1797578720.890560477] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[move_group-2] [INFO] [1797578720.900279909] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[move_group-2] [INFO] [1797578720.901843451] [move_group]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[move_group-2] [WARN] [1797578720.902016805] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[move_group-2] [INFO] [1797578720.902099604] [move_group.moveit.moveit.ros.move_group.move_action]: Motion plan was computed successfully.
+[rviz2-3] [INFO] [1797578720.902401681] [moveit_382073396.moveit.ros.move_group_interface]: Planning request complete!
+[rviz2-3] [INFO] [1797578720.902977933] [moveit_382073396.moveit.ros.move_group_interface]: time taken to generate plan: 0.0193062 seconds
+[rviz2-3] [INFO] [1797578738.639641981] [moveit_382073396.moveit.ros.move_group_interface]: MoveGroup action client/server ready
+[move_group-2] [INFO] [1797578738.640122607] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[move_group-2] [INFO] [1797578738.640475539] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[rviz2-3] [INFO] [1797578738.640541291] [moveit_382073396.moveit.ros.move_group_interface]: Planning request accepted
+[move_group-2] [INFO] [1797578738.649529968] [move_group.moveit.moveit.ros.move_group.move_action]: Planning request received for MoveGroup action. Forwarding to planning pipeline.
+[move_group-2] [INFO] [1797578738.649572954] [move_group.moveit.moveit.ros.move_group.capability]: Using planning pipeline 'ompl'
+[move_group-2] [INFO] [1797578738.649676890] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[move_group-2] [INFO] [1797578738.649754965] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[move_group-2] [INFO] [1797578738.649768397] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[move_group-2] [INFO] [1797578738.649789105] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[move_group-2] [INFO] [1797578738.650174373] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'fairino5_v6_group' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[move_group-2] [INFO] [1797578738.650283659] [move_group]: Calling Planner 'OMPL'
+[move_group-2] [INFO] [1797578738.667050243] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[move_group-2] [INFO] [1797578738.676961418] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[move_group-2] [INFO] [1797578738.678294934] [move_group]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[move_group-2] [WARN] [1797578738.678412954] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[move_group-2] [INFO] [1797578738.678481933] [move_group.moveit.moveit.ros.move_group.move_action]: Motion plan was computed successfully.
+[rviz2-3] [INFO] [1797578738.678718304] [moveit_382073396.moveit.ros.move_group_interface]: Planning request complete!
+[rviz2-3] [INFO] [1797578738.679120329] [moveit_382073396.moveit.ros.move_group_interface]: time taken to generate plan: 0.0165262 seconds
+[move_group-2] [INFO] [1797578747.506745019] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-2] [INFO] [1797578747.506848853] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-2] [INFO] [1797578747.506890785] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[rviz2-3] [INFO] [1797578747.506804695] [moveit_382073396.moveit.ros.move_group_interface]: Execute request accepted
+[move_group-2] [INFO] [1797578747.507043414] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[move_group-2] [INFO] [1797578747.509429241] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-2] [INFO] [1797578747.509517657] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-2] [INFO] [1797578747.509907843] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-2] [INFO] [1797578747.510086368] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to fairino5_controller
+[ros2_control_node-4] [INFO] [1797578747.510591074] [fairino5_controller]: Received new action goal
+[ros2_control_node-4] [INFO] [1797578747.510718561] [fairino5_controller]: Accepted new action goal
+[move_group-2] [INFO] [1797578747.510917315] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: fairino5_controller started execution
+[move_group-2] [INFO] [1797578747.510937086] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-4] [INFO] [1797578759.329351932] [fairino5_controller]: Goal reached, success!
+[move_group-2] [INFO] [1797578759.361689757] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'fairino5_controller' successfully finished
+[move_group-2] [INFO] [1797578759.389545702] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-2] [INFO] [1797578759.389891889] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[rviz2-3] [INFO] [1797578759.390277690] [moveit_382073396.moveit.ros.move_group_interface]: Execute request success!
+[rviz2-3] [INFO] [1797578830.866273193] [moveit_382073396.moveit.ros.move_group_interface]: MoveGroup action client/server ready
+[move_group-2] [INFO] [1797578830.866610854] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[move_group-2] [INFO] [1797578830.866831755] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[rviz2-3] [INFO] [1797578830.866808073] [moveit_382073396.moveit.ros.move_group_interface]: Planning request accepted
+[move_group-2] [INFO] [1797578830.869364880] [move_group.moveit.moveit.ros.move_group.move_action]: Planning request received for MoveGroup action. Forwarding to planning pipeline.
+[move_group-2] [INFO] [1797578830.869408796] [move_group.moveit.moveit.ros.move_group.capability]: Using planning pipeline 'ompl'
+[move_group-2] [INFO] [1797578830.869493628] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[move_group-2] [INFO] [1797578830.869539044] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[move_group-2] [INFO] [1797578830.869562808] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[move_group-2] [INFO] [1797578830.869594831] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[move_group-2] [INFO] [1797578830.869984558] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'fairino5_v6_group' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[move_group-2] [INFO] [1797578830.870067059] [move_group]: Calling Planner 'OMPL'
+[move_group-2] [INFO] [1797578830.893969043] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[move_group-2] [INFO] [1797578830.897299465] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[move_group-2] [INFO] [1797578830.898005898] [move_group]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[move_group-2] [WARN] [1797578830.898087279] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[move_group-2] [INFO] [1797578830.898139070] [move_group.moveit.moveit.ros.move_group.move_action]: Motion plan was computed successfully.
+[rviz2-3] [INFO] [1797578830.898328246] [moveit_382073396.moveit.ros.move_group_interface]: Planning request complete!
+[rviz2-3] [INFO] [1797578830.899224451] [moveit_382073396.moveit.ros.move_group_interface]: time taken to generate plan: 0.0237251 seconds
+[rviz2-3] [INFO] [1797578834.724803981] [moveit_382073396.moveit.ros.move_group_interface]: MoveGroup action client/server ready
+[move_group-2] [INFO] [1797578834.725340133] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[rviz2-3] [INFO] [1797578834.725722700] [moveit_382073396.moveit.ros.move_group_interface]: Planning request accepted
+[move_group-2] [INFO] [1797578834.725803977] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[move_group-2] [INFO] [1797578834.729730547] [move_group.moveit.moveit.ros.move_group.move_action]: Planning request received for MoveGroup action. Forwarding to planning pipeline.
+[move_group-2] [INFO] [1797578834.729842136] [move_group.moveit.moveit.ros.move_group.capability]: Using planning pipeline 'ompl'
+[move_group-2] [INFO] [1797578834.730066775] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[move_group-2] [INFO] [1797578834.730160297] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[move_group-2] [INFO] [1797578834.730209896] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[move_group-2] [INFO] [1797578834.730276845] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[move_group-2] [INFO] [1797578834.731141684] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'fairino5_v6_group' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[move_group-2] [INFO] [1797578834.731318896] [move_group]: Calling Planner 'OMPL'
+[move_group-2] [INFO] [1797578834.747003348] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[move_group-2] [INFO] [1797578834.753664754] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[move_group-2] [INFO] [1797578834.755196738] [move_group]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[move_group-2] [WARN] [1797578834.755336281] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[move_group-2] [INFO] [1797578834.755420197] [move_group.moveit.moveit.ros.move_group.move_action]: Motion plan was computed successfully.
+[rviz2-3] [INFO] [1797578834.755691470] [moveit_382073396.moveit.ros.move_group_interface]: Planning request complete!
+[rviz2-3] [INFO] [1797578834.756730474] [moveit_382073396.moveit.ros.move_group_interface]: time taken to generate plan: 0.0155046 seconds
+[move_group-2] [INFO] [1797578842.068224993] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-2] [INFO] [1797578842.068278792] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-2] [INFO] [1797578842.068293537] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[rviz2-3] [INFO] [1797578842.068253300] [moveit_382073396.moveit.ros.move_group_interface]: Execute request accepted
+[move_group-2] [INFO] [1797578842.068335314] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[move_group-2] [ERROR] [1797578842.069264629] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Invalid Trajectory: start point deviates from current robot state more than 0.01 at joint 'j4'.
+[move_group-2] Enable DEBUG for detailed state info.
+[move_group-2] [INFO] [1797578842.069284721] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: ABORTED
+[rviz2-3] [INFO] [1797578842.069361298] [moveit_382073396.moveit.ros.move_group_interface]: Execute request aborted
+[rviz2-3] [ERROR] [1797578842.070228585] [moveit_382073396.moveit.ros.move_group_interface]: MoveGroupInterface::execute() failed or timeout reached
+[rviz2-3] [INFO] [1797578851.026323546] [moveit_382073396.moveit.ros.move_group_interface]: MoveGroup action client/server ready
+[move_group-2] [INFO] [1797578851.026839251] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[move_group-2] [INFO] [1797578851.027272629] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[rviz2-3] [INFO] [1797578851.027135363] [moveit_382073396.moveit.ros.move_group_interface]: Planning request accepted
+[move_group-2] [INFO] [1797578851.029642613] [move_group.moveit.moveit.ros.move_group.move_action]: Planning request received for MoveGroup action. Forwarding to planning pipeline.
+[move_group-2] [INFO] [1797578851.029668225] [move_group.moveit.moveit.ros.move_group.capability]: Using planning pipeline 'ompl'
+[move_group-2] [INFO] [1797578851.029750864] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[move_group-2] [INFO] [1797578851.029775239] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[move_group-2] [INFO] [1797578851.029784734] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[move_group-2] [INFO] [1797578851.029843734] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[move_group-2] [INFO] [1797578851.030222913] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'fairino5_v6_group' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[move_group-2] [INFO] [1797578851.030292210] [move_group]: Calling Planner 'OMPL'
+[move_group-2] [INFO] [1797578851.055095545] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[move_group-2] [INFO] [1797578851.057297890] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[move_group-2] [INFO] [1797578851.057934967] [move_group]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[move_group-2] [WARN] [1797578851.058015744] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[move_group-2] [INFO] [1797578851.058058250] [move_group.moveit.moveit.ros.move_group.move_action]: Motion plan was computed successfully.
+[rviz2-3] [INFO] [1797578851.058214310] [moveit_382073396.moveit.ros.move_group_interface]: Planning request complete!
+[rviz2-3] [INFO] [1797578851.058228921] [moveit_382073396.moveit.ros.move_group_interface]: time taken to generate plan: 0.0246841 seconds
+[rviz2-3] [INFO] [1797578869.170695936] [moveit_382073396.moveit.ros.move_group_interface]: MoveGroup action client/server ready
+[move_group-2] [INFO] [1797578869.171359118] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[rviz2-3] [INFO] [1797578869.171855817] [moveit_382073396.moveit.ros.move_group_interface]: Planning request accepted
+[move_group-2] [INFO] [1797578869.171935401] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[move_group-2] [INFO] [1797578869.179705556] [move_group.moveit.moveit.ros.move_group.move_action]: Planning request received for MoveGroup action. Forwarding to planning pipeline.
+[move_group-2] [INFO] [1797578869.179822024] [move_group.moveit.moveit.ros.move_group.capability]: Using planning pipeline 'ompl'
+[move_group-2] [INFO] [1797578869.180046391] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[move_group-2] [INFO] [1797578869.180186718] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[move_group-2] [INFO] [1797578869.180252072] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[move_group-2] [INFO] [1797578869.180330311] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[move_group-2] [INFO] [1797578869.181254340] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'fairino5_v6_group' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[move_group-2] [INFO] [1797578869.181475574] [move_group]: Calling Planner 'OMPL'
+[move_group-2] [INFO] [1797578869.209574373] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[move_group-2] [INFO] [1797578869.217567493] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[move_group-2] [INFO] [1797578869.219521755] [move_group]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[move_group-2] [WARN] [1797578869.219703430] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[move_group-2] [INFO] [1797578869.219810154] [move_group.moveit.moveit.ros.move_group.move_action]: Motion plan was computed successfully.
+[rviz2-3] [INFO] [1797578869.220131928] [moveit_382073396.moveit.ros.move_group_interface]: Planning request complete!
+[rviz2-3] [INFO] [1797578869.220749322] [moveit_382073396.moveit.ros.move_group_interface]: time taken to generate plan: 0.0277138 seconds
+[move_group-2] [INFO] [1797578871.538642117] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-2] [INFO] [1797578871.538734798] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-2] [INFO] [1797578871.538763533] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[rviz2-3] [INFO] [1797578871.538740224] [moveit_382073396.moveit.ros.move_group_interface]: Execute request accepted
+[move_group-2] [INFO] [1797578871.538869318] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[move_group-2] [INFO] [1797578871.539578458] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-2] [INFO] [1797578871.539727497] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-2] [INFO] [1797578871.539838225] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-2] [INFO] [1797578871.540043551] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to fairino5_controller
+[ros2_control_node-4] [INFO] [1797578871.540506228] [fairino5_controller]: Received new action goal
+[ros2_control_node-4] [INFO] [1797578871.540614194] [fairino5_controller]: Accepted new action goal
+[move_group-2] [INFO] [1797578871.540780284] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: fairino5_controller started execution
+[move_group-2] [INFO] [1797578871.540800844] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-4] [INFO] [1797578879.999186167] [fairino5_controller]: Goal reached, success!
+[move_group-2] [INFO] [1797578880.041347097] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'fairino5_controller' successfully finished
+[move_group-2] [INFO] [1797578880.069402531] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-2] [INFO] [1797578880.069775437] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[rviz2-3] [INFO] [1797578880.070347347] [moveit_382073396.moveit.ros.move_group_interface]: Execute request success!
+[rviz2-3] [INFO] [1797578921.268470806] [moveit_382073396.moveit.ros.move_group_interface]: MoveGroup action client/server ready
+[move_group-2] [INFO] [1797578921.268703436] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[move_group-2] [INFO] [1797578921.268871201] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[rviz2-3] [INFO] [1797578921.268839991] [moveit_382073396.moveit.ros.move_group_interface]: Planning request accepted
+[move_group-2] [INFO] [1797578921.269334932] [move_group.moveit.moveit.ros.move_group.move_action]: Planning request received for MoveGroup action. Forwarding to planning pipeline.
+[move_group-2] [INFO] [1797578921.269375123] [move_group.moveit.moveit.ros.move_group.capability]: Using planning pipeline 'ompl'
+[move_group-2] [INFO] [1797578921.269450757] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[move_group-2] [INFO] [1797578921.269498971] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[move_group-2] [INFO] [1797578921.269518023] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[move_group-2] [INFO] [1797578921.269541431] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[move_group-2] [INFO] [1797578921.269823698] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'fairino5_v6_group' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[move_group-2] [INFO] [1797578921.269896709] [move_group]: Calling Planner 'OMPL'
+[move_group-2] [INFO] [1797578921.289559718] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[move_group-2] [INFO] [1797578921.292500254] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[move_group-2] [INFO] [1797578921.293180833] [move_group]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[move_group-2] [WARN] [1797578921.293287077] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[move_group-2] [INFO] [1797578921.293345768] [move_group.moveit.moveit.ros.move_group.move_action]: Motion plan was computed successfully.
+[rviz2-3] [INFO] [1797578921.293614319] [moveit_382073396.moveit.ros.move_group_interface]: Planning request complete!
+[rviz2-3] [INFO] [1797578921.293817804] [moveit_382073396.moveit.ros.move_group_interface]: time taken to generate plan: 0.0193971 seconds
+[rviz2-3] [INFO] [1797578927.410831600] [moveit_382073396.moveit.ros.move_group_interface]: MoveGroup action client/server ready
+[move_group-2] [INFO] [1797578927.411238757] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[rviz2-3] [INFO] [1797578927.411548102] [moveit_382073396.moveit.ros.move_group_interface]: Planning request accepted
+[move_group-2] [INFO] [1797578927.411642147] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[move_group-2] [INFO] [1797578927.419686733] [move_group.moveit.moveit.ros.move_group.move_action]: Planning request received for MoveGroup action. Forwarding to planning pipeline.
+[move_group-2] [INFO] [1797578927.419805654] [move_group.moveit.moveit.ros.move_group.capability]: Using planning pipeline 'ompl'
+[move_group-2] [INFO] [1797578927.420007020] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[move_group-2] [INFO] [1797578927.420094553] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[move_group-2] [INFO] [1797578927.420143504] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[move_group-2] [INFO] [1797578927.420211640] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[move_group-2] [INFO] [1797578927.420987761] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'fairino5_v6_group' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[move_group-2] [INFO] [1797578927.421196274] [move_group]: Calling Planner 'OMPL'
+[move_group-2] [INFO] [1797578927.445037833] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[move_group-2] [INFO] [1797578927.446710326] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[move_group-2] [INFO] [1797578927.447277332] [move_group]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[move_group-2] [WARN] [1797578927.447385425] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[move_group-2] [INFO] [1797578927.447448074] [move_group.moveit.moveit.ros.move_group.move_action]: Motion plan was computed successfully.
+[rviz2-3] [INFO] [1797578927.447719220] [moveit_382073396.moveit.ros.move_group_interface]: Planning request complete!
+[rviz2-3] [INFO] [1797578927.448191007] [moveit_382073396.moveit.ros.move_group_interface]: time taken to generate plan: 0.0235869 seconds
+[rviz2-3] [INFO] [1797578931.966869837] [moveit_382073396.moveit.ros.move_group_interface]: MoveGroup action client/server ready
+[move_group-2] [INFO] [1797578931.967226633] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[move_group-2] [INFO] [1797578931.967505669] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[rviz2-3] [INFO] [1797578931.967543041] [moveit_382073396.moveit.ros.move_group_interface]: Planning request accepted
+[move_group-2] [INFO] [1797578931.969484639] [move_group.moveit.moveit.ros.move_group.move_action]: Planning request received for MoveGroup action. Forwarding to planning pipeline.
+[move_group-2] [INFO] [1797578931.969520802] [move_group.moveit.moveit.ros.move_group.capability]: Using planning pipeline 'ompl'
+[move_group-2] [INFO] [1797578931.969611095] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[move_group-2] [INFO] [1797578931.969637381] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[move_group-2] [INFO] [1797578931.969647888] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[move_group-2] [INFO] [1797578931.969665620] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[move_group-2] [INFO] [1797578931.970005714] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'fairino5_v6_group' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[move_group-2] [INFO] [1797578931.970077029] [move_group]: Calling Planner 'OMPL'
+[move_group-2] [INFO] [1797578931.983728287] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[move_group-2] [INFO] [1797578931.984253046] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[move_group-2] [INFO] [1797578931.984420106] [move_group]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[move_group-2] [WARN] [1797578931.984473254] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[move_group-2] [INFO] [1797578931.984499439] [move_group.moveit.moveit.ros.move_group.move_action]: Motion plan was computed successfully.
+[rviz2-3] [INFO] [1797578931.984641334] [moveit_382073396.moveit.ros.move_group_interface]: Planning request complete!
+[rviz2-3] [INFO] [1797578931.984933588] [moveit_382073396.moveit.ros.move_group_interface]: time taken to generate plan: 0.0135003 seconds
+[move_group-2] [INFO] [1797578940.498320322] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-2] [INFO] [1797578940.498386928] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-2] [INFO] [1797578940.498410452] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[rviz2-3] [INFO] [1797578940.498399109] [moveit_382073396.moveit.ros.move_group_interface]: Execute request accepted
+[move_group-2] [INFO] [1797578940.498475530] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[move_group-2] [INFO] [1797578940.499420365] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-2] [INFO] [1797578940.499505656] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-2] [INFO] [1797578940.499549384] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-2] [INFO] [1797578940.499682012] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to fairino5_controller
+[ros2_control_node-4] [INFO] [1797578940.500026946] [fairino5_controller]: Received new action goal
+[ros2_control_node-4] [INFO] [1797578940.500123405] [fairino5_controller]: Accepted new action goal
+[move_group-2] [INFO] [1797578940.500284478] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: fairino5_controller started execution
+[move_group-2] [INFO] [1797578940.500325518] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-4] [INFO] [1797578943.249193833] [fairino5_controller]: Goal reached, success!
+[move_group-2] [INFO] [1797578943.250931793] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'fairino5_controller' successfully finished
+[move_group-2] [INFO] [1797578943.279480442] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-2] [INFO] [1797578943.279761391] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[rviz2-3] [INFO] [1797578943.280172397] [moveit_382073396.moveit.ros.move_group_interface]: Execute request success!
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[rviz2-3] [INFO] [1797579192.648148470] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[move_group-2] [INFO] [1797579192.648170728] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-1] [INFO] [1797579192.648165361] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ros2_control_node-4] [INFO] [1797579192.648184476] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ros2_control_node-4] [INFO] [1797579192.648341838] [controller_manager]: Shutdown request received....
+[ros2_control_node-4] [INFO] [1797579192.648443804] [controller_manager]: Shutting down all controllers in the controller manager.
+[ros2_control_node-4] [INFO] [1797579192.648585453] [controller_manager]: Deactivating controller 'fairino5_controller'
+[ros2_control_node-4] [INFO] [1797579192.649123836] [controller_manager]: Shutting down controller 'fairino5_controller'
+[ros2_control_node-4] [INFO] [1797579192.649556139] [controller_manager]: Deactivating controller 'joint_state_broadcaster'
+[ros2_control_node-4] [INFO] [1797579192.650059872] [controller_manager]: Shutting down controller 'joint_state_broadcaster'
+[ros2_control_node-4] [INFO] [1797579192.651961060] [resource_manager]: 'deactivate' hardware 'FairinoSystem' 
+[ros2_control_node-4] [INFO] [1797579192.652158311] [FairinoHardwareInterface]: Stopping ...please wait...
+[rviz2-3] [WARN] [1797579192.677653051] [interactive_marker_display_105982618100896]: Server not available while running, resetting
+[move_group-2] Stack trace (most recent call last):
+[move_group-2] #6    Object "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2", at 0xffffffffffffffff, in 
+[rviz2-3] 
+[rviz2-3] >>> [rcutils|error_handling.c:108] rcutils_set_error_state()
+[rviz2-3] This error state is being overwritten:
+[rviz2-3] 
+[rviz2-3]   'rcl node's context is invalid, at ./src/rcl/node.c:404'
+[rviz2-3] 
+[rviz2-3] with this new error message:
+[rviz2-3] 
+[rviz2-3]   'publisher's context is invalid, at ./src/rcl/publisher.c:423'
+[rviz2-3] 
+[rviz2-3] rcutils_reset_error() should be called after error handling to avoid this.
+[rviz2-3] <<<
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 450341]
+[rviz2-3] [INFO] [1797579192.770622287] [moveit_382073396.moveit.ros.planning_scene_monitor]: Stopping planning scene monitor
+[INFO] [rviz2-3]: process has finished cleanly [pid 450343]
+[ros2_control_node-4] [INFO] [1797579194.066282535] [FairinoHardwareInterface]: System successfully stopped!
+[ros2_control_node-4] [INFO] [1797579194.066357871] [resource_manager]: Successful 'deactivate' of hardware 'FairinoSystem'
+[ros2_control_node-4] [INFO] [1797579194.066380352] [resource_manager]: 'shutdown' hardware 'FairinoSystem' 
+[ros2_control_node-4] [INFO] [1797579194.066405247] [resource_manager]: Successful 'shutdown' of hardware 'FairinoSystem'
+[ros2_control_node-4] [INFO] [1797579194.066732122] [controller_manager]: Shutting down the controller manager.
+[ros2_control_node-4] [ERROR] [1797579194.066931674] [controller_manager.pal_statistics]: Exception in publisher thread: context cannot be slept with because it's invalid!. Aborting!
+[ros2_control_node-4] [ERROR] [1797579194.066933619] [controller_manager.pal_statistics]: Exception in publisher thread: context cannot be slept with because it's invalid!. Aborting!
+[ros2_control_node-4] [INFO] [1797579194.070797067] [controller_manager.pal_statistics]: Async messages lost 0
+[ros2_control_node-4] [INFO] [1797579194.070830816] [controller_manager.pal_statistics]: publish_async_failures_ 0
+[ros2_control_node-4] [INFO] [1797579194.073616209] [controller_manager.pal_statistics]: Async messages lost 0
+[ros2_control_node-4] [INFO] [1797579194.073641826] [controller_manager.pal_statistics]: publish_async_failures_ 0
+[INFO] [ros2_control_node-4]: process has finished cleanly [pid 450344]
+[ERROR] [move_group-2]: process[move_group-2] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[INFO] [move_group-2]: sending signal 'SIGTERM' to process[move_group-2]
+[ERROR] [move_group-2]: process has died [pid 450342, exit code -15, cmd '/opt/ros/jazzy/lib/moveit_ros_move_group/move_group --ros-args --params-file /tmp/launch_params_d3xpe9v2 --params-file /tmp/launch_params_fv56vp_a'].

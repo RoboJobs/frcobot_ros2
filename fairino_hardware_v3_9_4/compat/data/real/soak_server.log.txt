@@ -1,0 +1,40 @@
+[INFO] [1797560667.124238466] [fairino_ros2_command_server]: Robot ip:192.168.58.2
+[INFO] [1797560667.124310159] [fairino_ros2_command_server]: ROS2 command server created,ready to connect robot
+[INFO] [1797560667.124315041] [fairino_ros2_command_server]: fairino_hardware:V3.0.0
+[INFO] [1797560667.124319517] [fairino_ros2_command_server]: Adapt to software version of robot:V3.9.4,
+[INFO] [1797560667.124322421] [fairino_ros2_command_server]: Package build time:11:22:32,Dec 18 2026
+elog file has been init.
+[INFO]  [2026-12-18 11:24:27 pid:24597] (297 RPC) serverUrl:192.168.58.2
+[INFO]  [2026-12-18 11:24:29 pid:24602] (234 RobotTaskRoutineThread) task routine.
+[INFO]  [2026-12-18 11:24:30 pid:24597] (327 RPC) RPC SUCCESS.
+[INFO] [1797560670.125615447] [fairino_ros2_command_server]: Robot connected!
+[INFO] [1797560670.132481271] [fairino_ros2_command_server]: Ready to create state feedback client socket
+[INFO] [1797560670.132490623] [fairino_ros2_command_server]: nonrt_state_data from the SDK realtime state (8081 not used; FAIRINO_STATE_8081=1 enables it)
+[INFO] [1797560980.888273816] [fairino_ros2_command_server]: Receive ROS command,command name&parameters:GetErrorCode,
+[INFO]  [2026-12-18 11:29:40 pid:24604] (5190 GetRobotErrorCode) state com: 0, return value is: 0-0
+[INFO] [1797560991.649109729] [fairino_ros2_command_server]: Receive ROS command,command name&parameters:GetErrorCode,
+[INFO]  [2026-12-18 11:29:51 pid:24603] (5190 GetRobotErrorCode) state com: 0, return value is: 0-0
+[INFO] [1797561002.656845514] [fairino_ros2_command_server]: Receive ROS command,command name&parameters:GetErrorCode,
+[INFO]  [2026-12-18 11:30:02 pid:24603] (5190 GetRobotErrorCode) state com: 0, return value is: 0-0
+[INFO] [1797561013.420355810] [fairino_ros2_command_server]: Receive ROS command,command name&parameters:GetErrorCode,
+[INFO]  [2026-12-18 11:30:13 pid:24603] (5190 GetRobotErrorCode) state com: 0, return value is: 0-0
+[INFO] [1797561024.186107169] [fairino_ros2_command_server]: Receive ROS command,command name&parameters:GetErrorCode,
+[INFO]  [2026-12-18 11:30:24 pid:24603] (5190 GetRobotErrorCode) state com: 0, return value is: 0-0
+[INFO] [1797561034.941386876] [fairino_ros2_command_server]: Receive ROS command,command name&parameters:GetErrorCode,
+[INFO]  [2026-12-18 11:30:34 pid:24602] (5190 GetRobotErrorCode) state com: 0, return value is: 0-0
+[INFO] [1797561045.717406784] [fairino_ros2_command_server]: Receive ROS command,command name&parameters:GetErrorCode,
+[INFO]  [2026-12-18 11:30:45 pid:24603] (5190 GetRobotErrorCode) state com: 0, return value is: 0-0
+[INFO] [1797561056.488143207] [fairino_ros2_command_server]: Receive ROS command,command name&parameters:GetErrorCode,
+[INFO]  [2026-12-18 11:30:56 pid:24602] (5190 GetRobotErrorCode) state com: 0, return value is: 0-0
+[INFO] [1797561067.492144302] [fairino_ros2_command_server]: Receive ROS command,command name&parameters:GetErrorCode,
+[INFO]  [2026-12-18 11:31:07 pid:24604] (5190 GetRobotErrorCode) state com: 0, return value is: 0-0
+[INFO] [1797561078.512060188] [fairino_ros2_command_server]: Receive ROS command,command name&parameters:GetErrorCode,
+[INFO]  [2026-12-18 11:31:18 pid:24603] (5190 GetRobotErrorCode) state com: 0, return value is: 0-0
+[INFO] [1797561089.515968376] [fairino_ros2_command_server]: Receive ROS command,command name&parameters:GetErrorCode,
+[INFO]  [2026-12-18 11:31:29 pid:24602] (5190 GetRobotErrorCode) state com: 0, return value is: 0-0
+[INFO] [1797561100.543245318] [fairino_ros2_command_server]: Receive ROS command,command name&parameters:GetErrorCode,
+[INFO]  [2026-12-18 11:31:40 pid:24603] (5190 GetRobotErrorCode) state com: 0, return value is: 0-0
+[INFO] [1797561111.300109462] [fairino_ros2_command_server]: Receive ROS command,command name&parameters:GetErrorCode,
+[INFO]  [2026-12-18 11:31:51 pid:24602] (5190 GetRobotErrorCode) state com: 0, return value is: 0-0
+[INFO] [1797561122.291120459] [fairino_ros2_command_server]: Receive ROS command,command name&parameters:GetErrorCode,
+[INFO]  [2026-12-18 11:32:02 pid:24604] (5190 GetRobotErrorCode) state com: 0, return value is: 0-0
