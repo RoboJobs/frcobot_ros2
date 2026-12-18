@@ -11,9 +11,9 @@ each result was produced.
 | 1 Transport / protocol | done for 8080/8081/20003/20004; 20006 (CNDE) verified on the simulator |
 | 2 Static API matrix | done offline (`data/offline/matrix.md`); controller side partial (see F4) |
 | 3 Simulator dynamic tests | stage A done (reads, local, IO, program, transient config, motion block) and plugin bench passed (F13, F14); stage B (persistent writes) done (F15) |
-| 4 Real robot (staged) | read-only stage passed with the SDK-only footprint (F5, 00:29); next: soak, plugin activation, tiny motion — each on approval |
+| 4 Real robot (staged) | read-only stage passed (F5, 00:29); operator-run soak, plugin activation and joint 6 motion passed (F17). Open: longer soak, end-of-move lag, clean plugin shutdown |
 | 5 Fixes | see table below |
-| 6 MoveIt2 readiness | plugin + fairino5 config verified on the simulator (F16); MoveIt itself not installed yet; real robot pending |
+| 6 MoveIt2 readiness | plugin + fairino5 config verified on the simulator (F16); MoveIt itself not installed yet; plugin motion verified on the real robot, joint 6 only (F17) |
 
 ## Fixes committed (branch `feature/fix-incompatible`)
 
@@ -248,6 +248,20 @@ each result was produced.
 - Open: the repo's description is `fairino5_v6`; the real arm reports `FR5-V1-001(V5.0)`. Whether the
   V5.0 kinematics/meshes differ is not known from the repo; the DH parameters should be checked
   against the robot's documentation before planning near obstacles.
+
+### F17 – Real robot: soak, plugin activation, joint 6 motion (2026-12-18, run by the operator)
+- **Soak** (`data/real/soak_server.log.txt`): server log spans 455 s (10 min were planned);
+  14 `GetErrorCode` polls, all 0/0; no connection errors.
+- **Plugin activation**: `/joint_states` matched the pendant on all six joints within 0.0005 deg.
+  The log of this first launch was overwritten by the next one, so its shutdown was not checked.
+- **Motion** (`data/real/nudge_j6.csv`, `plugin_motion.log.txt`): 16 goals on joint 6, 0.2 to 10 deg,
+  up to 5 deg/s, all succeeded; no ServoJ or read errors in the log. Joints 1-5 held within 0.002 deg.
+  The log was copied while the launch was still running, so it does not cover shutdown.
+- **End-of-move lag**: read about 0.5 s after "Goal reached", joint 6 was still short of the target by
+  about 0.021 s x speed (0.02 deg at 1.25 deg/s, 0.11 deg at 5 deg/s). The next run started at 51.483
+  again, so it converges later. Cause not determined (command delay or slow settling); needs
+  commanded vs actual position over time.
+- `status 4` does not prove arrival: `ros2_controllers.yaml` sets no goal tolerances.
 
 ### F10 – Packaging
 - The binaries could not load `libfairino.so.2` after a rebuild unless the
