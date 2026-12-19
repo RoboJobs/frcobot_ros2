@@ -20,6 +20,15 @@ hardware_interface::CallbackReturn FairinoHardwareInterface::on_init(const hardw
     }
     RCLCPP_INFO(rclcpp::get_logger("FairinoHardwareInterface"), "Controller IP: %s", _controller_ip.c_str());
 
+    // Robot model this session is for: activation fails on any other robot.
+    if (auto it = info_.hardware_parameters.find("expected_robot"); it != info_.hardware_parameters.end()) {
+        _expected_robot = it->second;
+    }
+    if (auto it = info_.hardware_parameters.find("feedback_timeout");
+        it != info_.hardware_parameters.end() && !it->second.empty()) {
+        _feedback_timeout = std::stod(it->second);
+    }
+
     // ServoJ cmdT must match the period at which write() is called, otherwise the
     // controller interpolates each target over the wrong time (stop-and-go motion).
     // <param name="servoj_cmd_period"> (s) > 1/rw_rate > the period passed to write().
@@ -165,6 +174,18 @@ hardware_interface::CallbackReturn FairinoHardwareInterface::_activate()
     }else{
         RCLCPP_INFO(rclcpp::get_logger("FairinoHardwareInterface"), "机械臂SDK连接成功！");
     }
+    if(!_expected_robot.empty()){
+        char model[64] = {0}, web[64] = {0}, controller[64] = {0};
+        returncode = _ptr_robot->GetSoftwareVersion(model, web, controller);
+        if(returncode != 0 || std::string(model).find(_expected_robot) == std::string::npos){
+            RCLCPP_ERROR(rclcpp::get_logger("FairinoHardwareInterface"),
+                         "Wrong robot: expected \"%s\", the controller reports \"%s\" (%s), code %d",
+                         _expected_robot.c_str(), model, web, returncode);
+            _shutdown_robot();
+            return hardware_interface::CallbackReturn::ERROR;
+        }
+        RCLCPP_INFO(rclcpp::get_logger("FairinoHardwareInterface"), "Robot: %s, software %s", model, web);
+    }
     //做第一步的工作，读取当前状态数据
     JointPos jntpos;
     returncode = _ptr_robot->GetActualJointPosDegree(0,&jntpos);
@@ -186,6 +207,8 @@ hardware_interface::CallbackReturn FairinoHardwareInterface::_activate()
             return hardware_interface::CallbackReturn::ERROR;
         }
         _servo_started = true;
+        _last_frame = -1;
+        _last_frame_time = std::chrono::steady_clock::now();
         RCLCPP_INFO(rclcpp::get_logger("FairinoHardwareInterface"),"初始指令位置: %f,%f,%f,%f,%f,%f",_jnt_position_command[0],\
         _jnt_position_command[1],_jnt_position_command[2],_jnt_position_command[3],_jnt_position_command[4],_jnt_position_command[5]);    
         RCLCPP_INFO(rclcpp::get_logger("FairinoHardwareInterface"), "机械臂硬件启动成功!");
@@ -235,26 +258,57 @@ void FairinoHardwareInterface::_shutdown_robot()
 
 
 
+void FairinoHardwareInterface::_stop_after_fault()
+{
+    // Same connection on purpose: the controller accepts one client and reconnecting is not recovery.
+    try{
+        if(_servo_started){
+            _ptr_robot->ServoMoveEnd();
+            _servo_started = false;
+        }
+        int code = _ptr_robot->StopMotion();
+        RCLCPP_ERROR(rclcpp::get_logger("FairinoHardwareInterface"), "StopMotion after fault returned %d", code);
+    }catch(...){
+        RCLCPP_ERROR(rclcpp::get_logger("FairinoHardwareInterface"), "SDK exception while stopping after a fault");
+    }
+}
+
 hardware_interface::return_type FairinoHardwareInterface::read(const rclcpp::Time& time,const rclcpp::Duration& period)
 {//从RTDE反馈数据中获取所需的位置，速度和扭矩信息
-    JointPos state_data;
+    // One packet gives the joints, the controller's faults and the packet counter. The
+    // counter is the only proof of new measurements: the SDK keeps returning the last
+    // packet when the controller has stopped sending.
+    ROBOT_STATE_PKG pkg;
     error_t returncode;
     try{
-        returncode = _ptr_robot->GetActualJointPosDegree(1,&state_data);
+        returncode = _ptr_robot->GetRobotRealTimeState(&pkg);
     }catch(...){
         RCLCPP_ERROR(rclcpp::get_logger("FairinoHardwareInterface"), "SDK exception in read()");
+        _stop_after_fault();
         return hardware_interface::return_type::ERROR;
     }
-    if(returncode == 0){
-        for(int i=0;i<6;i++){
-            _jnt_position_state[i] = state_data.jPos[i]/180.0*M_PI;//注意单位转换，moveit统一用弧度
-            //_jnt_torque_state[i] = state_data.jt_cur_tor[i];//注意单位转换
-        }
-    }else{
-        // this used to be a bare expression (no return): stale positions were reported as current
-        RCLCPP_ERROR_THROTTLE(rclcpp::get_logger("FairinoHardwareInterface"), *rclcpp::Clock::make_shared(),
-                              1000, "GetActualJointPosDegree failed: %d", returncode);
+    if(returncode != 0){
+        RCLCPP_ERROR(rclcpp::get_logger("FairinoHardwareInterface"), "GetRobotRealTimeState failed: %d", returncode);
+        _stop_after_fault();
         return hardware_interface::return_type::ERROR;
+    }
+    const auto now = std::chrono::steady_clock::now();
+    if(pkg.frame_cnt != _last_frame){
+        _last_frame = pkg.frame_cnt;
+        _last_frame_time = now;
+    }else if(std::chrono::duration<double>(now - _last_frame_time).count() > _feedback_timeout){
+        RCLCPP_ERROR(rclcpp::get_logger("FairinoHardwareInterface"), "No new robot state for %.3f s: stopping", _feedback_timeout);
+        _stop_after_fault();
+        return hardware_interface::return_type::ERROR;
+    }
+    if(pkg.main_code != 0 || pkg.EmergencyStop != 0){
+        RCLCPP_ERROR(rclcpp::get_logger("FairinoHardwareInterface"), "Controller fault %d/%d, emergency stop %d: stopping",
+                     pkg.main_code, pkg.sub_code, pkg.EmergencyStop);
+        _stop_after_fault();
+        return hardware_interface::return_type::ERROR;
+    }
+    for(int i=0;i<6;i++){
+        _jnt_position_state[i] = pkg.jt_cur_pos[i]/180.0*M_PI;//注意单位转换，moveit统一用弧度
     }
     //RCLCPP_INFO(rclcpp::get_logger("FairinoHardwareInterface"), "System successfully read: %f,%f,%f,%f,%f,%f",_jnt_position_state[0],\
     _jnt_position_state[1],_jnt_position_state[2],_jnt_position_state[3],_jnt_position_state[4],_jnt_position_state[5]);
@@ -285,10 +339,16 @@ hardware_interface::return_type FairinoHardwareInterface::write(const rclcpp::Ti
             returncode = _ptr_robot->ServoJ(&cmd,&extcmd,0,0,static_cast<float>(cmdT),0,0);
         }catch(...){
             RCLCPP_ERROR(rclcpp::get_logger("FairinoHardwareInterface"), "SDK exception in ServoJ");
+            _stop_after_fault();
             return hardware_interface::return_type::ERROR;
         }
         if(returncode != 0){
-            RCLCPP_INFO(rclcpp::get_logger("FairinoHardwareInterface"), "ServoJ指令下发错误,错误码:%d",returncode);
+            // One rejected setpoint faults the hardware: no retry and no silent success.
+            // controller_manager then deactivates the controllers; stop the arm here because
+            // returning ERROR does not by itself stop it.
+            RCLCPP_ERROR(rclcpp::get_logger("FairinoHardwareInterface"), "ServoJ rejected, error code %d: stopping", returncode);
+            _stop_after_fault();
+            return hardware_interface::return_type::ERROR;
         }
     }else if(_control_mode == 1){//扭矩控制模式
         if (std::any_of(&_jnt_torque_command[0], &_jnt_torque_command[6],\
