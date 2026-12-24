@@ -25,9 +25,11 @@ JOBS="$(nproc)"
 
 FRCOBOT_URL="https://github.com/RoboJobs/frcobot_ros2.git"
 FRCOBOT_BRANCH="feature/fix-incompatible"
-AUBO_URL="https://github.com/AuboRobot/aubo_ros2_driver.git"
-AUBO_BRANCH="jazzy"
-AUBO_TESTED="4a1ecfdfeaeb50476d3dfcb02293e2c8544208b9"
+# RoboJobs fork of AUBO's jazzy branch: fixed aubo_i3_10 model and RViz planned-path display.
+# Cloned over SSH (its aubo_description submodule URL is SSH too): needs a GitHub SSH key.
+AUBO_URL="git@github.com:RoboJobs/aubo_ros2_driver.git"
+AUBO_BRANCH="fix/i3_10-meshes"
+AUBO_TESTED="f26b3e2f14ac86e86f4088e3a7b4ac858b00541f"
 DOBOT_URL="https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4.git"
 DOBOT_BRANCH="jazzy"
 DOBOT_TESTED="89d47c66a6e0c654dbbe6819f2291132ad0ce979"
@@ -248,7 +250,8 @@ if want fairino; then
 fi
 if want aubo; then
   clone_repo "${WS}/src/aubo_ros2_driver" "${AUBO_URL}" "${AUBO_BRANCH}" "${AUBO_TESTED}"
-  # The robot models are a git submodule; the script removes 6 unused broken mesh links in it.
+  # The robot models are a git submodule (RoboJobs fork, branch fix/i3_10-meshes). The fork
+  # already removes the 6 broken mesh links; prepare_description.py then does nothing.
   git -C "${WS}/src/aubo_ros2_driver" submodule update --init --recursive
   python3 "${WS}/src/aubo_ros2_driver/scripts/prepare_description.py"
 fi
@@ -282,8 +285,11 @@ if want aubo && [[ ! -f "${WS}/aubo_sim.launch.py" ]]; then
 
 Wraps the two launch files shipped in AUBO's aubo_ros2_driver repository (jazzy branch)
 without changing them. Arguments: aubo_type (default aubo_i3), use_fake_hardware (default
-true), robot_ip (only used when use_fake_hardware is false), launch_rviz (default true).
-MoveIt starts after a delay so the driver's controllers are up first.
+true), robot_ip (only used when use_fake_hardware is false), rviz (default true),
+update_rate (Hz, empty = driver default) and read_only (default false; real robot only:
+publish joint states, never move). Each defaults from the matching AUBO_* environment
+variable. Only MoveIt opens RViz. MoveIt starts after a delay so the driver's controllers
+are up first.
 """
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, TimerAction
@@ -299,18 +305,25 @@ def generate_launch_description():
             "aubo_type": aubo_type,
             "use_fake_hardware": LaunchConfiguration("use_fake_hardware"),
             "robot_ip": LaunchConfiguration("robot_ip"),
+            "update_rate": LaunchConfiguration("update_rate"),
+            "read_only": LaunchConfiguration("read_only"),
+            "launch_rviz": "false",
         }.items(),
     )
     moveit = IncludeLaunchDescription(
         PathJoinSubstitution([FindPackageShare("aubo_moveit_config"), "launch", "aubo_moveit.launch.py"]),
-        launch_arguments={"aubo_type": aubo_type, "launch_rviz": LaunchConfiguration("launch_rviz")}.items(),
+        launch_arguments={"aubo_type": aubo_type, "launch_rviz": LaunchConfiguration("rviz")}.items(),
     )
     return LaunchDescription([
         DeclareLaunchArgument("aubo_type", default_value=EnvironmentVariable("AUBO_TYPE", default_value="aubo_i3")),
         DeclareLaunchArgument("use_fake_hardware",
                               default_value=EnvironmentVariable("AUBO_USE_FAKE_HARDWARE", default_value="true")),
         DeclareLaunchArgument("robot_ip", default_value=EnvironmentVariable("AUBO_ROBOT_IP", default_value="127.0.0.1")),
-        DeclareLaunchArgument("launch_rviz", default_value="true"),
+        DeclareLaunchArgument("update_rate", default_value=EnvironmentVariable("AUBO_UPDATE_RATE", default_value="")),
+        DeclareLaunchArgument("read_only", default_value=EnvironmentVariable("AUBO_READ_ONLY", default_value="false")),
+        # Named "rviz", not "launch_rviz": arguments given to an included launch file stay set
+        # afterwards, so the driver's launch_rviz=false would otherwise switch off MoveIt's RViz.
+        DeclareLaunchArgument("rviz", default_value="true"),
         driver,
         TimerAction(period=8.0, actions=[moveit]),
     ])

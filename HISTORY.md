@@ -20,8 +20,9 @@ Detailed evidence for the Fairino work (logs, test data, per-finding notes) is i
 7. [Dobot Nova2 in simulation](#7-dobot-nova2-in-simulation-2026-12-23)
 8. [Fairino FR3 in simulation](#8-fairino-fr3-in-simulation-2026-12-23)
 9. [Setup guide and script](#9-setup-guide-and-script-2026-12-23)
-10. [Open items](#10-open-items)
-11. [Lessons learned](#11-lessons-learned)
+10. [AUBO i3-10: real robot with MoveIt 2](#10-aubo-i3-10-real-robot-with-moveit-2-2026-12-24)
+11. [Open items](#11-open-items)
+12. [Lessons learned](#12-lessons-learned)
 
 ## 1. Starting point (2026-12-15)
 
@@ -218,7 +219,41 @@ built everything (ros2_control 82 packages, Fairino 5, AUBO 7, Dobot 20), and FR
 and Dobot Nova2 each planned and executed a joint goal through MoveIt with SUCCESS (final error
 ≤ 0.001 rad).
 
-## 10. Open items
+## 10. AUBO i3-10: real robot with MoveIt 2 (2026-12-24)
+
+Goal: plan and move a real AUBO i3-10 with MoveIt 2, using the same setup as the simulation.
+The operator ran every real-robot step; nothing was sent to the robot during development.
+- The driver connected on the first try, but RViz drew the arm about 1000 times too large and
+  jumbled. Cause: AUBO's `aubo_i3_10.urdf` uses `.3ds` visual meshes in millimetres (one link
+  spans 309.5 units, against 0.133 in the `.DAE`), and RViz reads them as metres. The
+  kinematics and the collision meshes are correct and identical to the `aubo_i3`'s. Fix: point
+  the 7 visual links to the metre-based `.DAE` files in the same folder. About 70 other AUBO
+  models use `.3ds` meshes and were not checked.
+- Using `aubo_i3` as a stand-in was rejected: same shape, but ±360° joint limits instead of
+  the i3-10's ±175°. With the fix, MoveIt keeps goals within ±175° (checked in simulation:
+  goals at 177.6°, 229° and -183° were moved to the limit).
+- `aubo_sim.launch.py` changes:
+  - Only MoveIt's RViz opens (the driver opened a second one).
+  - The top-level switch is now `rviz`: an argument passed to an included launch file stays set
+    for the rest of the launch, so the driver's `launch_rviz=false` also switched off MoveIt's
+    RViz. Scoping the driver's arguments instead broke the driver, which reads them later.
+  - New variables `AUBO_READ_ONLY` (AUBO's read-only mode: joint states only) and
+    `AUBO_UPDATE_RATE`. At the default 200 Hz the robot answered `servoJoint result=2
+    (queue full)` every 5 s; AUBO validated continuous trajectories at 100 Hz.
+- AUBO's RViz configs listened for planned paths on `move_group/display_planned_path` (MoveIt
+  publishes on `/display_planned_path`) and hid the preview robot. Fixed in `moveit.rviz` and
+  both A3 configs from the settings the operator saved in RViz.
+- Forks, cloned over SSH, branch `fix/i3_10-meshes` in both:
+  - [RoboJobs/aubo_description](https://github.com/RoboJobs/aubo_description) `2a0962d`: the
+    i3-10 mesh fix, the 6 broken `aubo_i10HL` links removed, generated `urdf/*.urdf.xacro`
+    ignored.
+  - [RoboJobs/aubo_ros2_driver](https://github.com/RoboJobs/aubo_ros2_driver) `f26b3e2`:
+    submodule pointed at the description fork (tracking its branch), RViz fix.
+  - `setup_workspace.sh` clones the driver fork, pinned to `f26b3e2`.
+- Result: with `AUBO_READ_ONLY=false` and `AUBO_UPDATE_RATE=100`, MoveIt planned and executed
+  motions on the real robot.
+
+## 11. Open items
 
 Fairino:
 - V5.0 FR5 model (kinematics and collision meshes) with the controller's calibration; the
@@ -240,9 +275,12 @@ Camera trajectories:
 - Collision checking in the planner; reference trajectories and deviation limits in the
   prototype; playing planned trajectories on the robot.
 
-AUBO and Dobot: real robots not tested.
+AUBO: URDF calibration (`use_calibrated:=true`) not done; other `.3ds`-mesh models not
+checked; the fixes are only in the RoboJobs forks, not offered to AUBO.
 
-## 11. Lessons learned
+Dobot: real robot not tested.
+
+## 12. Lessons learned
 
 - **Test with a fake controller and the simulator first.** Most driver bugs were found offline;
   the real robot was only used for staged, operator-run tests.
@@ -253,6 +291,8 @@ AUBO and Dobot: real robots not tested.
   build passes `--cmake-args`.
 - **MoveIt-generated configs need acceleration limits on Jazzy**, or every plan fails at the
   timing step.
+- **Check the robot model in RViz before moving a real robot**, in a read-only mode if the
+  driver has one: vendor models can be wrong even when the driver works.
 - **Run one robot stack per ROS domain**, and keep discovery on localhost near real robots.
 - **For constrained, smooth camera motion, use trajectory optimisation (Drake)**; sampling
   planners with path constraints are unreliable and per-sample IK breaks joint limits.

@@ -6,7 +6,7 @@ This sets up a computer to plan and execute motions with MoveIt 2 for four arms:
 |---|---|---|---|
 | Fairino FR5 | this repository, branch `feature/fix-incompatible` | ros2_control mock hardware | tested (controller software v3.9.4) |
 | Fairino FR3 | this repository, branch `feature/fix-incompatible` | ros2_control mock hardware | not supported by the config yet |
-| AUBO i3 | [AuboRobot/aubo_ros2_driver](https://github.com/AuboRobot/aubo_ros2_driver), branch `jazzy` | ros2_control mock hardware | not tested |
+| AUBO i3, i3-10 | [RoboJobs/aubo_ros2_driver](https://github.com/RoboJobs/aubo_ros2_driver) (fork of AUBO's `jazzy`), branch `fix/i3_10-meshes` | ros2_control mock hardware | i3-10 tested |
 | Dobot Nova2 | [Dobot-Arm/DOBOT_6Axis_ROS2_V4](https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4), branch `jazzy` | ros2_control mock hardware, or Dobot's fake server | not tested |
 
 What was done and tested, and why, is in [HISTORY.md](HISTORY.md).
@@ -19,6 +19,8 @@ What was done and tested, and why, is in [HISTORY.md](HISTORY.md).
 - A user with sudo (apt and `rosdep init` only).
 - About 15 GB of disk and an internet connection. The AUBO build downloads AUBO's C++ SDK
   from `download.aubo-robotics.cn`.
+- For AUBO: a GitHub SSH key (`ssh -T git@github.com` works). The AUBO fork and its
+  `aubo_description` submodule are cloned over SSH.
 
 ## Automated setup
 
@@ -111,17 +113,24 @@ plugins link against it.
 ```bash
 mkdir -p ~/ros2_ws/src && cd ~/ros2_ws/src
 git clone --branch feature/fix-incompatible https://github.com/RoboJobs/frcobot_ros2.git
-git clone --branch jazzy https://github.com/AuboRobot/aubo_ros2_driver.git
+git clone --branch fix/i3_10-meshes git@github.com:RoboJobs/aubo_ros2_driver.git
 git clone --branch jazzy https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4.git
 cd ~/ros2_ws
 git -C src/aubo_ros2_driver submodule update --init --recursive    # AUBO robot models
 python3 src/aubo_ros2_driver/scripts/prepare_description.py         # AUBO's own step
 ```
 
-- The AUBO and Dobot `main` branches are for ROS 2 Humble. Use `jazzy`.
-- `prepare_description.py` is part of AUBO's install steps. It deletes 6 unused, broken mesh
-  links in the model submodule (they break `--symlink-install`). Afterwards git shows them as
-  deleted inside `aubo_description`; that is expected.
+- The AUBO and Dobot `main` branches are for ROS 2 Humble. Use `jazzy` for Dobot. For AUBO use
+  the RoboJobs fork: its branch `fix/i3_10-meshes` is AUBO's `jazzy` plus
+  - the robot models from the fork
+    [RoboJobs/aubo_description](https://github.com/RoboJobs/aubo_description), branch
+    `fix/i3_10-meshes`. It fixes `aubo_i3_10`, whose visual meshes are in millimetres and showed
+    1000 times too large in RViz, and removes 6 broken mesh links;
+  - RViz configs that show the planned motion when you click Plan.
+- `prepare_description.py` is part of AUBO's install steps. With the fork it has nothing left
+  to delete; it is harmless to run.
+- The submodule follows branch `fix/i3_10-meshes`: `git submodule update --remote` moves it to
+  the newest commit there; a plain `git submodule update` uses the commit the driver records.
 
 ### 5. System dependencies
 
@@ -164,9 +173,22 @@ which were not fixed. Keep `--base-paths` and the package selection, or add an e
 ### 7. AUBO single-command launch (optional)
 
 AUBO ships the driver and MoveIt as two launch files. `setup_workspace.sh` writes
-`~/ros2_ws/aubo_sim.launch.py`, which starts both from one command and reads the
-`AUBO_TYPE`, `AUBO_USE_FAKE_HARDWARE` and `AUBO_ROBOT_IP` environment variables. Its source is
-in the script; without it, use the two-terminal commands below.
+`~/ros2_ws/aubo_sim.launch.py`, which starts both from one command. It reads these
+environment variables:
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `AUBO_TYPE` | `aubo_i3` | robot model (URDF name in `aubo_description/urdf`) |
+| `AUBO_USE_FAKE_HARDWARE` | `true` | `false` for a real robot |
+| `AUBO_ROBOT_IP` | `127.0.0.1` | controller IP (real robot only) |
+| `AUBO_READ_ONLY` | `false` | `true`: show the real robot's joint angles only, never move it |
+| `AUBO_UPDATE_RATE` | driver default (200) | control rate in Hz; use `100` on a real robot |
+
+Only MoveIt's RViz is opened; pass `rviz:=false` for none. Its source is in the script; without
+it, use the two-terminal commands below.
+
+Other AUBO models that use `.3ds` meshes probably have the same 1000-times problem as
+`aubo_i3_10` had; only `aubo_i3_10` was fixed (in the `aubo_description` fork) and checked.
 
 ## Running
 
@@ -236,9 +258,34 @@ ros2 launch aubo_moveit_config aubo_moveit.launch.py aubo_type:=aubo_i3
 ```
 
 Planning group `manipulator`. Other models: `aubo_i3_10`, `aubo_i3H`, `aubo_i5` ... (the URDF
-names in `aubo_description/urdf`). For a real AUBO: `AUBO_USE_FAKE_HARDWARE=false`,
-`AUBO_ROBOT_IP=<controller IP>`; AUBO recommends their URDF calibration first
-(`use_calibrated:=true`, see AUBO's README). Not tested.
+names in `aubo_description/urdf`).
+
+### Real AUBO i3-10
+
+Tested on a real i3-10 (2026-12-24): MoveIt planned and moved the robot.
+
+```bash
+export AUBO_TYPE=aubo_i3_10
+export AUBO_USE_FAKE_HARDWARE=false
+export AUBO_ROBOT_IP=<controller IP>
+export AUBO_UPDATE_RATE=100
+export AUBO_READ_ONLY=true     # first run: check the model matches the robot; then false
+ros2 launch ~/ros2_ws/aubo_sim.launch.py 2>&1 | tee -i ~/aubo_real.log
+```
+
+- With `AUBO_READ_ONLY=true` the trajectory controller is not loaded, so Execute fails with
+  "Action client not connected to action server". Set it to `false` and restart to move.
+- The robot must be powered on with brakes released: the driver activates the trajectory
+  controller only when the robot reports Running (`Activated controllers: ...
+  joint_trajectory_controller` in the log).
+- `AUBO_UPDATE_RATE=100`: at the default 200 Hz the robot rejects targets
+  (`servoJoint result=2 (queue full)`); AUBO validated continuous trajectories at 100 Hz.
+- MoveIt keeps goals inside the URDF joint limits (±175° on the i3-10): a goal beyond them is
+  moved to the limit and still reported as success.
+- AUBO recommends their URDF calibration for real robots (`use_calibrated:=true`, see AUBO's
+  README); not done here.
+- Click Plan to see the planned motion (a purple copy of the arm) before Execute. The fork's
+  RViz config does this; AUBO's original listens on the wrong topic and hides the preview.
 
 ### Dobot Nova2
 
@@ -277,6 +324,9 @@ Learned on an FR5 with controller software v3.9.4 (details in
 
 | Problem | Cause and fix |
 |---|---|
+| AUBO i3-10 drawn huge and jumbled in RViz | AUBO's original `aubo_description`: use the RoboJobs forks (step 4) and rebuild `aubo_description` |
+| AUBO: RViz doesn't show the planned motion | AUBO's original RViz config: use the fork, or in MotionPlanning → Planned Path set Trajectory Topic to `display_planned_path` and tick Show Robot Visual |
+| AUBO: Execute fails, "Action client not connected" | `AUBO_READ_ONLY=true`, or the robot is not Running yet |
 | `No module named 'catkin_pkg'` / `urllib` during a build | wrong Python: see step 2 and keep `-DPython3_EXECUTABLE=/usr/bin/python3` in any `--cmake-args` |
 | `gz_ros2_control`: could not find `gz-sim8` | source `/opt/ros/jazzy/setup.bash` again (or open a new terminal) after `rosdep install` |
 | `aubo_gazebo` fails to build | needs Gazebo Classic: use `--packages-skip aubo_gazebo` or add `COLCON_IGNORE` to it |
