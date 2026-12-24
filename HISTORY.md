@@ -243,12 +243,15 @@ The operator ran every real-robot step; nothing was sent to the robot during dev
 - AUBO's RViz configs listened for planned paths on `move_group/display_planned_path` (MoveIt
   publishes on `/display_planned_path`) and hid the preview robot. Fixed in `moveit.rviz` and
   both A3 configs from the settings the operator saved in RViz.
-- Forks, cloned over SSH, branch `fix/i3_10-meshes` in both:
-  - [RoboJobs/aubo_description](https://github.com/RoboJobs/aubo_description) `2a0962d`: the
+- Forks, cloned over SSH:
+  - [RoboJobs/aubo_description](https://github.com/RoboJobs/aubo_description), branch
+    `fix/i3_10-meshes`, `2a0962d`: the
     i3-10 mesh fix, the 6 broken `aubo_i10HL` links removed, generated `urdf/*.urdf.xacro`
     ignored.
   - [RoboJobs/aubo_ros2_driver](https://github.com/RoboJobs/aubo_ros2_driver) `f26b3e2`:
-    submodule pointed at the description fork (tracking its branch), RViz fix.
+    submodule pointed at the description fork (tracking its branch), RViz fix. Made on branch
+    `fix/i3_10-meshes`, then fast-forwarded into the fork's `jazzy`, which stays one commit
+    ahead of AUBO's.
   - `setup_workspace.sh` clones the driver fork, pinned to `f26b3e2`.
 - Result: with `AUBO_READ_ONLY=false` and `AUBO_UPDATE_RATE=100`, MoveIt planned and executed
   motions on the real robot.

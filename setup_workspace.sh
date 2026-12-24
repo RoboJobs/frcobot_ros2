@@ -25,10 +25,10 @@ JOBS="$(nproc)"
 
 FRCOBOT_URL="https://github.com/RoboJobs/frcobot_ros2.git"
 FRCOBOT_BRANCH="feature/fix-incompatible"
-# RoboJobs fork of AUBO's jazzy branch: fixed aubo_i3_10 model and RViz planned-path display.
+# RoboJobs fork, branch jazzy (AUBO's jazzy plus one commit): fixed aubo_i3_10 model and RViz planned-path display.
 # Cloned over SSH (its aubo_description submodule URL is SSH too): needs a GitHub SSH key.
 AUBO_URL="git@github.com:RoboJobs/aubo_ros2_driver.git"
-AUBO_BRANCH="fix/i3_10-meshes"
+AUBO_BRANCH="jazzy"
 AUBO_TESTED="f26b3e2f14ac86e86f4088e3a7b4ac858b00541f"
 DOBOT_URL="https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4.git"
 DOBOT_BRANCH="jazzy"
@@ -250,8 +250,9 @@ if want fairino; then
 fi
 if want aubo; then
   clone_repo "${WS}/src/aubo_ros2_driver" "${AUBO_URL}" "${AUBO_BRANCH}" "${AUBO_TESTED}"
-  # The robot models are a git submodule (RoboJobs fork, branch fix/i3_10-meshes). The fork
-  # already removes the 6 broken mesh links; prepare_description.py then does nothing.
+  # The robot models are a git submodule (RoboJobs aubo_description fork, branch
+  # fix/i3_10-meshes). It already removes the 6 broken mesh links, so
+  # prepare_description.py has nothing left to do.
   git -C "${WS}/src/aubo_ros2_driver" submodule update --init --recursive
   python3 "${WS}/src/aubo_ros2_driver/scripts/prepare_description.py"
 fi

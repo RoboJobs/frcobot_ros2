@@ -6,7 +6,7 @@ This sets up a computer to plan and execute motions with MoveIt 2 for four arms:
 |---|---|---|---|
 | Fairino FR5 | this repository, branch `feature/fix-incompatible` | ros2_control mock hardware | tested (controller software v3.9.4) |
 | Fairino FR3 | this repository, branch `feature/fix-incompatible` | ros2_control mock hardware | not supported by the config yet |
-| AUBO i3, i3-10 | [RoboJobs/aubo_ros2_driver](https://github.com/RoboJobs/aubo_ros2_driver) (fork of AUBO's `jazzy`), branch `fix/i3_10-meshes` | ros2_control mock hardware | i3-10 tested |
+| AUBO i3, i3-10 | [RoboJobs/aubo_ros2_driver](https://github.com/RoboJobs/aubo_ros2_driver) (fork of AUBO's), branch `jazzy` | ros2_control mock hardware | i3-10 tested |
 | Dobot Nova2 | [Dobot-Arm/DOBOT_6Axis_ROS2_V4](https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4), branch `jazzy` | ros2_control mock hardware, or Dobot's fake server | not tested |
 
 What was done and tested, and why, is in [HISTORY.md](HISTORY.md).
@@ -113,7 +113,7 @@ plugins link against it.
 ```bash
 mkdir -p ~/ros2_ws/src && cd ~/ros2_ws/src
 git clone --branch feature/fix-incompatible https://github.com/RoboJobs/frcobot_ros2.git
-git clone --branch fix/i3_10-meshes git@github.com:RoboJobs/aubo_ros2_driver.git
+git clone --branch jazzy git@github.com:RoboJobs/aubo_ros2_driver.git
 git clone --branch jazzy https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4.git
 cd ~/ros2_ws
 git -C src/aubo_ros2_driver submodule update --init --recursive    # AUBO robot models
@@ -121,7 +121,7 @@ python3 src/aubo_ros2_driver/scripts/prepare_description.py         # AUBO's own
 ```
 
 - The AUBO and Dobot `main` branches are for ROS 2 Humble. Use `jazzy` for Dobot. For AUBO use
-  the RoboJobs fork: its branch `fix/i3_10-meshes` is AUBO's `jazzy` plus
+  the RoboJobs fork: its `jazzy` is AUBO's `jazzy` plus one commit with
   - the robot models from the fork
     [RoboJobs/aubo_description](https://github.com/RoboJobs/aubo_description), branch
     `fix/i3_10-meshes`. It fixes `aubo_i3_10`, whose visual meshes are in millimetres and showed
@@ -129,7 +129,7 @@ python3 src/aubo_ros2_driver/scripts/prepare_description.py         # AUBO's own
   - RViz configs that show the planned motion when you click Plan.
 - `prepare_description.py` is part of AUBO's install steps. With the fork it has nothing left
   to delete; it is harmless to run.
-- The submodule follows branch `fix/i3_10-meshes`: `git submodule update --remote` moves it to
+- The `aubo_description` submodule follows its branch `fix/i3_10-meshes`: `git submodule update --remote` moves it to
   the newest commit there; a plain `git submodule update` uses the commit the driver records.
 
 ### 5. System dependencies
