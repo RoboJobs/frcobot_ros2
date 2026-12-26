@@ -1,12 +1,22 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-    <xacro:macro name="fairino5_v6_robot_ros2_control" params="name initial_positions_file">
+    <xacro:macro name="fairino5_v6_robot_ros2_control" params="name initial_positions_file use_fake_hardware:=true fairino_plugin:=fairino_hardware_v3_9_4/FairinoHardwareInterface controller_ip:=192.168.58.2">
         <xacro:property name="initial_positions" value="${load_yaml(initial_positions_file)['initial_positions']}"/>
 
         <ros2_control name="${name}" type="system">
             <hardware>
-                <!-- By default, set up controllers for simulation. This won't work on real hardware -->
-                <plugin>mock_components/GenericSystem</plugin>
+                <xacro:if value="${use_fake_hardware}">
+                    <!-- Default: simulated joints, no controller connection -->
+                    <plugin>mock_components/GenericSystem</plugin>
+                </xacro:if>
+                <xacro:unless value="${use_fake_hardware}">
+                    <!-- Fairino controller through the SDK (ServoJ at the controller_manager update rate).
+                         Use the version-specific name: every fairino_hardware_v* package exports the
+                         legacy name fairino_hardware/FairinoHardwareInterface, so which one loads is
+                         arbitrary. -->
+                    <plugin>${fairino_plugin}</plugin>
+                    <param name="controller_ip">${controller_ip}</param>
+                </xacro:unless>
             </hardware>
             <joint name="j1">
                 <command_interface name="position"/>

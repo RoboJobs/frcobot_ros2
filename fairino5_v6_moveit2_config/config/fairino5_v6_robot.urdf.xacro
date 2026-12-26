@@ -1,6 +1,9 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="fairino5_v6_robot">
     <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
+    <xacro:arg name="use_fake_hardware" default="true" />
+    <xacro:arg name="fairino_plugin" default="fairino_hardware_v3_9_4/FairinoHardwareInterface" />
+    <xacro:arg name="controller_ip" default="192.168.58.2" />
 
     <!-- Import fairino5_v6_robot urdf file -->
     <xacro:include filename="$(find fairino_description)/urdf/fairino5_v6.urdf" />
@@ -9,6 +12,8 @@
     <xacro:include filename="fairino5_v6_robot.ros2_control.xacro" />
 
 
-    <xacro:fairino5_v6_robot_ros2_control name="FakeSystem" initial_positions_file="$(arg initial_positions_file)"/>
+    <xacro:fairino5_v6_robot_ros2_control name="FairinoSystem" initial_positions_file="$(arg initial_positions_file)"
+        use_fake_hardware="$(arg use_fake_hardware)" fairino_plugin="$(arg fairino_plugin)"
+        controller_ip="$(arg controller_ip)"/>
 
 </robot>

@@ -80,7 +80,7 @@ typedef enum _msg_id{
  */
 robot_version_thread::robot_version_thread(const std::string node_name):rclcpp::Node(node_name){
     using namespace std::chrono_literals;
-    _controller_ip = CONTROLLER_IP;//控制器默认ip地址
+    _controller_ip = fairino_controller_ip();//控制器默认ip地址
     RCLCPP_INFO(rclcpp::get_logger(LOGGER_NAME),msgout[msg_id(create_state_feedback)]);
 
     // 重连期间对端会一次性连接服务端并订阅话题，因此先创建占位服务端与发布者，
@@ -345,6 +345,12 @@ void robot_version_thread::_state_recv_callback(){
             return;
         }
 
+        // Testing override: run a specific package regardless of the reported version
+        if (const char* force = std::getenv("FAIRINO_HW_VERSION"); force && *force) {
+            RCLCPP_WARN(rclcpp::get_logger(LOGGER_NAME),
+                        "FAIRINO_HW_VERSION=%s overrides controller version %s", force, ver.c_str());
+            ver = force;
+        }
         for (auto &c : ver) if (c == '.') c = '_';    // v3_8_2
         std::string pkg = "fairino_hardware_" + ver;  // fairino_hardware_v3_8_2
 
@@ -454,6 +460,9 @@ void robot_version_thread::_state_recv_callback(){
                     "export LD_LIBRARY_PATH=" + libdir + ":$LD_LIBRARY_PATH ; "
                     "trap \"kill $(jobs -p)\" SIGINT; "  // 捕获 SIGINT 并关闭后台进程
                     "ros2 run " + pkg + " ros2_cmd_server &";  // 后台运行 ros2_cmd_server
+            // std::system() 使用 /bin/sh(dash)，不支持 source / trap SIGINT，需用 bash 执行
+            // std::system() runs /bin/sh (dash on Ubuntu), which lacks `source` and `trap SIGINT`
+            cmd = "bash -c '" + cmd + "'";
 
             // 阻塞运行
             std::thread([cmd]() {

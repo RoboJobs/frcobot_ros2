@@ -1,0 +1,127 @@
+{"cmd": "GetVersion", "args": "", "cat": "local", "result": "0,fairino_hardware:V3.0.0", "dt": 3.94, "server": "alive", "t": 1797516477.727}
+{"cmd": "GetMsgVersion", "args": "", "cat": "local", "result": "0,fairino_msgs:V3.0.4", "dt": 0.002, "server": "alive", "t": 1797516477.93}
+{"cmd": "JNTPoint", "args": "1,0,-90,90,-90,-90,0", "cat": "local", "result": "0", "dt": 0.002, "server": "alive", "t": 1797516478.133}
+{"cmd": "CARTPoint", "args": "1,-100,-300,300,180,0,0", "cat": "local", "result": "0", "dt": 0.002, "server": "alive", "t": 1797516478.335}
+{"cmd": "GET", "args": "JNT,1", "cat": "local", "result": "0.000000,-90.000000,90.000000,-90.000000,-90.000000,0.000000", "dt": 0.002, "server": "alive", "t": 1797516478.538}
+{"cmd": "GET", "args": "CART,1", "cat": "local", "result": "-100.000000,-300.000000,300.000000,180.000000,0.000000,0.000000", "dt": 0.002, "server": "alive", "t": 1797516478.741}
+{"cmd": "GetRobotVersion", "args": "", "cat": "read", "result": "0,robot:v3.9.1", "dt": 0.004, "server": "alive", "t": 1797516478.945}
+{"cmd": "GetControllerVersion", "args": "", "cat": "read", "result": "0,robot_controller:V3.9.5-LX", "dt": 0.005, "server": "alive", "t": 1797516479.15}
+{"cmd": "GetErrorCode", "args": "", "cat": "read", "result": "0,0", "dt": 0.002, "server": "alive", "t": 1797516479.353}
+{"cmd": "GetWeldingBreakOffState", "args": "", "cat": "read", "result": "0,0,0", "dt": 0.002, "server": "alive", "t": 1797516479.556}
+{"cmd": "GetTCPOffset", "args": "0", "cat": "read", "result": "0,-282.000000,-282.000000,-40.000000,90.000000,0.000000,-45.000000", "dt": 0.006, "server": "alive", "t": 1797516479.762}
+{"cmd": "GetDHCompensation", "args": "", "cat": "read", "result": "0,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000", "dt": 0.004, "server": "alive", "t": 1797516479.966}
+{"cmd": "GetLuaList", "args": "", "cat": "read", "result": "test.lua,", "dt": 0.001, "server": "alive", "t": 1797516480.168}
+{"cmd": "GetDIConfig", "args": "", "cat": "read", "result": "-4,-1476390856,30604,-1476383920,30604,-142626304,30604,-1476383728,30604", "dt": 0.002, "server": "alive", "t": 1797516480.37}
+{"cmd": "GetDOConfig", "args": "", "cat": "read", "result": "-4,-1543500520,30604,-1543492960,30604,-285302272,30604,-1543492768,30604", "dt": 0.001, "server": "alive", "t": 1797516480.571}
+{"cmd": "GetToolDIConfig", "args": "", "cat": "read", "result": "-4,610777632,30605", "dt": 0.001, "server": "alive", "t": 1797516480.772}
+{"cmd": "GetDIConfigLevel", "args": "", "cat": "read", "result": "-4,-1275063560,30604,-1275056560,30604,-226553344,30604,-1275056368,30604", "dt": 0.001, "server": "alive", "t": 1797516480.973}
+{"cmd": "GetDOConfigLevel", "args": "", "cat": "read", "result": "-4,-671084664,30604,-671072912,30604,-176197120,30604,-671072720,30604", "dt": 0.001, "server": "alive", "t": 1797516481.174}
+{"cmd": "GetToolDIConfigLevel", "args": "", "cat": "read", "result": "-4,610777632,30605", "dt": 0.001, "server": "alive", "t": 1797516481.375}
+{"cmd": "GetStandardDILevel", "args": "", "cat": "read", "result": "-4,-1409282008,30604,-1409274560,30604,-243338752,30604,-1409274368,30604", "dt": 0.002, "server": "alive", "t": 1797516481.577}
+{"cmd": "GetStandardDOLevel", "args": "", "cat": "read", "result": "-4,-939520568,30604,-939513504,30604,-184589824,30604,-939513312,30604", "dt": 0.001, "server": "alive", "t": 1797516481.778}
+{"cmd": "WeldingGetCheckArcInterruptionParam", "args": "", "cat": "read", "result": "0,0,20", "dt": 0.001, "server": "alive", "t": 1797516481.98}
+{"cmd": "WeldingGetReWeldAfterBreakOffParam", "args": "", "cat": "read", "result": "0,0,5.000000,10.000000,0", "dt": 0.001, "server": "alive", "t": 1797516482.181}
+{"cmd": "WeldingGetCurrentRelation", "args": "", "cat": "read", "result": "0,0.000000,400.000000,0.000000,10.000000,0", "dt": 0.001, "server": "alive", "t": 1797516482.382}
+{"cmd": "WeldingGetVoltageRelation", "args": "", "cat": "read", "result": "0,0.000000,400.000000,0.000000,10.000000,1", "dt": 0.001, "server": "alive", "t": 1797516482.583}
+{"cmd": "GetExDevProtocol", "args": "", "cat": "read", "result": "0,30604", "dt": 0.001, "server": "alive", "t": 1797516482.784}
+{"cmd": "AuxServoGetParam", "args": "1", "cat": "read", "result": "0,0,0,0,0,0.000000", "dt": 0.001, "server": "alive", "t": 1797516482.985}
+{"cmd": "AuxServoGetAcc", "args": "", "cat": "read", "result": "0,1000.000000,1000.000000", "dt": 0.001, "server": "alive", "t": 1797516483.186}
+{"cmd": "AuxServoGetEmergencyStopAcc", "args": "", "cat": "read", "result": "0,3000.000000,3000.000000", "dt": 0.001, "server": "alive", "t": 1797516483.388}
+{"cmd": "ExtDevGetUDPComParam", "args": "", "cat": "read", "result": "0,2021,2,50,5,50,1,2,5,0,0", "dt": 0.002, "server": "alive", "t": 1797516483.589}
+{"cmd": "GetCtrlOpenLUAName", "args": "", "cat": "read", "result": "0,,,,", "dt": 0.001, "server": "alive", "t": 1797516483.791}
+{"cmd": "ExtAxisGetCoord", "args": "", "cat": "read", "result": "0,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000", "dt": 0.001, "server": "alive", "t": 1797516483.992}
+{"cmd": "GetTrajectoryPointNum", "args": "", "cat": "read", "result": "0", "dt": 0.0, "server": "alive", "t": 1797516484.193}
+{"cmd": "GetInverseKin", "args": "0,-100,-300,300,180,0,0,-1", "cat": "read", "result": "0,44.281967,-111.083443,104.065849,-172.982407,-44.281967,-135.000000", "dt": 0.001, "server": "alive", "t": 1797516484.394}
+{"cmd": "SetSpeed", "args": "20", "cat": "config", "result": "0", "dt": 0.044, "server": "alive", "t": 1797516484.639}
+{"cmd": "Mode", "args": "0", "cat": "config", "result": "0", "dt": 0.001, "server": "alive", "t": 1797516484.84}
+{"cmd": "DragTeachSwitch", "args": "0", "cat": "config", "result": "0", "dt": 0.001, "server": "alive", "t": 1797516485.041}
+{"cmd": "RobotEnable", "args": "1", "cat": "config", "result": "0", "dt": 0.001, "server": "alive", "t": 1797516485.242}
+{"cmd": "ComputeTcp4", "args": "", "cat": "config", "result": "-4,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000", "dt": 0.002, "server": "alive", "t": 1797516485.443}
+{"cmd": "ComputeTool", "args": "", "cat": "config", "result": "25,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000", "dt": 0.001, "server": "alive", "t": 1797516485.645}
+{"cmd": "ComputeToolCoordWithPoints", "args": "0,0,-90,90,-90,-90,0,10,-90,90,-90,-90,0,0,-80,90,-90,-90,0,0,-90,80,-90,-90,0,0,-90,90,-80,-90,0,0,-90,90,-90,-80,0", "cat": "config", "result": "0,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000", "dt": 0.001, "server": "alive", "t": 1797516485.846}
+{"cmd": "ComputeWObjCoordWithPoints", "args": "0,-100,-300,300,180,0,0,-50,-300,300,180,0,0,-100,-250,300,180,0,0,0", "cat": "config", "result": "0,-100.000000,-300.000000,300.000000,0.000000,43.491520,71.565048", "dt": 0.001, "server": "alive", "t": 1797516486.047}
+{"cmd": "PointsOffsetEnable", "args": "0,0,0,0,0,0,0", "cat": "config", "result": "0", "dt": 0.001, "server": "alive", "t": 1797516486.248}
+{"cmd": "PointsOffsetDisable", "args": "", "cat": "config", "result": "0", "dt": 0.001, "server": "alive", "t": 1797516486.45}
+{"cmd": "ResetAllError", "args": "", "cat": "config", "result": "0", "dt": 0.001, "server": "alive", "t": 1797516486.651}
+{"cmd": "SetDO", "args": "0,0", "cat": "io", "result": "0", "dt": 0.001, "server": "alive", "t": 1797516486.852}
+{"cmd": "SetToolDO", "args": "0,0", "cat": "io", "result": "0", "dt": 0.001, "server": "alive", "t": 1797516487.053}
+{"cmd": "SetAO", "args": "0,0", "cat": "io", "result": "0", "dt": 0.001, "server": "alive", "t": 1797516487.254}
+{"cmd": "SetToolAO", "args": "0,0", "cat": "io", "result": "0", "dt": 0.001, "server": "alive", "t": 1797516487.456}
+{"cmd": "SetAuxDO", "args": "0,0", "cat": "io", "result": "116", "dt": 0.001, "server": "alive", "t": 1797516487.657}
+{"cmd": "SetAuxAO", "args": "0,0", "cat": "io", "result": "116", "dt": 0.001, "server": "alive", "t": 1797516487.858}
+{"cmd": "ScriptLoad", "args": "/fruser/test.lua", "cat": "program", "result": "144", "dt": 0.002, "server": "alive", "t": 1797516488.06}
+{"cmd": "ScriptStop", "args": "", "cat": "program", "result": "0", "dt": 0.001, "server": "alive", "t": 1797516488.261}
+{"cmd": "ScriptPause", "args": "", "cat": "program", "result": "0", "dt": 0.001, "server": "alive", "t": 1797516488.462}
+{"cmd": "ScriptResume", "args": "", "cat": "program", "result": "0", "dt": 0.001, "server": "alive", "t": 1797516488.664}
+{"cmd": "LuaDelete", "args": "nonexistent_compat_test.lua", "cat": "program", "result": "144", "dt": 0.001, "server": "alive", "t": 1797516488.865}
+{"cmd": "TrajectoryJDelete", "args": "nonexistent_compat_test.txt", "cat": "program", "result": "0", "dt": 0.001, "server": "alive", "t": 1797516489.066}
+{"cmd": "LoadTrajectoryJ", "args": "/fruser/traj/nonexistent.txt,50", "cat": "program", "result": "8", "dt": 0.002, "server": "alive", "t": 1797516489.267}
+{"cmd": "GetTrajectoryStartPose", "args": "/fruser/traj/nonexistent.txt", "cat": "program", "result": "0,0,0,0,0,0", "dt": 0.001, "server": "alive", "t": 1797516489.469}
+{"cmd": "SetTrajectoryJSpeed", "args": "50", "cat": "program", "result": "0", "dt": 0.002, "server": "alive", "t": 1797516489.671}
+{"cmd": "ResetAllError", "args": "", "cat": "motion", "result": "0", "dt": 0.001, "server": "alive", "t": 1797516489.872}
+{"cmd": "RobotEnable", "args": "1", "cat": "motion", "result": "0", "dt": 0.001, "server": "alive", "t": 1797516490.074}
+{"cmd": "Mode", "args": "0", "cat": "motion", "result": "0", "dt": 0.001, "server": "alive", "t": 1797516490.275}
+{"cmd": "SetSpeed", "args": "10", "cat": "motion", "result": "0", "dt": 0.053, "server": "alive", "t": 1797516490.528}
+{"cmd": "JNTPoint", "args": "1,0.000,0.000,0.000,0.000,0.000,0.000", "cat": "motion", "result": "0", "dt": 0.001, "server": "alive", "t": 1797516490.729}
+{"cmd": "JNTPoint", "args": "2,1.000,0.000,0.000,0.000,0.000,0.000", "cat": "motion", "result": "0", "dt": 0.001, "server": "alive", "t": 1797516490.93}
+{"cmd": "JNTPoint", "args": "3,0.500,0.500,0.000,0.000,0.000,0.000", "cat": "motion", "result": "0", "dt": 0.001, "server": "alive", "t": 1797516491.131}
+{"cmd": "MoveJ", "args": "JNT2,10,0,0", "cat": "motion", "result": "0", "dt": 0.003, "server": "alive", "t": 1797516491.333}
+{"cmd": "MoveJ", "args": "JNT1,10,0,0", "cat": "motion", "result": "0", "dt": 0.003, "server": "alive", "t": 1797516493.036}
+{"cmd": "MoveL", "args": "JNT2,10,0,0", "cat": "motion", "result": "0", "dt": 0.003, "server": "alive", "t": 1797516494.739}
+{"cmd": "MoveL", "args": "JNT1,10,0,0", "cat": "motion", "result": "0", "dt": 0.003, "server": "alive", "t": 1797516496.442}
+{"cmd": "MoveC", "args": "JNT3,JNT2,10,0,0", "cat": "motion", "result": "69", "dt": 0.002, "server": "alive", "t": 1797516498.144}
+{"cmd": "MoveJ", "args": "JNT1,10,0,0", "cat": "motion", "result": "14", "dt": 0.003, "server": "alive", "t": 1797516499.848}
+{"cmd": "SplineStart", "args": "", "cat": "motion", "result": "14", "dt": 0.001, "server": "alive", "t": 1797516501.549}
+{"cmd": "SplinePTP", "args": "JNT2,10,0,0", "cat": "motion", "result": "14", "dt": 0.001, "server": "alive", "t": 1797516503.251}
+{"cmd": "SplinePTP", "args": "JNT1,10,0,0", "cat": "motion", "result": "14", "dt": 0.003, "server": "alive", "t": 1797516504.954}
+{"cmd": "SplineEnd", "args": "", "cat": "motion", "result": "14", "dt": 0.002, "server": "alive", "t": 1797516506.656}
+{"cmd": "StartJOG", "args": "0,1,1,5,10,1", "cat": "motion", "result": "14", "dt": 0.001, "server": "alive", "t": 1797516508.357}
+{"cmd": "StopJOG", "args": "1", "cat": "motion", "result": "0", "dt": 0.001, "server": "alive", "t": 1797516508.558}
+{"cmd": "ImmStopJOG", "args": "", "cat": "motion", "result": "0", "dt": 0.001, "server": "alive", "t": 1797516508.759}
+{"cmd": "MoveJ", "args": "JNT1,10,0,0", "cat": "motion", "result": "14", "dt": 0.001, "server": "alive", "t": 1797516508.961}
+{"cmd": "ServoJ", "args": "0.000,0.000,0.000,0.000,0.000,0.000,0,0,0,0,0.008", "cat": "motion", "result": "14", "dt": 0.001, "server": "alive", "t": 1797516510.662}
+{"cmd": "ServoJ", "args": "0.000,0.000,0.000,0.000,0.000,0.000,0,0,0,0,0.008", "cat": "motion", "result": "14", "dt": 0.001, "server": "alive", "t": 1797516510.864}
+{"cmd": "StopMotion", "args": "", "cat": "motion", "result": "0", "dt": 0.001, "server": "alive", "t": 1797516511.064}
+{"cmd": "Circle", "cat": "skipped", "reason": "handler returns -1 without calling the SDK (not implemented)"}
+{"cmd": "StartJOG", "cat": "skipped", "reason": "motion; covered in the runner's motion block"}
+{"cmd": "StopJOG", "cat": "skipped", "reason": "motion; covered in the runner's motion block"}
+{"cmd": "ImmStopJOG", "cat": "skipped", "reason": "motion; covered in the runner's motion block"}
+{"cmd": "MoveJ", "cat": "skipped", "reason": "motion block"}
+{"cmd": "MoveL", "cat": "skipped", "reason": "motion block"}
+{"cmd": "MoveC", "cat": "skipped", "reason": "motion block"}
+{"cmd": "ServoJ", "cat": "skipped", "reason": "motion block"}
+{"cmd": "SplineStart", "cat": "skipped", "reason": "motion block"}
+{"cmd": "SplinePTP", "cat": "skipped", "reason": "motion block"}
+{"cmd": "SplineEnd", "cat": "skipped", "reason": "motion block"}
+{"cmd": "NewSplineStart", "cat": "skipped", "reason": "motion block"}
+{"cmd": "NewSplinePoint", "cat": "skipped", "reason": "motion block"}
+{"cmd": "NewSplineEnd", "cat": "skipped", "reason": "motion block"}
+{"cmd": "StopMotion", "cat": "skipped", "reason": "motion block"}
+{"cmd": "ScriptStart", "cat": "skipped", "reason": "would run whatever program is loaded"}
+{"cmd": "MoveTrajectoryJ", "cat": "skipped", "reason": "motion"}
+{"cmd": "ExtAxisStartJog", "cat": "skipped", "reason": "ext-axis motion"}
+{"cmd": "ExtAxisMove", "cat": "skipped", "reason": "ext-axis motion"}
+{"cmd": "ExtAxisSyncMoveJ", "cat": "skipped", "reason": "ext-axis motion"}
+{"cmd": "ExtAxisSyncMoveL", "cat": "skipped", "reason": "ext-axis motion"}
+{"cmd": "AuxServoSetTargetPos", "cat": "skipped", "reason": "aux servo motion"}
+{"cmd": "AuxServoSetTargetSpeed", "cat": "skipped", "reason": "aux servo motion"}
+{"cmd": "AuxServoSetTargetTorque", "cat": "skipped", "reason": "aux servo motion"}
+{"cmd": "AuxServoHoming", "cat": "skipped", "reason": "aux servo motion"}
+{"cmd": "TractorHoming", "cat": "skipped", "reason": "tractor motion"}
+{"cmd": "TractorMoveL", "cat": "skipped", "reason": "tractor motion"}
+{"cmd": "TractorMoveC", "cat": "skipped", "reason": "tractor motion"}
+{"cmd": "ARCStart", "cat": "skipped", "reason": "welding arc"}
+{"cmd": "ARCEnd", "cat": "skipped", "reason": "welding arc"}
+{"cmd": "WeldingStartReWeldAfterBreakOff", "cat": "skipped", "reason": "welding motion"}
+{"cmd": "WeldingAbortWeldAfterBreakOff", "cat": "skipped", "reason": "welding state change"}
+{"cmd": "PhotoelectricSensorTCPCalibration", "cat": "skipped", "reason": "runs a Lua calibration with motion"}
+{"cmd": "LuaDownLoad", "cat": "skipped", "reason": "writes a local file from the controller"}
+{"cmd": "LuaUpload", "cat": "skipped", "reason": "needs a local file"}
+{"cmd": "TrajectoryJUpLoad", "cat": "skipped", "reason": "needs a local file"}
+{"cmd": "OpenLuaDownload", "cat": "skipped", "reason": "writes a local file"}
+{"cmd": "OpenLuaUpload", "cat": "skipped", "reason": "needs a local file"}
+{"cmd": "OpenLuaDelete", "cat": "skipped", "reason": "deletes controller files"}
+{"cmd": "AllOpenLuaDelete", "cat": "skipped", "reason": "deletes all open-protocol Lua files"}
+{"cmd": "LoadCtrlOpenLUA", "cat": "skipped", "reason": "starts an open-protocol driver"}
+{"cmd": "ExtAxisParamConfig", "cat": "skipped", "reason": "ext-axis config"}
+{"ev": "server_exit", "rc": 0}

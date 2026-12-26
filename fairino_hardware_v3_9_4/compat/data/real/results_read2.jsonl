@@ -1,0 +1,77 @@
+{"ev": "idle", "seconds": 60.0, "trouble": [], "server": "alive"}
+{"cmd": "GetVersion", "args": "", "cat": "local", "result": "0,fairino_hardware:V3.0.0", "dt": 0.003, "server": "alive", "t": 1797521435.494}
+{"cmd": "GetMsgVersion", "args": "", "cat": "local", "result": "0,fairino_msgs:V3.0.4", "dt": 0.003, "server": "alive", "t": 1797521435.997}
+{"cmd": "JNTPoint", "args": "1,0,-90,90,-90,-90,0", "cat": "local", "result": "0", "dt": 0.003, "server": "alive", "t": 1797521436.501}
+{"cmd": "CARTPoint", "args": "1,-100,-300,300,180,0,0", "cat": "local", "result": "0", "dt": 0.002, "server": "alive", "t": 1797521437.003}
+{"cmd": "GET", "args": "JNT,1", "cat": "local", "result": "0.000000,-90.000000,90.000000,-90.000000,-90.000000,0.000000", "dt": 0.002, "server": "alive", "t": 1797521437.506}
+{"cmd": "GET", "args": "CART,1", "cat": "local", "result": "-100.000000,-300.000000,300.000000,180.000000,0.000000,0.000000", "dt": 0.002, "server": "alive", "t": 1797521438.009}
+{"cmd": "GetRobotVersion", "args": "", "cat": "read", "result": "0,robot:v3.9.4", "dt": 0.021, "server": "alive", "t": 1797521438.531}
+{"cmd": "GetControllerVersion", "args": "", "cat": "read", "result": "0,robot_controller:V3.9.22-QX", "dt": 0.004, "server": "alive", "t": 1797521439.036}
+{"cmd": "GetErrorCode", "args": "", "cat": "read", "result": "0,0", "dt": 0.002, "server": "alive", "t": 1797521439.539}
+{"cmd": "GetWeldingBreakOffState", "args": "", "cat": "read", "result": "0,0,0", "dt": 0.002, "server": "alive", "t": 1797521440.042}
+{"cmd": "GetTCPOffset", "args": "0", "cat": "read", "result": "0,-282.000000,-282.000000,-40.000000,90.000000,0.000000,-45.000000", "dt": 0.008, "server": "alive", "t": 1797521440.551}
+{"cmd": "GetDHCompensation", "args": "", "cat": "read", "result": "0,-0.298118,-1.000000,-0.472015,-0.142534,-0.088656,-0.445220", "dt": 0.007, "server": "alive", "t": 1797521441.058}
+{"cmd": "GetDIConfig", "args": "", "cat": "read", "result": "0,0,0,0,0,0,0,0,0", "dt": 0.011, "server": "alive", "t": 1797521441.569}
+{"cmd": "GetDOConfig", "args": "", "cat": "read", "result": "0,0,0,0,0,0,0,0,0", "dt": 0.008, "server": "alive", "t": 1797521442.078}
+{"cmd": "GetToolDIConfig", "args": "", "cat": "read", "result": "0,0,0", "dt": 0.005, "server": "alive", "t": 1797521442.583}
+{"cmd": "GetDIConfigLevel", "args": "", "cat": "read", "result": "0,1,1,1,1,1,1,1,1", "dt": 0.007, "server": "alive", "t": 1797521443.091}
+{"cmd": "GetDOConfigLevel", "args": "", "cat": "read", "result": "0,0,0,0,0,0,0,0,0", "dt": 0.008, "server": "alive", "t": 1797521443.6}
+{"cmd": "GetToolDIConfigLevel", "args": "", "cat": "read", "result": "0,1,1", "dt": 0.004, "server": "alive", "t": 1797521444.105}
+{"cmd": "GetStandardDILevel", "args": "", "cat": "read", "result": "0,1,1,1,1,1,1,1,1", "dt": 0.007, "server": "alive", "t": 1797521444.612}
+{"cmd": "GetStandardDOLevel", "args": "", "cat": "read", "result": "0,0,0,0,0,0,0,0,0", "dt": 0.007, "server": "alive", "t": 1797521445.12}
+{"cmd": "WeldingGetCheckArcInterruptionParam", "args": "", "cat": "read", "result": "0,0,0", "dt": 0.004, "server": "alive", "t": 1797521445.625}
+{"cmd": "WeldingGetReWeldAfterBreakOffParam", "args": "", "cat": "read", "result": "0,0,0.000000,0.000000,0", "dt": 0.005, "server": "alive", "t": 1797521446.131}
+{"cmd": "WeldingGetCurrentRelation", "args": "", "cat": "read", "result": "0,100.000000,300.000000,0.000000,10.000000,0", "dt": 0.005, "server": "alive", "t": 1797521446.637}
+{"cmd": "WeldingGetVoltageRelation", "args": "", "cat": "read", "result": "0,19.000000,27.000000,0.000000,10.000000,1", "dt": 0.004, "server": "alive", "t": 1797521447.142}
+{"cmd": "GetExDevProtocol", "args": "", "cat": "read", "result": "-1", "dt": 0.013, "server": "alive", "t": 1797521447.656}
+{"cmd": "AuxServoGetParam", "args": "1", "cat": "read", "result": "0,0,0,0,0,0.000000", "dt": 0.004, "server": "alive", "t": 1797521448.161}
+{"cmd": "AuxServoGetAcc", "args": "", "cat": "read", "result": "0,1000.000000,1000.000000", "dt": 0.005, "server": "alive", "t": 1797521448.667}
+{"cmd": "AuxServoGetEmergencyStopAcc", "args": "", "cat": "read", "result": "0,3000.000000,3000.000000", "dt": 0.004, "server": "alive", "t": 1797521449.172}
+{"cmd": "ExtDevGetUDPComParam", "args": "", "cat": "read", "result": "0,192.168.58.88,2021,2,50,5,50,1,2,5,0", "dt": 0.005, "server": "alive", "t": 1797521449.678}
+{"cmd": "GetCtrlOpenLUAName", "args": "", "cat": "read", "result": "0,,,,", "dt": 0.006, "server": "alive", "t": 1797521450.185}
+{"cmd": "ExtAxisGetCoord", "args": "", "cat": "read", "result": "0,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000", "dt": 0.004, "server": "alive", "t": 1797521450.69}
+{"cmd": "GetTrajectoryPointNum", "args": "", "cat": "read", "result": "0", "dt": 0.003, "server": "alive", "t": 1797521451.193}
+{"cmd": "GetInverseKin", "args": "0,-100,-300,300,180,0,0,-1", "cat": "read", "result": "0,37.506195,-38.963669,-66.510124,-254.526215,37.506199,45.000000", "dt": 0.008, "server": "alive", "t": 1797521451.703}
+{"cmd": "Circle", "cat": "skipped", "reason": "handler returns -1 without calling the SDK (not implemented)"}
+{"cmd": "StartJOG", "cat": "skipped", "reason": "motion; covered in the runner's motion block"}
+{"cmd": "StopJOG", "cat": "skipped", "reason": "motion; covered in the runner's motion block"}
+{"cmd": "ImmStopJOG", "cat": "skipped", "reason": "motion; covered in the runner's motion block"}
+{"cmd": "MoveJ", "cat": "skipped", "reason": "motion block"}
+{"cmd": "MoveL", "cat": "skipped", "reason": "motion block"}
+{"cmd": "MoveC", "cat": "skipped", "reason": "motion block"}
+{"cmd": "ServoJ", "cat": "skipped", "reason": "motion block"}
+{"cmd": "SplineStart", "cat": "skipped", "reason": "motion block"}
+{"cmd": "SplinePTP", "cat": "skipped", "reason": "motion block"}
+{"cmd": "SplineEnd", "cat": "skipped", "reason": "motion block"}
+{"cmd": "NewSplineStart", "cat": "skipped", "reason": "motion block"}
+{"cmd": "NewSplinePoint", "cat": "skipped", "reason": "motion block"}
+{"cmd": "NewSplineEnd", "cat": "skipped", "reason": "motion block"}
+{"cmd": "StopMotion", "cat": "skipped", "reason": "motion block"}
+{"cmd": "ScriptStart", "cat": "skipped", "reason": "would run whatever program is loaded"}
+{"cmd": "MoveTrajectoryJ", "cat": "skipped", "reason": "motion"}
+{"cmd": "ExtAxisStartJog", "cat": "skipped", "reason": "ext-axis motion"}
+{"cmd": "ExtAxisMove", "cat": "skipped", "reason": "ext-axis motion"}
+{"cmd": "ExtAxisSyncMoveJ", "cat": "skipped", "reason": "ext-axis motion"}
+{"cmd": "ExtAxisSyncMoveL", "cat": "skipped", "reason": "ext-axis motion"}
+{"cmd": "AuxServoSetTargetPos", "cat": "skipped", "reason": "aux servo motion"}
+{"cmd": "AuxServoSetTargetSpeed", "cat": "skipped", "reason": "aux servo motion"}
+{"cmd": "AuxServoSetTargetTorque", "cat": "skipped", "reason": "aux servo motion"}
+{"cmd": "AuxServoHoming", "cat": "skipped", "reason": "aux servo motion"}
+{"cmd": "TractorHoming", "cat": "skipped", "reason": "tractor motion"}
+{"cmd": "TractorMoveL", "cat": "skipped", "reason": "tractor motion"}
+{"cmd": "TractorMoveC", "cat": "skipped", "reason": "tractor motion"}
+{"cmd": "ARCStart", "cat": "skipped", "reason": "welding arc"}
+{"cmd": "ARCEnd", "cat": "skipped", "reason": "welding arc"}
+{"cmd": "WeldingStartReWeldAfterBreakOff", "cat": "skipped", "reason": "welding motion"}
+{"cmd": "WeldingAbortWeldAfterBreakOff", "cat": "skipped", "reason": "welding state change"}
+{"cmd": "PhotoelectricSensorTCPCalibration", "cat": "skipped", "reason": "runs a Lua calibration with motion"}
+{"cmd": "LuaDownLoad", "cat": "skipped", "reason": "writes a local file from the controller"}
+{"cmd": "LuaUpload", "cat": "skipped", "reason": "needs a local file"}
+{"cmd": "TrajectoryJUpLoad", "cat": "skipped", "reason": "needs a local file"}
+{"cmd": "OpenLuaDownload", "cat": "skipped", "reason": "writes a local file"}
+{"cmd": "OpenLuaUpload", "cat": "skipped", "reason": "needs a local file"}
+{"cmd": "OpenLuaDelete", "cat": "skipped", "reason": "deletes controller files"}
+{"cmd": "AllOpenLuaDelete", "cat": "skipped", "reason": "deletes all open-protocol Lua files"}
+{"cmd": "LoadCtrlOpenLUA", "cat": "skipped", "reason": "starts an open-protocol driver"}
+{"cmd": "ExtAxisParamConfig", "cat": "skipped", "reason": "ext-axis config"}
+{"ev": "server_exit", "rc": 0}

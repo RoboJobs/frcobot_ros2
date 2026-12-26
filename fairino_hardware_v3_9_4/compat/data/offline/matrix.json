@@ -1,0 +1,3716 @@
+[
+ {
+  "cmd": "GetVersion",
+  "args": "",
+  "cat": "local",
+  "result": "0,fairino_hardware:V3.0.0",
+  "server": "alive",
+  "calls": []
+ },
+ {
+  "cmd": "GetMsgVersion",
+  "args": "",
+  "cat": "local",
+  "result": "0,fairino_msgs:V3.0.4",
+  "server": "alive",
+  "calls": []
+ },
+ {
+  "cmd": "JNTPoint",
+  "args": "1,0,-90,90,-90,-90,0",
+  "cat": "local",
+  "result": "0",
+  "server": "alive",
+  "calls": []
+ },
+ {
+  "cmd": "CARTPoint",
+  "args": "1,-100,-300,300,180,0,0",
+  "cat": "local",
+  "result": "0",
+  "server": "alive",
+  "calls": []
+ },
+ {
+  "cmd": "GET",
+  "args": "JNT,1",
+  "cat": "local",
+  "result": "0.000000,-90.000000,90.000000,-90.000000,-90.000000,0.000000",
+  "server": "alive",
+  "calls": []
+ },
+ {
+  "cmd": "GET",
+  "args": "CART,1",
+  "cat": "local",
+  "result": "-100.000000,-300.000000,300.000000,180.000000,0.000000,0.000000",
+  "server": "alive",
+  "calls": []
+ },
+ {
+  "cmd": "GetRobotVersion",
+  "args": "",
+  "cat": "read",
+  "result": "0,robot:",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "GetSoftwareVersion",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "GetControllerVersion",
+  "args": "",
+  "cat": "read",
+  "result": "0,robot_controller:",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "GetSoftwareVersion",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "GetErrorCode",
+  "args": "",
+  "cat": "read",
+  "result": "0,0",
+  "server": "alive",
+  "calls": []
+ },
+ {
+  "cmd": "GetWeldingBreakOffState",
+  "args": "",
+  "cat": "read",
+  "result": "0,0,0",
+  "server": "alive",
+  "calls": []
+ },
+ {
+  "cmd": "GetTCPOffset",
+  "args": "0",
+  "cat": "read",
+  "result": "0,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "GetTCPOffset",
+    "sent": "i",
+    "params": [
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "GetDHCompensation",
+  "args": "",
+  "cat": "read",
+  "result": "0,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "GetDHCompensation",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "n/a"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "GetLuaList",
+  "args": "",
+  "cat": "read",
+  "result": "",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "GetLuaList",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "GetDIConfig",
+  "args": "",
+  "cat": "read",
+  "result": "0,0,0,0,0,0,0,0,0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "GetDIConfig",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "NOT-ON-CONTROLLER"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "GetDOConfig",
+  "args": "",
+  "cat": "read",
+  "result": "0,0,0,0,0,0,0,0,0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "GetDOConfig",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "NOT-ON-CONTROLLER"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "GetToolDIConfig",
+  "args": "",
+  "cat": "read",
+  "result": "0,0,0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "GetToolDIConfig",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "NOT-ON-CONTROLLER"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "GetDIConfigLevel",
+  "args": "",
+  "cat": "read",
+  "result": "0,0,0,0,0,0,0,0,0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "GetDIConfigLevel",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "NOT-ON-CONTROLLER"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "GetDOConfigLevel",
+  "args": "",
+  "cat": "read",
+  "result": "0,0,0,0,0,0,0,0,0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "GetDOConfigLevel",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "NOT-ON-CONTROLLER"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "GetToolDIConfigLevel",
+  "args": "",
+  "cat": "read",
+  "result": "0,0,0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "GetToolDIConfigLevel",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "NOT-ON-CONTROLLER"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "GetStandardDILevel",
+  "args": "",
+  "cat": "read",
+  "result": "0,0,0,0,0,0,0,0,0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "GetStandardDILevel",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "NOT-ON-CONTROLLER"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "GetStandardDOLevel",
+  "args": "",
+  "cat": "read",
+  "result": "0,0,0,0,0,0,0,0,0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "GetStandardDOLevel",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "NOT-ON-CONTROLLER"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "WeldingGetCheckArcInterruptionParam",
+  "args": "",
+  "cat": "read",
+  "result": "0,0,0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "WeldingGetCheckArcInterruptionParam",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "WeldingGetReWeldAfterBreakOffParam",
+  "args": "",
+  "cat": "read",
+  "result": "0,0,0.000000,0.000000,0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "WeldingGetReWeldAfterBreakOffParam",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "WeldingGetCurrentRelation",
+  "args": "",
+  "cat": "read",
+  "result": "0,0.000000,0.000000,0.000000,0.000000,0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "WeldingGetCurrentRelation",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "WeldingGetVoltageRelation",
+  "args": "",
+  "cat": "read",
+  "result": "0,0.000000,0.000000,0.000000,0.000000,0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "WeldingGetVoltageRelation",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "GetExDevProtocol",
+  "args": "",
+  "cat": "read",
+  "result": "0,29122",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "GetExDevProtocol",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "n/a"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "AuxServoGetParam",
+  "args": "1",
+  "cat": "read",
+  "result": "0,0,0,0,0,0.000000",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "AuxServoGetParam",
+    "sent": "i",
+    "params": [
+     1
+    ],
+    "cmp": {
+     "192.168.50.2": "ok"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "AuxServoGetAcc",
+  "args": "",
+  "cat": "read",
+  "result": "0,0.000000,0.000000",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "AuxServoGetAcc",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "n/a"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "AuxServoGetEmergencyStopAcc",
+  "args": "",
+  "cat": "read",
+  "result": "0,0.000000,0.000000",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "AuxServoGetEmergencyStopAcc",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "n/a"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "ExtDevGetUDPComParam",
+  "args": "",
+  "cat": "read",
+  "result": "0,,0,0,0,0,0,0,0,0,0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ExtDevGetUDPComParam",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "n/a"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "GetCtrlOpenLUAName",
+  "args": "",
+  "cat": "read",
+  "result": "0,,,,",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "GetCtrlOpenLUAName",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "n/a"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "ExtAxisGetCoord",
+  "args": "",
+  "cat": "read",
+  "result": "0,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ExtAxisGetCoord",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "n/a"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "GetTrajectoryPointNum",
+  "args": "",
+  "cat": "read",
+  "result": "0",
+  "server": "alive",
+  "calls": []
+ },
+ {
+  "cmd": "GetInverseKin",
+  "args": "0,-100,-300,300,180,0,0,-1",
+  "cat": "read",
+  "result": "0,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "GetInverseKin",
+    "sent": "iAi",
+    "params": [
+     0,
+     [
+      -100.0,
+      -300.0,
+      300.0,
+      180.0,
+      0.0,
+      0.0
+     ],
+     -1
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetSpeed",
+  "args": "20",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetSpeed",
+    "sent": "i",
+    "params": [
+     20
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "Mode",
+  "args": "0",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "Mode",
+    "sent": "i",
+    "params": [
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "DragTeachSwitch",
+  "args": "0",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "DragTeachSwitch",
+    "sent": "i",
+    "params": [
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "ok"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "RobotEnable",
+  "args": "1",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "RobotEnable",
+    "sent": "i",
+    "params": [
+     1
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetToolCoord",
+  "args": "1,0,0,10,0,0,0",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetToolCoord",
+    "sent": "iAiiii",
+    "params": [
+     1,
+     [
+      0.0,
+      0.0,
+      10.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     0,
+     0,
+     0,
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetToolList",
+  "args": "1,0,0,10,0,0,0",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetToolList",
+    "sent": "iAiii",
+    "params": [
+     1,
+     [
+      0.0,
+      0.0,
+      10.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     0,
+     0,
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetExToolCoord",
+  "args": "1,0,0,0,0,0,0,0,0,0,0,0,0",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetExToolCoord",
+    "sent": "iAA",
+    "params": [
+     1,
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetExToolList",
+  "args": "1,0,0,0,0,0,0,0,0,0,0,0,0",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetExToolList",
+    "sent": "iAA",
+    "params": [
+     1,
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetWObjCoord",
+  "args": "1,0,0,0,0,0,0",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetWObjCoord",
+    "sent": "iAi",
+    "params": [
+     1,
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetWObjList",
+  "args": "1,0,0,0,0,0,0",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetWObjList",
+    "sent": "iAi",
+    "params": [
+     1,
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetLoadWeight",
+  "args": "0,0",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetLoadWeight",
+    "sent": "id",
+    "params": [
+     0,
+     0.0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetLoadCoord",
+  "args": "0,0,0",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetLoadCoord",
+    "sent": "dddi",
+    "params": [
+     0.0,
+     0.0,
+     0.0,
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetRobotInstallPos",
+  "args": "0",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetRobotInstallPos",
+    "sent": "i",
+    "params": [
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetRobotInstallAngle",
+  "args": "0,0",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetRobotInstallAngle",
+    "sent": "dd",
+    "params": [
+     0.0,
+     0.0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetAnticollision",
+  "args": "0,100,100,100,100,100,100,1",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetAnticollision",
+    "sent": "iAi",
+    "params": [
+     0,
+     [
+      0.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     100
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetCollisionStrategy",
+  "args": "0,1000,250,250",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetCollisionStrategy",
+    "sent": "iiiiA",
+    "params": [
+     0,
+     1000,
+     1000,
+     250,
+     [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetFrictionValue_level",
+  "args": "0.5,0.5,0.5,0.5,0.5,0.5",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetFrictionValue_level",
+    "sent": "A",
+    "params": [
+     [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetFrictionValue_wall",
+  "args": "0.5,0.5,0.5,0.5,0.5,0.5",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetFrictionValue_wall",
+    "sent": "A",
+    "params": [
+     [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetFrictionValue_ceiling",
+  "args": "0.5,0.5,0.5,0.5,0.5,0.5",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetFrictionValue_ceiling",
+    "sent": "A",
+    "params": [
+     [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetFrictionValue_freedom",
+  "args": "0.5,0.5,0.5,0.5,0.5,0.5",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetFrictionValue_freedom",
+    "sent": "A",
+    "params": [
+     [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "FrictionCompensationOnOff",
+  "args": "0",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "FrictionCompensationOnOff",
+    "sent": "i",
+    "params": [
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "ok"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetTcp4RefPoint",
+  "args": "1",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetTcp4RefPoint",
+    "sent": "i",
+    "params": [
+     1
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "ComputeTcp4",
+  "args": "",
+  "cat": "config",
+  "result": "0,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ComputeTcp4",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "n/a"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetToolPoint",
+  "args": "1",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetToolPoint",
+    "sent": "i",
+    "params": [
+     1
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "ComputeTool",
+  "args": "",
+  "cat": "config",
+  "result": "0,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ComputeTool",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "n/a"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "ComputeToolCoordWithPoints",
+  "args": "0,0,-90,90,-90,-90,0,10,-90,90,-90,-90,0,0,-80,90,-90,-90,0,0,-90,80,-90,-90,0,0,-90,90,-80,-90,0,0,-90,90,-90,-80,0",
+  "cat": "config",
+  "result": "0,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ComputeToolCoordWithPoints",
+    "sent": "iAAAAAA",
+    "params": [
+     0,
+     [
+      0.0,
+      -90.0,
+      90.0,
+      -90.0,
+      -90.0,
+      0.0
+     ],
+     [
+      0.0,
+      -1.4107325114595988e+91,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "ok"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "ComputeWObjCoordWithPoints",
+  "args": "0,-100,-300,300,180,0,0,-50,-300,300,180,0,0,-100,-250,300,180,0,0,0",
+  "cat": "config",
+  "result": "0,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ComputeWObjCoordWithPoints",
+    "sent": "iAAAi",
+    "params": [
+     0,
+     [
+      -100.0,
+      -300.0,
+      300.0,
+      180.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     -50
+    ],
+    "cmp": {
+     "192.168.50.2": "ok"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetDIConfig",
+  "args": "0,0,0,0,0,0,0,0",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetDIConfig",
+    "sent": "A",
+    "params": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "NOT-ON-CONTROLLER"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetDOConfig",
+  "args": "0,0,0,0,0,0,0,0",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetDOConfig",
+    "sent": "A",
+    "params": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "NOT-ON-CONTROLLER"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetToolDIConfig",
+  "args": "0,0",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetToolDIConfig",
+    "sent": "A",
+    "params": [
+     [
+      0,
+      0
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "NOT-ON-CONTROLLER"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetDIConfigLevel",
+  "args": "0,0,0,0,0,0,0,0",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetDIConfigLevel",
+    "sent": "A",
+    "params": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "NOT-ON-CONTROLLER"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetDOConfigLevel",
+  "args": "0,0,0,0,0,0,0,0",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetDOConfigLevel",
+    "sent": "A",
+    "params": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "NOT-ON-CONTROLLER"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetToolDIConfigLevel",
+  "args": "0,0",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetToolDIConfigLevel",
+    "sent": "A",
+    "params": [
+     [
+      0,
+      0
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "NOT-ON-CONTROLLER"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetStandardDILevel",
+  "args": "0,0,0,0,0,0,0,0",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetStandardDILevel",
+    "sent": "A",
+    "params": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "NOT-ON-CONTROLLER"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetStandardDOLevel",
+  "args": "0,0,0,0,0,0,0,0",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetStandardDOLevel",
+    "sent": "A",
+    "params": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "NOT-ON-CONTROLLER"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "PointsOffsetEnable",
+  "args": "0,0,0,0,0,0,0",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "PointsOffsetEnable",
+    "sent": "iA",
+    "params": [
+     0,
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "PointsOffsetDisable",
+  "args": "",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "PointsOffsetDisable",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "ResetAllError",
+  "args": "",
+  "cat": "config",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ResetAllError",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetDO",
+  "args": "0,0",
+  "cat": "io",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetDO",
+    "sent": "iiii",
+    "params": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetToolDO",
+  "args": "0,0",
+  "cat": "io",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetToolDO",
+    "sent": "iiii",
+    "params": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetAO",
+  "args": "0,0",
+  "cat": "io",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetAO",
+    "sent": "idi",
+    "params": [
+     0,
+     0.0,
+     1
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetToolAO",
+  "args": "0,0",
+  "cat": "io",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetToolAO",
+    "sent": "idi",
+    "params": [
+     0,
+     0.0,
+     1
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetAuxDO",
+  "args": "0,0",
+  "cat": "io",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetAuxDO",
+    "sent": "iiii",
+    "params": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetAuxAO",
+  "args": "0,0",
+  "cat": "io",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetAuxAO",
+    "sent": "idi",
+    "params": [
+     0,
+     0.0,
+     1
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "ScriptLoad",
+  "args": "/fruser/test.lua",
+  "cat": "program",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ProgramLoad",
+    "sent": "s",
+    "params": [
+     "/fruser/test.lua"
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "ScriptStop",
+  "args": "",
+  "cat": "program",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ProgramStop",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "ScriptPause",
+  "args": "",
+  "cat": "program",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ProgramPause",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "ScriptResume",
+  "args": "",
+  "cat": "program",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ProgramResume",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "LuaDelete",
+  "args": "nonexistent_compat_test.lua",
+  "cat": "program",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "FileDelete",
+    "sent": "is",
+    "params": [
+     0,
+     "nonexistent_compat_test.lua"
+    ],
+    "cmp": {
+     "192.168.50.2": "skipped"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "TrajectoryJDelete",
+  "args": "nonexistent_compat_test.txt",
+  "cat": "program",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "FileDelete",
+    "sent": "is",
+    "params": [
+     20,
+     "nonexistent_compat_test.txt"
+    ],
+    "cmp": {
+     "192.168.50.2": "skipped"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "LoadTrajectoryJ",
+  "args": "/fruser/traj/nonexistent.txt,50",
+  "cat": "program",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "<unparsed: not well-formed (invalid token): line 3, column 50>",
+    "sent": "parse-error:not well-formed (invalid token): line 3, column 50",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "NOT-ON-CONTROLLER"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "GetTrajectoryStartPose",
+  "args": "/fruser/traj/nonexistent.txt",
+  "cat": "program",
+  "result": "0.000000,0.000000,0.000000,0.000000,0.000000,0.000000",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "GetTrajectoryStartPose",
+    "sent": "s",
+    "params": [
+     "/fruser/traj/nonexistent.txt"
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetTrajectoryJSpeed",
+  "args": "50",
+  "cat": "program",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetTrajectoryJSpeed",
+    "sent": "d",
+    "params": [
+     50.0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "ActGripper",
+  "args": "1,0",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ActGripper",
+    "sent": "ii",
+    "params": [
+     1,
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "ok"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "MoveGripper",
+  "args": "1,0",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "MoveGripper",
+    "sent": "iiiiiiidii",
+    "params": [
+     1,
+     0,
+     80,
+     50,
+     30000,
+     1,
+     0,
+     0.0,
+     0,
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "ExtAxisServoOn",
+  "args": "1,0",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ExtAxisServoOn",
+    "sent": "ii",
+    "params": [
+     1,
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "ok"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "ExtAxisSetHoming",
+  "args": "1,0,10,1",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ExtAxisSetHoming",
+    "sent": "iidd",
+    "params": [
+     1,
+     0,
+     10.0,
+     1.0
+    ],
+    "cmp": {
+     "192.168.50.2": "ok"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "ExtAxisSetRefPoint",
+  "args": "1",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ExtAxisSetRefPoint",
+    "sent": "i",
+    "params": [
+     1
+    ],
+    "cmp": {
+     "192.168.50.2": "ok"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "ExtAxisComputeECoordSys",
+  "args": "",
+  "cat": "peripheral",
+  "result": "-1",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ExtAxisComputeECoordSys",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "n/a"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "ExtAxisActiveECoordSys",
+  "args": "1,1,0,0,0,0,0,0,0",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ExtAxisActiveECoordSys",
+    "sent": "iiddddddi",
+    "params": [
+     1,
+     1,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "ok"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetAxisDHParaConfig",
+  "args": "1,0,0,0,0,0,0,0,0",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetAxisDHParaConfig",
+    "sent": "idddddddd",
+    "params": [
+     1,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "ExtDevLoadUDPDriver",
+  "args": "",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ExtDevLoadUDPDriver",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "n/a"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "StopExtAxisJog",
+  "args": "1",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": []
+ },
+ {
+  "cmd": "SetExAxisCmdDoneTime",
+  "args": "1000",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetExAxisCmdDoneTime",
+    "sent": "A",
+    "params": [
+     [
+      1000.0
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "NOT-ON-CONTROLLER"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetRobotPosToAxis",
+  "args": "1",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetRobotPosToAxis",
+    "sent": "i",
+    "params": [
+     1
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "ExtDevSetUDPComParam",
+  "args": "192.168.58.88,2021,2,50,5,100,1,100,10,0",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ExtDevSetUDPComParam",
+    "sent": "siiiiiiiii",
+    "params": [
+     "192.168.58.88",
+     2021,
+     2,
+     50,
+     5,
+     100,
+     1,
+     100,
+     10,
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "partial(10)"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "ExtDevUDPClientComReset",
+  "args": "",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ExtDevUDPClientComReset",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "n/a"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "ExtDevUDPClientComClose",
+  "args": "",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ExtDevUDPClientComClose",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "n/a"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "AuxServoSetParam",
+  "args": "1,1,1,1,131072,15.45",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "AuxServoSetParam",
+    "sent": "iiiiid",
+    "params": [
+     1,
+     1,
+     1,
+     1,
+     131072,
+     15.45
+    ],
+    "cmp": {
+     "192.168.50.2": "ok"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "AuxServoEnable",
+  "args": "1,0",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "AuxServoEnable",
+    "sent": "ii",
+    "params": [
+     1,
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "ok"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "AuxServoSetControlMode",
+  "args": "1,0",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "AuxServoSetControlMode",
+    "sent": "ii",
+    "params": [
+     1,
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "ok"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "AuxServoClearError",
+  "args": "1",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "AuxServoClearError",
+    "sent": "i",
+    "params": [
+     1
+    ],
+    "cmp": {
+     "192.168.50.2": "ok"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "AuxServoSetStatusID",
+  "args": "1",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "AuxServoSetStatusID",
+    "sent": "i",
+    "params": [
+     1
+    ],
+    "cmp": {
+     "192.168.50.2": "ok"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "AuxServoSetAcc",
+  "args": "3000,3000",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "AuxServoSetAcc",
+    "sent": "dd",
+    "params": [
+     3000.0,
+     3000.0
+    ],
+    "cmp": {
+     "192.168.50.2": "ok"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "AuxServoSetEmergencyStopAcc",
+  "args": "5000,5000",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "AuxServoSetEmergencyStopAcc",
+    "sent": "dd",
+    "params": [
+     5000.0,
+     5000.0
+    ],
+    "cmp": {
+     "192.168.50.2": "ok"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "TractorEnable",
+  "args": "0",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "TractorEnable",
+    "sent": "i",
+    "params": [
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "TractorStop",
+  "args": "",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ProgramStop",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "WeldingSetCurrent",
+  "args": "0,0,0,0",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "WeldingSetCurrent",
+    "sent": "idii",
+    "params": [
+     0,
+     0.0,
+     0,
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "WeldingSetVoltage",
+  "args": "0,0,0,0",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "WeldingSetVoltage",
+    "sent": "idii",
+    "params": [
+     0,
+     0.0,
+     0,
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "WeldingSetCheckArcInterruptionParam",
+  "args": "0,200",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "WeldingSetCheckArcInterruptionParam",
+    "sent": "ii",
+    "params": [
+     0,
+     200
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "WeldingSetReWeldAfterBreakOffParam",
+  "args": "0,5,50,0",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "WeldingSetReWeldAfterBreakOffParam",
+    "sent": "iddi",
+    "params": [
+     0,
+     5.0,
+     50.0,
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "WeldingSetCurrentRelation",
+  "args": "0,400,0,10,0",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "WeldingSetCurrentRelation",
+    "sent": "ddddi",
+    "params": [
+     0.0,
+     400.0,
+     0.0,
+     10.0,
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "WeldingSetVoltageRelation",
+  "args": "0,40,0,10,1",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "WeldingSetVoltageRelation",
+    "sent": "ddddi",
+    "params": [
+     0.0,
+     40.0,
+     0.0,
+     10.0,
+     1
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetArcDoneExtDiNum",
+  "args": "0",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetArcDoneExtDiNum",
+    "sent": "i",
+    "params": [
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetWeldReadyExtDiNum",
+  "args": "0",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetWeldReadyExtDiNum",
+    "sent": "i",
+    "params": [
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetExtDIWeldBreakOffRecover",
+  "args": "0,1",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetExtDIWeldBreakOffRecover",
+    "sent": "ii",
+    "params": [
+     0,
+     1
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetWireReverseFeedExtDoNum",
+  "args": "0",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetWireReverseFeedExtDoNum",
+    "sent": "i",
+    "params": [
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetWireForwardFeedExtDoNum",
+  "args": "0",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetWireForwardFeedExtDoNum",
+    "sent": "i",
+    "params": [
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetAirControlExtDoNum",
+  "args": "0",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetAirControlExtDoNum",
+    "sent": "i",
+    "params": [
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetArcStartExtDoNum",
+  "args": "0",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetArcStartExtDoNum",
+    "sent": "i",
+    "params": [
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetWireSearchExtDIONum",
+  "args": "0,0",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetWireSearchExtDIONum",
+    "sent": "ii",
+    "params": [
+     0,
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetWeldMachineCtrlMode",
+  "args": "0,0",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetWeldMachineCtrlMode",
+    "sent": "ii",
+    "params": [
+     0,
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetForwardWireFeed",
+  "args": "0,0",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetForwardWireFeed",
+    "sent": "ii",
+    "params": [
+     0,
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetReverseWireFeed",
+  "args": "0,0",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetReverseWireFeed",
+    "sent": "ii",
+    "params": [
+     0,
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetAspirated",
+  "args": "0,0",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetAspirated",
+    "sent": "ii",
+    "params": [
+     0,
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "ArcWeldTraceAIChannelCurrent",
+  "args": "4",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ArcWeldTraceAIChannelCurrent",
+    "sent": "i",
+    "params": [
+     4
+    ],
+    "cmp": {
+     "192.168.50.2": "ok"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "ArcWeldTraceAIChannelVoltage",
+  "args": "5",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ArcWeldTraceAIChannelVoltage",
+    "sent": "i",
+    "params": [
+     5
+    ],
+    "cmp": {
+     "192.168.50.2": "ok"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "ArcWeldTraceCurrentPara",
+  "args": "0,10,0,100",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ArcWeldTraceCurrentPara",
+    "sent": "dddd",
+    "params": [
+     0.0,
+     10.0,
+     0.0,
+     100.0
+    ],
+    "cmp": {
+     "192.168.50.2": "ok"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "ArcWeldTraceVoltagePara",
+  "args": "0,10,0,100",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ArcWeldTraceVoltagePara",
+    "sent": "dddd",
+    "params": [
+     0.0,
+     10.0,
+     0.0,
+     100.0
+    ],
+    "cmp": {
+     "192.168.50.2": "ok"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetCtrlOpenLUAName",
+  "args": "0,CtrlDev_compat.lua",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetCtrlOpenLUAName",
+    "sent": "is",
+    "params": [
+     0,
+     "CtrlDev_compat.lua"
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "UnloadCtrlOpenLUA",
+  "args": "0",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "UnloadCtrlOpenLUA",
+    "sent": "i",
+    "params": [
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetExDevProtocol",
+  "args": "4096",
+  "cat": "peripheral",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetExDevProtocol",
+    "sent": "i",
+    "params": [
+     4096
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "FT_InsertComp",
+  "args": "0,3,10,1000,10,10",
+  "cat": "peripheral",
+  "result": "-1",
+  "server": "alive",
+  "calls": []
+ },
+ {
+  "cmd": "ResetAllError",
+  "args": "",
+  "cat": "motion",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ResetAllError",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "RobotEnable",
+  "args": "1",
+  "cat": "motion",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "RobotEnable",
+    "sent": "i",
+    "params": [
+     1
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "Mode",
+  "args": "0",
+  "cat": "motion",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "Mode",
+    "sent": "i",
+    "params": [
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SetSpeed",
+  "args": "10",
+  "cat": "motion",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SetSpeed",
+    "sent": "i",
+    "params": [
+     10
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "JNTPoint",
+  "args": "1,153.695,-55.862,-138.788,-108.445,127.383,51.487",
+  "cat": "motion",
+  "result": "0",
+  "server": "alive",
+  "calls": []
+ },
+ {
+  "cmd": "JNTPoint",
+  "args": "2,154.695,-55.862,-138.788,-108.445,127.383,51.487",
+  "cat": "motion",
+  "result": "0",
+  "server": "alive",
+  "calls": []
+ },
+ {
+  "cmd": "JNTPoint",
+  "args": "3,154.195,-55.362,-138.788,-108.445,127.383,51.487",
+  "cat": "motion",
+  "result": "0",
+  "server": "alive",
+  "calls": []
+ },
+ {
+  "cmd": "MoveJ",
+  "args": "JNT2,10,0,0",
+  "cat": "motion",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "GetForwardKin",
+    "sent": "A",
+    "params": [
+     [
+      154.695,
+      -55.862,
+      -138.788,
+      -108.445,
+      127.383,
+      51.487
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   },
+   {
+    "method": "MoveJ",
+    "sent": "AAiidddAdiA",
+    "params": [
+     [
+      154.695,
+      -55.862,
+      -138.788,
+      -108.445,
+      127.383,
+      51.487
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     0,
+     0,
+     10.0,
+     0.0,
+     100.0,
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     500.0,
+     0,
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "MoveJ",
+  "args": "JNT1,10,0,0",
+  "cat": "motion",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "GetForwardKin",
+    "sent": "A",
+    "params": [
+     [
+      153.695,
+      -55.862,
+      -138.788,
+      -108.445,
+      127.383,
+      51.487
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   },
+   {
+    "method": "MoveJ",
+    "sent": "AAiidddAdiA",
+    "params": [
+     [
+      153.695,
+      -55.862,
+      -138.788,
+      -108.445,
+      127.383,
+      51.487
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     0,
+     0,
+     10.0,
+     0.0,
+     100.0,
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     500.0,
+     0,
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "MoveL",
+  "args": "JNT2,10,0,0",
+  "cat": "motion",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "GetForwardKin",
+    "sent": "A",
+    "params": [
+     [
+      154.695,
+      -55.862,
+      -138.788,
+      -108.445,
+      127.383,
+      51.487
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   },
+   {
+    "method": "MoveL",
+    "sent": "A",
+    "params": [
+     [
+      154.695,
+      -55.862,
+      -138.788,
+      -108.445,
+      127.383,
+      51.487,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0,
+      0,
+      10.0,
+      0.0,
+      100.0,
+      500.0,
+      0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0,
+      0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      100.0,
+      0
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "MoveL",
+  "args": "JNT1,10,0,0",
+  "cat": "motion",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "GetForwardKin",
+    "sent": "A",
+    "params": [
+     [
+      153.695,
+      -55.862,
+      -138.788,
+      -108.445,
+      127.383,
+      51.487
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   },
+   {
+    "method": "MoveL",
+    "sent": "A",
+    "params": [
+     [
+      153.695,
+      -55.862,
+      -138.788,
+      -108.445,
+      127.383,
+      51.487,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0,
+      0,
+      10.0,
+      0.0,
+      100.0,
+      500.0,
+      0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0,
+      0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      100.0,
+      0
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "MoveC",
+  "args": "JNT3,JNT2,10,0,0",
+  "cat": "motion",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "GetForwardKin",
+    "sent": "A",
+    "params": [
+     [
+      154.195,
+      -55.362,
+      -138.788,
+      -108.445,
+      127.383,
+      51.487
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   },
+   {
+    "method": "GetForwardKin",
+    "sent": "A",
+    "params": [
+     [
+      154.695,
+      -55.862,
+      -138.788,
+      -108.445,
+      127.383,
+      51.487
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   },
+   {
+    "method": "MoveC",
+    "sent": "A",
+    "params": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0,
+      0,
+      10.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0,
+      0,
+      10.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      100.0,
+      500.0,
+      100.0,
+      0
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "MoveJ",
+  "args": "JNT1,10,0,0",
+  "cat": "motion",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "GetForwardKin",
+    "sent": "A",
+    "params": [
+     [
+      153.695,
+      -55.862,
+      -138.788,
+      -108.445,
+      127.383,
+      51.487
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   },
+   {
+    "method": "MoveJ",
+    "sent": "AAiidddAdiA",
+    "params": [
+     [
+      153.695,
+      -55.862,
+      -138.788,
+      -108.445,
+      127.383,
+      51.487
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     0,
+     0,
+     10.0,
+     0.0,
+     100.0,
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     500.0,
+     0,
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SplineStart",
+  "args": "",
+  "cat": "motion",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SplineStart",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SplinePTP",
+  "args": "JNT2,10,0,0",
+  "cat": "motion",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "GetForwardKin",
+    "sent": "A",
+    "params": [
+     [
+      154.695,
+      -55.862,
+      -138.788,
+      -108.445,
+      127.383,
+      51.487
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   },
+   {
+    "method": "SplinePTP",
+    "sent": "AAiiddd",
+    "params": [
+     [
+      154.695,
+      -55.862,
+      -138.788,
+      -108.445,
+      127.383,
+      51.487
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     0,
+     0,
+     10.0,
+     0.0,
+     100.0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SplinePTP",
+  "args": "JNT1,10,0,0",
+  "cat": "motion",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "GetForwardKin",
+    "sent": "A",
+    "params": [
+     [
+      153.695,
+      -55.862,
+      -138.788,
+      -108.445,
+      127.383,
+      51.487
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   },
+   {
+    "method": "SplinePTP",
+    "sent": "AAiiddd",
+    "params": [
+     [
+      153.695,
+      -55.862,
+      -138.788,
+      -108.445,
+      127.383,
+      51.487
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     0,
+     0,
+     10.0,
+     0.0,
+     100.0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "SplineEnd",
+  "args": "",
+  "cat": "motion",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "SplineEnd",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "StartJOG",
+  "args": "0,1,1,5,10,1",
+  "cat": "motion",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "StartJOG",
+    "sent": "iiiddd",
+    "params": [
+     0,
+     1,
+     1,
+     5.0,
+     10.0,
+     1.0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "StopJOG",
+  "args": "1",
+  "cat": "motion",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "StopJOG",
+    "sent": "i",
+    "params": [
+     1
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "ImmStopJOG",
+  "args": "",
+  "cat": "motion",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ImmStopJOG",
+    "sent": "",
+    "params": [],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "MoveJ",
+  "args": "JNT1,10,0,0",
+  "cat": "motion",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "GetForwardKin",
+    "sent": "A",
+    "params": [
+     [
+      153.695,
+      -55.862,
+      -138.788,
+      -108.445,
+      127.383,
+      51.487
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   },
+   {
+    "method": "MoveJ",
+    "sent": "AAiidddAdiA",
+    "params": [
+     [
+      153.695,
+      -55.862,
+      -138.788,
+      -108.445,
+      127.383,
+      51.487
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     0,
+     0,
+     10.0,
+     0.0,
+     100.0,
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     500.0,
+     0,
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "ServoJ",
+  "args": "153.695,-55.862,-138.788,-108.445,127.383,51.487,0,0,0,0,0.008",
+  "cat": "motion",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ServoJ",
+    "sent": "AAdddddi",
+    "params": [
+     [
+      153.695,
+      -55.862,
+      -138.788,
+      -108.445,
+      127.383,
+      51.487
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     0.0,
+     0.0,
+     0.008,
+     0.0,
+     0.0,
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "ServoJ",
+  "args": "153.695,-55.862,-138.788,-108.445,127.383,51.487,0,0,0,0,0.008",
+  "cat": "motion",
+  "result": "0",
+  "server": "alive",
+  "calls": [
+   {
+    "method": "ServoJ",
+    "sent": "AAdddddi",
+    "params": [
+     [
+      153.695,
+      -55.862,
+      -138.788,
+      -108.445,
+      127.383,
+      51.487
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     0.0,
+     0.0,
+     0.008,
+     0.0,
+     0.0,
+     0
+    ],
+    "cmp": {
+     "192.168.50.2": "unprobed"
+    }
+   }
+  ]
+ },
+ {
+  "cmd": "StopMotion",
+  "args": "",
+  "cat": "motion",
+  "result": "0",
+  "server": "alive",
+  "calls": []
+ }
+]
